@@ -1,5 +1,5 @@
 // ひらく島 Service Worker: 本体と three.js をキャッシュしてオフラインで動かす
-const CACHE = 'hiraku-v1';
+const CACHE = 'hiraku-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'];
 self.addEventListener('install', e => {
