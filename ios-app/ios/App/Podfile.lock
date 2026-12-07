@@ -1,10 +1,10 @@
 PODS:
-  - Capacitor (7.6.9):
+  - Capacitor (8.6.3):
     - CapacitorCordova
-  - CapacitorCordova (7.6.9)
-  - CapacitorHaptics (7.0.5):
+  - CapacitorCordova (8.6.3)
+  - CapacitorHaptics (8.0.2):
     - Capacitor
-  - CapacitorLocalNotifications (7.0.7):
+  - CapacitorLocalNotifications (8.3.1):
     - Capacitor
 
 DEPENDENCIES:
@@ -24,11 +24,11 @@ EXTERNAL SOURCES:
     :path: "../../node_modules/@capacitor/local-notifications"
 
 SPEC CHECKSUMS:
-  Capacitor: 46067d1c8df89760dbed78780d436327d588c726
-  CapacitorCordova: 2080fc0d6bfbc9dcc0e6d88e77fa624190d343ca
-  CapacitorHaptics: 1b145fa83c622e5383a3bac04ea81e2514f0b0f5
-  CapacitorLocalNotifications: 71124afe526ac00585314bff34651bd023f86e37
+  Capacitor: 25815a259c80262559f9948d4e0f9513e242cea2
+  CapacitorCordova: f626648e769cb79faff38be441cc1b658665985a
+  CapacitorHaptics: 296f771ecd89c7a1bd92a7b6826a7d268e2e70f5
+  CapacitorLocalNotifications: e0747a329ddde3074d52dc74a003688af90e42be
 
-PODFILE CHECKSUM: 4863b5fdfbb849aa15048162c8e7ae722b431975
+PODFILE CHECKSUM: 0f9d268daf7bea0b4c873c1e07f91f0a3788aebd
 
 COCOAPODS: 1.17.0

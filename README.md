@@ -84,14 +84,16 @@
   tools/screenshots.js  スクリーンショットを撮る道具（紹介ページ用・App Store 用・建物の一覧・画面ごとの確認）。使い方はファイルの先頭
   ios-app/          iOSアプリ（Capacitor）。岩崎さんへの引き渡し手順.md を参照
   .claude/          Claude 用の設定（ローカル確認サーバー・ドキュメント規則）
-  .github/workflows/ios-build.yml  iOS のビルド確認（GitHub Actions。push で動く。Xcode 26 に固定）
+  .github/workflows/ios-build.yml  iOS のビルド確認（GitHub Actions。push で動く。Xcode 26.6）
 ```
 
 ## iOS版
 
-`ios-app/` に Capacitor 7 のプロジェクトがある（Bundle ID `work.ltv.hiraku`）。three.js を同梱して完全オフライン、触覚フィードバックとローカル通知（翌朝9時の「今日のおねがい」）がネイティブで動く。ビルドと申請の手順は [ios-app/岩崎さんへの引き渡し手順.md](ios-app/岩崎さんへの引き渡し手順.md)。`node_modules/` は削除してあるので `npm install` から。
+`ios-app/` に Capacitor 8 のプロジェクトがある（Bundle ID `work.ltv.hiraku`、iOS 15 以降）。three.js を同梱して完全オフライン、触覚フィードバックとローカル通知（翌朝9時の「今日のおねがい」）がネイティブで動く。ビルドと申請の手順は [ios-app/岩崎さんへの引き渡し手順.md](ios-app/岩崎さんへの引き渡し手順.md)。`node_modules/` は削除してあるので `npm install` から（Node.js 22 以降）。
 
-App Store 用の申告として、プライバシーマニフェスト（`ios-app/ios/App/App/PrivacyInfo.xcprivacy`）と暗号化の申告（`ITSAppUsesNonExemptEncryption = NO`）を入れてある。push すると GitHub Actions（`.github/workflows/ios-build.yml`、Xcode 26 に固定）が署名なしでビルドし、これらがアプリに入っていることと、three.js が同梱されていることを確かめる（docs #0010）。
+2026-12-07 に iOS の UIScene に対応した（Capacitor 7 → 8、`SceneDelegate.swift` の追加。docs #0019）。Xcode 27.2 でビルドし、iPhone 17 のシミュレータ（iOS 27.2）で起動・3D の表示・通知の予約まで確かめてある。Xcode 26 でも 27 でもビルドできる。実機での確認（触覚など）はまだ。
+
+App Store 用の申告として、プライバシーマニフェスト（`ios-app/ios/App/App/PrivacyInfo.xcprivacy`）と暗号化の申告（`ITSAppUsesNonExemptEncryption = NO`）を入れてある。push すると GitHub Actions（`.github/workflows/ios-build.yml`、Xcode 26.6）が署名なしでビルドし、これらと UIScene の設定がアプリに入っていることと、three.js が同梱されていることを確かめる（docs #0010・#0019）。
 
 ## 開発ドキュメント
 
@@ -128,6 +130,6 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 ## 残作業・今後の案
 
-- iOS 版を Xcode のある Mac でビルドして確認（実機で触覚・通知・写真共有）→ App Store 申請
+- iOS 版を実機（本物の iPhone）で確認（触覚・通知が届くこと・写真共有）→ App Store 申請。シミュレータでの起動は確認済み（Xcode 27.2、docs #0019）
 - 公開の更新: 変更したら `git add -A && git commit -m "[#番号] 内容" && git push`（GitHub Pages は数十秒で反映）
 - 遊びの追加案: 住民の「おねがい」を会話から受ける（話しかけると小さな依頼が出る）、島の名物を使った実績（全種の名物をそろえると称号）、ギャラリーの島にコメントを返す（Issue のコメント数を表示）

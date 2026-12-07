@@ -11,13 +11,13 @@
     "icons": "npx @capacitor/assets generate --ios --iconBackgroundColor '#3fa8e0' --iconBackgroundColorDark '#3fa8e0' --splashBackgroundColor '#1b2a3a' --splashBackgroundColorDark '#1b2a3a'"
   },
   "dependencies": {
-    "@capacitor/core": "^7.0.0",
-    "@capacitor/haptics": "^7.0.0",
-    "@capacitor/ios": "^7.0.0",
-    "@capacitor/local-notifications": "^7.0.0"
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.6.3",
+    "@capacitor/local-notifications": "^8.3.1"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
-    "@capacitor/cli": "^7.0.0"
+    "@capacitor/cli": "^8.6.3"
   }
 }

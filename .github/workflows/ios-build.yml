@@ -3,8 +3,10 @@
 # あわせて、App Store のアップロードで見られる申告（プライバシーマニフェスト・暗号化）がアプリに入っていることを確かめる。
 # App Store への申請には使わない（申請は Xcode の Archive で行う。ios-app/岩崎さんへの引き渡し手順.md）。
 #
-# Xcode は 26 で確かめる。このプロジェクトは Capacitor 7 のままで UIScene に対応していないため、
-# Xcode 27（iOS 27 の SDK）でビルドすると起動しないおそれがある。ランナーは macos-26 に固定し、既定が 26 でなければ 26 を選び直す。
+# Xcode は 26 で確かめる。ランナーは macos-26 に固定し、既定が 26 でなければ 26 を選び直す。
+# プロジェクトは Capacitor 8 で UIScene に対応済み（docs #0019）。Xcode 27（iOS 27 の SDK）でのビルドと起動は、
+# 清武の Mac（Xcode 27.2・iPhone 17 のシミュレータ）で確かめてある。ここでは Xcode 26 でも通ることと、
+# UIScene の設定（Info.plist の UIApplicationSceneManifest）がアプリに入っていることを確かめる。
 #
 # 失敗を見逃さないための決まり（そなえ帳・思考力の ios-build.yml と同じ）:
 #   - xcodebuild の出力を tee / tail に流すので、set -o pipefail で xcodebuild の失敗をそのまま失敗にする
@@ -88,6 +90,10 @@ jobs:
           grep -q "PRODUCT_BUNDLE_IDENTIFIER = work.ltv.hiraku;" ios/App/App.xcodeproj/project.pbxproj || { echo "::error::Bundle ID が work.ltv.hiraku ではありません"; exit 1; }
           plutil -lint ios/App/App/Info.plist
           plutil -lint ios/App/App/PrivacyInfo.xcprivacy
+          # UIScene への対応（無いと Xcode 27 でビルドしたアプリが起動しない）
+          test -s ios/App/App/SceneDelegate.swift || { echo "::error::SceneDelegate.swift がありません"; exit 1; }
+          grep -q "SceneDelegate.swift in Sources" ios/App/App.xcodeproj/project.pbxproj || { echo "::error::SceneDelegate.swift が App ターゲットの Sources に入っていません"; exit 1; }
+          if grep -q "IPHONEOS_DEPLOYMENT_TARGET = 1[0-4]\." ios/App/App.xcodeproj/project.pbxproj; then echo "::error::対応 iOS の下限が 15 未満です（Xcode 27 は 15 以上が必要）"; exit 1; fi
           grep -q "PrivacyInfo.xcprivacy in Resources" ios/App/App.xcodeproj/project.pbxproj || { echo "::error::PrivacyInfo.xcprivacy がアプリ（App ターゲットの Resources）に入っていません"; exit 1; }
           test -d ios/App/Pods || { echo "::error::pod install が行われていません"; exit 1; }
 
@@ -126,6 +132,9 @@ jobs:
           [ "$($PB -c "Print :CFBundleDevelopmentRegion" "$APP/Info.plist")" = "ja" ] || { echo "::error::CFBundleDevelopmentRegion が ja ではありません（許可のダイアログなどが英語で出る）"; exit 1; }
           $PB -c "Print :CFBundleLocalizations" "$APP/Info.plist" | grep -q "^ *ja$" || { echo "::error::CFBundleLocalizations に ja がありません"; exit 1; }
           $PB -c "Print :NSPhotoLibraryAddUsageDescription" "$APP/Info.plist" >/dev/null || { echo "::error::NSPhotoLibraryAddUsageDescription がありません（共有シートで画像を保存すると落ちる）"; exit 1; }
+          SD=$($PB -c "Print :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication:0:UISceneDelegateClassName" "$APP/Info.plist" 2>/dev/null || true)
+          [ "$SD" = "App.SceneDelegate" ] || { echo "::error::UIApplicationSceneManifest の UISceneDelegateClassName が App.SceneDelegate ではありません: $SD（Xcode 27 でビルドすると起動しない）"; exit 1; }
+          [ "$($PB -c "Print :MinimumOSVersion" "$APP/Info.plist")" = "15.0" ] || { echo "::error::対応 iOS の下限が 15.0 ではありません"; exit 1; }
           # three.js を同梱していること（CDN に頼らず圏外でも動く）
           test -s "$APP/public/three.min.js" || { echo "::error::three.min.js が同梱されていません"; exit 1; }
           if grep -q "cdnjs.cloudflare.com" "$APP/public/index.html"; then echo "::error::index.html に CDN の参照が残っています"; exit 1; fi

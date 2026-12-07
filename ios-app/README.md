@@ -7,17 +7,18 @@ Webアプリ本体（`../index.html`）をネイティブiOSアプリとして�
 
 ---
 
-## 現在の状態（2026-10-23）
+## 現在の状態（2026-12-07）
 
 | 項目 | 状態 |
 |------|------|
-| Capacitorプロジェクト | 構築済み（`work.ltv.hiraku` / ひらく島） |
+| Capacitorプロジェクト | 構築済み（`work.ltv.hiraku` / ひらく島）。Capacitor 8・iOS 15 以降・UIScene 対応済み（docs #0019） |
 | Xcodeプロジェクト生成 | 済み（`ios/App/App.xcworkspace`） |
 | Webアプリ同梱 | 済み（`ios/App/App/public/`。three.js r128 をローカル同梱し、CDN 参照なし） |
 | アプリアイコン・スプラッシュ | 生成済み（1024px・透過なし） |
 | ネイティブ触覚・通知 | 組み込み済み（`../index.html` の `NATIVE` 分岐） |
 | `pod install` | 完了済み（4 pods 統合済み） |
-| Xcode でのビルド | **未確認**（作成した Mac に Xcode がない。コマンドラインツールのみ） |
+| Xcode でのビルド | 確認済み。Xcode 27.2 でシミュレータ向け・実機向け（署名なし）とも成功、iPhone 17 のシミュレータで起動（2026-12-07）。Xcode 26.6 は GitHub Actions で確認 |
+| 実機での確認 | **未確認**（触覚はシミュレータでは確かめられない） |
 | `node_modules/` | Dropbox 同期を軽くするため削除済み。作業前に `npm install` |
 
 ## 構成
@@ -74,6 +75,8 @@ npm run icons
 ## メモ
 
 - `npm run sync` の最後に `xcodebuild clean` が失敗しても、Pods の統合は済んでいる（Xcode がない環境で出る）
+- UIScene 対応の中身: `ios/App/App/SceneDelegate.swift`、`AppDelegate.swift` の `configurationForConnecting`、`Info.plist` の `UIApplicationSceneManifest`。Capacitor 8.6.3 の雛形と同じ。消すと Xcode 27 でビルドしたアプリが起動しない
+- Node.js は 22 以降（Capacitor 8 の CLI の条件）
 - iPhone は縦画面固定（`Info.plist` の `UISupportedInterfaceOrientations`）。iPad は縦横対応のまま
 - `contentInset: never` にしてあり、本体側の `env(safe-area-inset-*)` でノッチを避ける
 - `Pods/` `node_modules/` `www/` はgit管理外

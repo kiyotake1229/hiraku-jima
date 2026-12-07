@@ -1,15 +1,25 @@
 {
-  "next_no": 19,
-  "total": 18,
-  "generated_at": "2026-11-29T00:53:50.530121",
+  "next_no": 20,
+  "total": 19,
+  "generated_at": "2026-12-07T14:12:44.501324",
   "documents": [
+    {
+      "no": 19,
+      "date": "2026-12-07",
+      "type": "ENH",
+      "category": "IOS",
+      "title": "Capacitor8への更新とUIScene対応",
+      "filename": "20261207_ENH_0019_IOS_Capacitor8への更新とUIScene対応.md",
+      "extension": "md",
+      "summary": "清武の Mac（macOS 27.2）に Xcode 27.2 が入ったので、iOS 版を初めて手元でビルドして動かした。そのままでは Xcode 27 で使えないことが分かったので、土台の Capacitor を 7 から 8 に上げ、iOS の UIScene というしくみに対応した。"
+    },
     {
       "no": 18,
       "date": "2026-11-29",
       "type": "BUG",
       "category": "APP",
-      "title": "模型の大きさの誤りと昼の光で色が飛ぶ不具合",
-      "filename": "20261129_BUG_0018_APP_模型の大きさの誤りと昼の光で色が飛ぶ不具合.md",
+      "title": "模型の大きさの誤りと昼の光で色が飛ぶ不具合",
+      "filename": "20261129_BUG_0018_APP_模型の大きさの誤りと昼の光で色が飛ぶ不具合.md",
       "extension": "md",
       "summary": "スクリーンショットを撮り直していて見つけた、見た目の不具合2件。"
     },
