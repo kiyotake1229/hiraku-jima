@@ -1950,52 +1950,141 @@ function tutorial(step){ // 段階的なヒント（S.tut: 進んだ段階）
 }
 
 // ---------------------------------------------------------------- audio
-function initAudio(){ if (sfxCtx) { if (sfxCtx.state==='suspended') sfxCtx.resume(); return; } try{ sfxCtx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
-function tone(f, t, dur, type, vol){ const o=sfxCtx.createOscillator(), g=sfxCtx.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.12,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(g); g.connect(sfxCtx.destination); o.start(t); o.stop(t+dur+0.02); return o; }
+// 音源ファイルは持たず、WebAudio でその場で作る。発振音をそのまま鳴らさず、物の音に寄せる（木・紙・小銭・カリンバ）。
+// 鳴らすたびに高さと強さを少し揺らし、同じ音が機械のように並ばないようにする。docs #0020
+let aOut=null, aRev=null, aNoise=null, sfxBus=null, bgmBus=null, bgmFilt=null, ambGain=null, ambFilt=null;
+function initAudio(){ if (sfxCtx) { if (sfxCtx.state==='suspended') sfxCtx.resume(); return; } try{ sfxCtx = new (window.AudioContext||window.webkitAudioContext)(); audioGraph(sfxCtx); }catch(e){} }
+function audioGraph(ctx){
+  const sr=ctx.sampleRate, rnd=rngFrom(20261207);
+  const comp=ctx.createDynamicsCompressor(); comp.threshold.value=-16; comp.knee.value=12; comp.ratio.value=3; comp.attack.value=0.004; comp.release.value=0.22; comp.connect(ctx.destination);
+  aOut=ctx.createGain(); aOut.gain.value=0.9; aOut.connect(comp);
+  // 小さな木の部屋の響き（減衰する雑音から作る）
+  const len=(sr*1.3)|0, ir=ctx.createBuffer(2,len,sr);
+  for (let ch=0;ch<2;ch++){ const d=ir.getChannelData(ch); for (let i=0;i<len;i++) d[i]=(i<sr*0.006?0:(rnd()*2-1))*Math.pow(1-i/len,2.8); }
+  const cv=ctx.createConvolver(); cv.buffer=ir; const cl=ctx.createBiquadFilter(); cl.type='lowpass'; cl.frequency.value=3800; const wet=ctx.createGain(); wet.gain.value=0.55;
+  aRev=ctx.createGain(); aRev.connect(cv); cv.connect(cl); cl.connect(wet); wet.connect(aOut);
+  const nb=ctx.createBuffer(1,sr*3,sr), nd=nb.getChannelData(0); for (let i=0;i<nd.length;i++) nd[i]=rnd()*2-1; aNoise=nb;
+  const send=(bus,amt)=>{ const g=ctx.createGain(); g.gain.value=amt; bus.connect(g); g.connect(aRev); };
+  sfxBus=ctx.createGain(); sfxBus.connect(aOut); send(sfxBus,0.22);
+  bgmFilt=ctx.createBiquadFilter(); bgmFilt.type='lowpass'; bgmFilt.frequency.value=6000; bgmBus=ctx.createGain(); bgmFilt.connect(bgmBus); bgmBus.connect(aOut); send(bgmBus,0.5);
+  // 波や風（世界ごとに大きさと音色を変える。BGM と一緒に止まる）
+  const as=ctx.createBufferSource(); as.buffer=nb; as.loop=true; ambFilt=ctx.createBiquadFilter(); ambFilt.type='lowpass'; ambFilt.frequency.value=500; ambGain=ctx.createGain(); ambGain.gain.value=0;
+  const sw=ctx.createGain(); sw.gain.value=0.6; const lfo=ctx.createOscillator(); lfo.frequency.value=0.09; const lg=ctx.createGain(); lg.gain.value=0.4; lfo.connect(lg); lg.connect(sw.gain);
+  as.connect(ambFilt); ambFilt.connect(sw); sw.connect(ambGain); ambGain.connect(bgmBus); as.start(); lfo.start();
+}
+// 1音。parts は倍音の並び [高さの倍率, 強さ, 消えるまでの秒数, 波形]。o は 立ち上がり att・のばす hold・余韻の倍率 len・こもり lp・しゃくり bend・ゆれ trem
+function voice(bus, f, t, vel, parts, o){
+  o=o||{}; const ctx=sfxCtx, a=o.att||0.003, hold=o.hold||0, len=o.len||1; let dst=bus;
+  if (o.lp){ const fl=ctx.createBiquadFilter(); fl.type='lowpass'; fl.Q.value=0.8; fl.frequency.setValueAtTime(Math.min(15000,f*o.lp[0]),t); fl.frequency.exponentialRampToValueAtTime(Math.max(180,f*o.lp[1]),t+o.lp[2]); fl.connect(dst); dst=fl; }
+  if (o.trem){ const tg=ctx.createGain(); tg.gain.value=1-o.trem[1]/2; const l=ctx.createOscillator(); l.frequency.value=o.trem[0]; const lg=ctx.createGain(); lg.gain.value=o.trem[1]/2; l.connect(lg); lg.connect(tg.gain); tg.connect(dst); dst=tg; l.start(t); l.stop(t+a+hold+parts[0][2]*len+0.1); }
+  for (const p of parts){
+    const pf=f*p[0]; if (pf>15000) continue;
+    const osc=ctx.createOscillator(), g=ctx.createGain(), end=t+a+hold+p[2]*len, lv=Math.max(0.0002,p[1]*vel);
+    osc.type=p[3]||'sine';
+    if (o.bend){ osc.frequency.setValueAtTime(pf*o.bend[0],t); osc.frequency.exponentialRampToValueAtTime(pf,t+o.bend[1]); } else osc.frequency.setValueAtTime(pf,t);
+    g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(lv,t+a); if (hold) g.gain.setValueAtTime(lv,t+a+hold); g.gain.exponentialRampToValueAtTime(0.0001,end);
+    osc.connect(g); g.connect(dst); osc.start(t); osc.stop(end+0.03);
+  }
+}
+// 雑音のひとかけ（紙・木くず・小石）。f0 から f1 へ音色を動かす
+function nz(bus, t, dur, type, f0, f1, q, vol, att){
+  const ctx=sfxCtx, s=ctx.createBufferSource(); s.buffer=aNoise; s.loop=true; const fl=ctx.createBiquadFilter(); fl.type=type; fl.Q.value=q; fl.frequency.setValueAtTime(f0,t); fl.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  const g=ctx.createGain(); g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(vol,t+(att||Math.min(0.004,dur*0.3))); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  s.connect(fl); fl.connect(g); g.connect(bus); s.start(t, Math.random()*2.5); s.stop(t+dur+0.02);
+}
+const INST = {
+  kalimba:{parts:[[1,1,0.95],[2,0.2,0.32],[5.4,0.07,0.07]], att:0.002},                                    // 親指ピアノ
+  box:    {parts:[[1,1,1.35],[3,0.18,0.4],[6.3,0.07,0.11]], att:0.001},                                     // オルゴール
+  koto:   {parts:[[1,1,1.2,'sawtooth'],[2,0.22,0.5,'triangle']], att:0.002, lp:[7,1.5,0.32], bend:[1.013,0.05]}, // 琴
+  epiano: {parts:[[1,1,1.25],[2,0.13,0.5],[14,0.03,0.06]], att:0.003},                                      // 電気ピアノ
+  vibes:  {parts:[[1,1,2.6],[4,0.13,0.35],[10,0.03,0.08]], att:0.004, trem:[4.2,0.32]},                     // ビブラフォン
+  glock:  {parts:[[1,1,1.5],[2.76,0.26,0.45],[5.4,0.09,0.14]], att:0.001},                                  // 鉄琴
+  bass:   {parts:[[1,1,0.75,'triangle'],[2,0.18,0.3]], att:0.006, lp:[6,2,0.22]},                           // 指ではじく低い弦
+};
+const WOOD=[[1,1,0.07],[2.7,0.38,0.035],[5.2,0.14,0.02]], PENTA=[523.25,587.33,659.25,783.99,880];
+function knock(t, f, vol){ voice(sfxBus, f, t, vol, WOOD, {att:0.001}); nz(sfxBus, t, 0.018, 'bandpass', f*4, f*3, 1.2, vol*0.5); }   // 木をこつんとたたく
 function sfx(k){
-  if (!audioOn || !sfxCtx) return; const t=sfxCtx.currentTime;
+  if (!audioOn || !sfxCtx || !sfxBus) return; const t=sfxCtx.currentTime+0.005, v=0.85+Math.random()*0.3, r=1+(Math.random()-0.5)*0.06, K=INST.kalimba.parts;
   switch(k){
-    case 'tick': tone(880,t,0.05,'square',0.04); break;
-    case 'place': tone(440,t,0.08,'triangle',0.1); tone(660,t+0.07,0.12,'triangle',0.1); break;
-    case 'coin': tone(1200,t,0.06,'square',0.06); tone(1600,t+0.06,0.1,'square',0.06); break;
-    case 'chop': tone(200,t,0.08,'sawtooth',0.08); tone(150,t+0.05,0.1,'square',0.05); break;
-    case 'rock': tone(120,t,0.12,'square',0.08); tone(90,t+0.06,0.12,'sawtooth',0.06); break;
-    case 'land': tone(330,t,0.1,'triangle',0.1); tone(440,t+0.1,0.1,'triangle',0.1); tone(550,t+0.2,0.16,'triangle',0.1); break;
-    case 'remove': { const o=tone(300,t,0.2,'sawtooth',0.07); o.frequency.exponentialRampToValueAtTime(80,t+0.2); } break;
-    case 'no': tone(180,t,0.12,'square',0.06); break;
-    case 'fanfare': [523,659,784,1046].forEach((f,i)=>tone(f,t+i*0.12,0.3,'triangle',0.12)); break;
+    case 'tick': knock(t, 960*r, 0.065*v); break;                                                            // 机を鉛筆でこつん
+    case 'place': knock(t, 430*r, 0.11*v); knock(t+0.085, 365*r, 0.09*v); voice(sfxBus, PENTA[(Math.random()*5)|0], t+0.17, 0.045*v, K); break;   // 木づちで とん、とん
+    case 'coin': { const C=[[1,1,0.12],[1.35,0.6,0.1],[2.1,0.25,0.05]]; voice(sfxBus, 3150*r, t, 0.05*v, C, {att:0.001}); voice(sfxBus, 3560*r, t+0.065, 0.045*v, C, {att:0.001, len:1.4}); } break;   // 小銭が ちりん
+    case 'chop': nz(sfxBus,t,0.07,'lowpass',1800,350,0.7,0.2*v); voice(sfxBus,175*r,t,0.2*v,[[1,1,0.09],[2.4,0.35,0.045]],{att:0.001,bend:[1.25,0.04]}); nz(sfxBus,t,0.012,'highpass',3500,3400,0.7,0.06*v); break;   // 斧が幹に入る
+    case 'rock': nz(sfxBus,t,0.03,'bandpass',3800*r,3000,3,0.16*v); voice(sfxBus,105*r,t,0.2*v,[[1,1,0.11],[3.1,0.4,0.05]],{att:0.001,bend:[1.4,0.03]}); nz(sfxBus,t+0.09,0.02,'bandpass',5200,4500,4,0.04*v); nz(sfxBus,t+0.15,0.015,'bandpass',6100,5200,4,0.025*v); break;   // つるはしと、こぼれる小石
+    case 'land': nz(sfxBus,t,0.26,'bandpass',700,3200,0.9,0.05*v,0.09); [523.25,659.25,783.99].forEach((f,i)=>voice(sfxBus,f,t+0.06+i*0.1+Math.random()*0.012,(0.036+i*0.005)*v,K)); break;   // 紙の地図を広げる
+    case 'remove': nz(sfxBus,t,0.2,'bandpass',2600,500,1,0.055*v,0.02); voice(sfxBus,130*r,t+0.1,0.08*v,[[1,1,0.1],[2.8,0.3,0.04]],{att:0.002,bend:[1.3,0.04]}); break;   // 紙を丸めて、ぽとり
+    case 'no': knock(t,175*r,0.085*v); knock(t+0.1,152*r,0.07*v); break;                                      // 木の箱を ことこと
+    case 'fanfare': [523.25,659.25,783.99,1046.5].forEach((f,i)=>voice(sfxBus,f,t+i*0.105+Math.random()*0.012,(0.046+i*0.006)*v,K,{len:1.3})); [659.25,783.99,1046.5,1318.5].forEach((f,i)=>voice(sfxBus,f,t+0.5+i*0.022,0.034*v,K,{len:1.8})); voice(sfxBus,2093,t+0.52,0.022*v,INST.glock.parts); break;   // カリンバをかき鳴らす
   }
 }
 
-// ---------------------------------------------------------------- BGM（世界ごとに生成する短いループ。音源ファイルなし）
+// ---------------------------------------------------------------- BGM（世界ごとに旋律を書いてある。音源ファイルなし）
+// mel は 1小節ずつ「|」で区切り、「音名:長さ」を並べる（長さは8分音符いくつぶんか。省くと1。「-」は休み）。ch は小節ごとの和音。
+// lead は旋律の楽器、comp は伴奏の型、rest は1回りのあとに置く休みの小節数、amb は波や風の [大きさ, こもり]
 const BGM_DEF = {
-  island:{bpm:92,  type:'triangle', scale:[0,2,4,7,9],   base:523.25, bass:'sine',     vol:0.05,  lp:3200},
-  magic: {bpm:76,  type:'sine',     scale:[0,2,3,7,8],   base:493.88, bass:'triangle', vol:0.05,  lp:2600},
-  wa:    {bpm:68,  type:'sine',     scale:[0,1,5,7,8],   base:440,    bass:'sine',     vol:0.05,  lp:2400},
-  future:{bpm:118, type:'square',   scale:[0,3,5,7,10],  base:440,    bass:'sawtooth', vol:0.022, lp:1800},
-  sea:   {bpm:58,  type:'sine',     scale:[0,2,5,7,9],   base:392,    bass:'sine',     vol:0.055, lp:900},
-  sky:   {bpm:100, type:'triangle', scale:[0,4,5,7,11],  base:659.25, bass:'sine',     vol:0.045, lp:3600},
+  island:{bpm:88, bar:8, swing:0.13, lead:'kalimba', comp:'strum', vol:0.11, lp:6000, rest:3, amb:[0.05,520],
+    mel:'E5:2 G5 A5 G5:2 E5:2|D5:2 E5 D5 C5:4|E5:2 G5 A5 C6:2 A5:2|G5:6 -:2|A5:2 C6 A5 G5:2 E5:2|G5:2 E5 D5 C5:4|D5:2 E5 G5 E5:2 D5:2|C5:6 -:2|C6:3 A5 G5:4|A5:3 G5 E5:4|F5:2 A5:2 G5:2 E5:2|D5:6 -:2|C6:3 A5 G5:2 A5:2|G5:3 E5 C5:4|D5:2 E5:2 G5:2 D5:2|C5:8',
+    ch:'C Am F G F C G C F C Dm G F C G C'},
+  magic:{bpm:104, bar:6, swing:0, lead:'box', comp:'waltz', vol:0.09, lp:7000, rest:2, amb:[0,500],
+    mel:'E5:2 A5:2 C6:2|B5:4 A5:2|G#5:2 B5:2 E5:2|A5:6|C6:2 E6:2 D6:2|C6:4 A5:2|B5:2 G#5:2 E5:2|A5:4 -:2|A5:2 C6:2 E6:2|D6:4 C6:2|B5:2 D6:2 B5:2|C6:4 A5:2|F5:2 A5:2 C6:2|B5:4 A5:2|G#5:2 E5:2 G#5:2|A5:6',
+    ch:'Am Dm E Am F Am E Am F Dm E Am F Dm E Am'},
+  wa:{bpm:66, bar:8, swing:0, lead:'koto', comp:'drone', vol:0.125, lp:5000, rest:2, amb:[0.02,900],
+    mel:'D5:2 Eb5 D5 A4:4|Bb4:2 A4:2 G4:4|A4:2 Bb4 A4 D5:4|Eb5:2 D5:6|G5:2 A5 G5 Eb5:2 D5:2|Bb4:2 D5:2 A4:4|G4:2 A4:2 Bb4:2 Eb5:2|A4:8|A5:2 G5:2 Eb5:4|D5:2 Eb5 D5 Bb4:4|A4:4 G4:2 A4:2|Bb4:2 A4:6|D5:2 Eb5 D5 A4:4|G4:2 A4:2 Bb4:2 D5:2|Eb5:4 D5:2 A4:2|D4:8',
+    ch:'D5'},
+  future:{bpm:108, bar:8, swing:0, lead:'epiano', comp:'pulse', vol:0.07, lp:4500, rest:2, amb:[0,500],
+    mel:'A5:3 F5:3 D5:2|-:2 D5:2 F5:2 A5:2|G5:3 E5:3 C5:2|-:2 E5:2 G5:2 E5:2|A5:3 C6:3 A5:2|G5:2 F5:2 D5:4|E5:3 F5:3 A5:2|G5:6 -:2|D6:3 C6:3 A5:2|G5:2 A5:2 F5:4|E5:3 G5:3 C6:2|A5:6 -:2|D6:3 C6:3 A5:2|G5:2 F5:2 D5:4|E5:2 F5:2 G5:2 E5:2|D5:8',
+    ch:'Dm Bb C Am F Gm F C Bb F C Am Bb Gm C Dm'},
+  sea:{bpm:56, bar:8, swing:0, lead:'vibes', comp:'pad', vol:0.095, lp:1900, rest:2, amb:[0.09,300],
+    mel:'C5:4 A4:4|G4:2 A4:2 C5:4|D5:4 C5:2 A4:2|G4:8|F4:2 A4:2 C5:4|E5:4 D5:4|C5:2 A4:2 G4:4|F4:8',
+    ch:'F Am Bb C Dm Bb C F'},
+  sky:{bpm:96, bar:8, swing:0.06, lead:'glock', comp:'pad', vol:0.07, lp:9000, rest:2, amb:[0.03,1400],
+    mel:'D6:2 B5:2 G5:2 B5:2|A5:2 D6:2 C6 B5 A5:2|G5:2 B5:2 D6:2 G6:2|F#6:4 D6:4|E6:2 C6:2 G5:2 C6:2|D6:2 B5:2 G5:4|A5:2 C6:2 B5:2 A5:2|G5:8|B5:2 D6:2 G6:4|F#6:2 E6:2 D6:4|E6:2 C6:2 E6:2 G6:2|D6:6 -:2|B5:2 D6:2 G6:2 B6:2|A6:4 F#6:4|G6:2 E6:2 D6:2 A5:2|G5:8',
+    ch:'G D G D C G D G G D C G G D C G'},
 };
-let bgmGain=null, bgmFilt=null; const bgm={world:null, pat:null, step:0, next:0};
-function bgmPattern(k){ let h=7; for (const ch of k) h=(h*31+ch.charCodeAt(0))>>>0; const rnd=rngFrom(h); const mel=[]; let deg=0;
-  for (let i=0;i<64;i++){ if (i%16===0) deg=0; if (rnd()<0.24 && i%8!==0){ mel.push(null); continue; } deg += Math.round((rnd()-0.5)*4); deg=Math.max(-2,Math.min(8,deg)); mel.push(deg); }
-  return {mel, bass:[0,3,4,1]}; }
-function bgmFreq(d, deg){ const n=d.scale.length; const o=Math.floor(deg/n); const st=d.scale[((deg%n)+n)%n]; return d.base*Math.pow(2, o+st/12); }
-function bgmNote(f,t,dur,type,vol){ const o=sfxCtx.createOscillator(), g=sfxCtx.createGain(); o.type=type; o.frequency.value=f; g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(vol,t+0.03); g.gain.setValueAtTime(vol,t+Math.max(0.04,dur-0.1)); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(g); g.connect(bgmFilt); o.start(t); o.stop(t+dur+0.05); }
-function bgmTick(){
-  if (!S || !sfxCtx || !audioOn || !bgmOn || document.hidden || sfxCtx.state!=='running') return;
-  if (!bgmGain){ bgmFilt=sfxCtx.createBiquadFilter(); bgmFilt.type='lowpass'; bgmGain=sfxCtx.createGain(); bgmGain.gain.value=1; bgmFilt.connect(bgmGain); bgmGain.connect(sfxCtx.destination); }
-  const k = BGM_DEF[T.k] ? T.k : 'island'; const d=BGM_DEF[k];
-  if (bgm.world!==k){ bgm.world=k; bgm.pat=bgmPattern(k); bgm.step=0; bgm.next=sfxCtx.currentTime+0.15; bgmFilt.frequency.value=d.lp; }
-  if (bgm.next < sfxCtx.currentTime-0.5) bgm.next=sfxCtx.currentTime+0.05;   // 画面を離れていたあとは、まとめて鳴らさず続きから
-  const spb = 60/d.bpm/2;   // 8分音符
-  while (bgm.next < sfxCtx.currentTime+0.5){
-    const t=bgm.next, st=bgm.step; const deg=bgm.pat.mel[st%64];
-    if (deg!=null) bgmNote(bgmFreq(d,deg), t, spb*0.95, d.type, d.vol);
-    if (st%8===0){ const bd=bgm.pat.bass[(st/8|0)%4]; bgmNote(bgmFreq(d,bd)/4, t, spb*7.5, d.bass, d.vol*0.8); }
-    if (st%16===0){ const bd=bgm.pat.bass[(st/8|0)%4]; [bd, bd+2, bd+4].forEach(x=>bgmNote(bgmFreq(d,x)/2, t, spb*15.5, 'sine', d.vol*0.3)); }
-    bgm.next += spb; bgm.step++;
+function noteHz(n){ const x=/^([A-G])([#b]?)(\d)$/.exec(n); return 440*Math.pow(2, ({C:0,D:2,E:4,F:5,G:7,A:9,B:11}[x[1]]+(x[2]==='#'?1:x[2]==='b'?-1:0)+(+x[3]-4)*12-9)/12); }
+function bgmParse(d){
+  const bars=d.mel.split('|').map(b=>b.trim().split(/\s+/).map(x=>{ const [n,l]=x.split(':'); return {f:n==='-'?0:noteHz(n), l:+(l||1)}; }));
+  const ch=d.ch.split(/\s+/).map(c=>{ const x=/^([A-G][#b]?)(m|5)?$/.exec(c), root=noteHz(x[1]+'3'), iv=x[2]==='m'?[0,3,7]:x[2]==='5'?[0,7,12]:[0,4,7]; return {root, tones:iv.map(s=>root*2*Math.pow(2,s/12))}; });
+  return {bars, ch};
+}
+const bgm={world:null, song:null, bar:0, next:0, loop:0, off:false, force:null};
+// 1小節ぶんを t0 から並べる。人が弾いたように、拍の強弱をつけ、音の出を少しずらす
+function bgmBar(d, song, bi, t0, loop){
+  if (bi>=song.bars.length) return;   // 休みの小節。余韻と波の音だけ
+  const u=60/d.bpm/2, I=INST[d.lead], B=INST.bass, c=song.ch[bi%song.ch.length], hum=()=>(Math.random()-0.5)*0.014, lv=()=>0.92+Math.random()*0.16;
+  let p=0;
+  for (const n of song.bars[bi]){
+    if (n.f){ const acc = p===0?1.12 : p===d.bar/2?1.04 : p%2?0.86:0.95;
+      voice(bgmFilt, n.f, Math.max(t0, t0+p*u+(p%2?u*d.swing:0)+hum()), d.vol*acc*lv(), I.parts, Object.assign({}, I, {len:0.85+Math.min(n.l,8)*0.08})); }
+    p+=n.l;
   }
+  const bass=(q,f,m,len)=>voice(bgmFilt, f, t0+q*u+(q?hum():0), d.vol*m*lv(), B.parts, Object.assign({}, B, {len:len||1}));
+  const thin = loop%2===1 && bi<song.bars.length/2;   // 2回りに1回、前半は伴奏を減らして変化をつける
+  if (d.comp==='strum'){   // 低い弦と、裏拍のやわらかい和音
+    bass(0,c.root,0.85); bass(4,c.root*1.5,0.6);
+    if (!thin) [2,6].forEach(q=>c.tones.forEach((f,i)=>voice(bgmFilt, f, t0+q*u+i*0.018+hum(), d.vol*0.3*lv(), INST.kalimba.parts, {att:0.004, len:0.6})));
+  } else if (d.comp==='waltz'){   // ずん・ちゃっ・ちゃっ
+    bass(0,c.root,0.8,1.3); if (!thin) [2,4].forEach(q=>[c.tones[1],c.tones[2]].forEach(f=>voice(bgmFilt, f, t0+q*u+hum(), d.vol*0.26*lv(), I.parts, {att:0.002, len:0.5})));
+  } else if (d.comp==='drone'){   // 低い弦をひとつ、ときどき五度
+    voice(bgmFilt, c.root, t0, d.vol*0.6*lv(), I.parts, Object.assign({}, I, {len:1.6})); if (bi%2===1 && !thin) voice(bgmFilt, c.root*1.5, t0+4*u+hum(), d.vol*0.4*lv(), I.parts, Object.assign({}, I, {len:1.2}));
+  } else {   // pad / pulse: のばした和音
+    const barLen=d.bar*u; c.tones.forEach(f=>voice(bgmFilt, f, t0, d.vol*0.15, [[1,1,0.9],[2,0.06,0.6]], {att:0.45, hold:Math.max(0.1,barLen-0.6)}));
+    if (d.comp==='pulse'){ bass(0,c.root,0.8); if (!thin){ bass(3,c.root,0.55); bass(6,c.root*1.5,0.5); } } else { bass(0,c.root,0.7,2.2); if (!thin && d.bpm>80) bass(4,c.root*1.5,0.45,1.4); }
+  }
+}
+function bgmTick(){
+  if (!sfxCtx || !bgmBus) return; const now=sfxCtx.currentTime, on = audioOn && bgmOn;
+  if (!on){ if (!bgm.off){ bgm.off=true; bgmBus.gain.cancelScheduledValues(now); bgmBus.gain.setTargetAtTime(0, now, 0.05); } return; }
+  if (!S || document.hidden || sfxCtx.state!=='running') return;
+  const k = bgm.force || (BGM_DEF[T.k] ? T.k : 'island'), d=BGM_DEF[k];
+  if (bgm.world!==k || bgm.off){   // 世界が変わった・BGM を入れ直した: 前の音をすっと消して、頭から
+    bgm.world=k; bgm.off=false; bgm.song=bgmParse(d); bgm.bar=0; bgm.loop=0; bgm.next=now+0.55;
+    bgmBus.gain.cancelScheduledValues(now); bgmBus.gain.setTargetAtTime(0, now, 0.06); bgmBus.gain.setTargetAtTime(1, now+0.45, 0.03);
+    bgmFilt.frequency.setTargetAtTime(d.lp, now+0.3, 0.05); ambGain.gain.setTargetAtTime(d.amb[0], now+0.3, 0.8); ambFilt.frequency.setTargetAtTime(d.amb[1], now+0.3, 0.3);
+  }
+  if (bgm.next < now-0.3) bgm.next=now+0.1;   // 画面を離れていたあとは、まとめて鳴らさず次の小節から
+  const barLen=d.bar*60/d.bpm/2, total=bgm.song.bars.length+d.rest;
+  while (bgm.next < now+0.3){ bgmBar(d, bgm.song, bgm.bar, bgm.next, bgm.loop); bgm.next+=barLen; bgm.bar++; if (bgm.bar>=total){ bgm.bar=0; bgm.loop++; } }
 }
 
 // ---------------------------------------------------------------- save / load
@@ -2116,7 +2205,7 @@ function boot(){
   requestAnimationFrame(frame);
   setTimeout(()=>$('loading').classList.add('hide'), 200);
 }
-window.__hiraku = { get S(){ return S; }, tiles, eco:()=>eco, act, calcEco, renderRes, tileAt, cam, updateCamera, applyTheme, walkers, bgm, showQuests, talk, walkerAt, showEditor, goIsland, chat, chatStart, chatEnd, curKind, B, THUMB, makeBuilding, makeWalker, get ED(){ return ED; } };
+window.__hiraku = { get S(){ return S; }, tiles, eco:()=>eco, act, calcEco, renderRes, tileAt, cam, updateCamera, applyTheme, walkers, bgm, sfx, initAudio, showQuests, talk, walkerAt, showEditor, goIsland, chat, chatStart, chatEnd, curKind, B, THUMB, makeBuilding, makeWalker, get ED(){ return ED; } };
 try { boot(); } catch(e){ document.getElementById('loading').innerHTML = '<h1>エラー</h1><small>'+e.message+'</small>'; console.error(e); }
 })();
 </script>
