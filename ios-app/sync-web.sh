@@ -16,6 +16,9 @@ for f in index.html manifest.json sw.js icon.svg icon-192.png icon-512.png apple
   if [ -f "$SRC/$f" ]; then cp "$SRC/$f" "$DEST/"; fi
 done
 
+# 音（効果音の wav と BGM の m4a）。出どころとライセンスは audio/CREDITS.md
+if [ -d "$SRC/audio" ]; then cp -R "$SRC/audio" "$DEST/"; fi
+
 # three.js r128: 初回だけ CDN から取得して vendor/ に保存（2回目以降はオフラインでも同期できる）
 if [ ! -s "$VENDOR" ]; then
   echo "three.js を取得中: $THREE_URL"

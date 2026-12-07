@@ -20,6 +20,7 @@
   button.on{ background:var(--mustard); }
   .note{ font-size:12.5px; background:var(--paper2); border:2px solid var(--ink); border-radius:10px; padding:8px 12px; margin-top:14px; transform:rotate(-.4deg); }
   .warn{ color:var(--red); font-weight:bold; }
+  a{ color:var(--red); }
   iframe{ width:300px; height:620px; border:3px solid var(--ink); border-radius:18px; box-shadow:0 6px 0 var(--ink); background:#fff; }
   @media (max-width:760px){ main{ grid-template-columns:1fr; } iframe{ width:100%; } }
 </style>
@@ -36,19 +37,20 @@
 
     <h2>BGM（世界ごと）</h2>
     <div class="row" id="bgm"></div>
-    <p class="note">曲は1回り 30〜65秒。回りの終わりに 2〜3小節ぶんの休みがあり、のどかな島・城下町・海底・空では波や風の音だけになります。2回りめの前半は伴奏が減ります。</p>
+    <p class="note">曲は PeriTune さんの作品（CC BY 4.0）、効果音は Kenney さんの録音素材（CC0）です。1曲 2分半〜4分半で、終わると5秒あけて頭からもう一度鳴ります。出どころは <a href="../audio/CREDITS.md">audio/CREDITS.md</a>。</p>
+    <p class="note" id="mode">いまの鳴らし方: まだ鳴らしていません</p>
   </div>
   <iframe id="game" src="../index.html" title="ひらく島"></iframe>
 </main>
 <script>
 const SFX = [
-  ['tick','えらぶ','机を鉛筆でこつん'], ['place','建てる','木づちで とん、とん'], ['coin','コインを受け取る','小銭が ちりん'],
-  ['chop','木を切る','斧が幹に入る'], ['rock','岩をくだく','つるはしと小石'], ['land','土地をひらく','紙の地図を広げる'],
-  ['remove','取りこわす','紙を丸めて、ぽとり'], ['no','できない','木の箱を ことこと'], ['fanfare','発展・達成','カリンバをかき鳴らす'],
+  ['tick','えらぶ','小さなクリック'], ['place','建てる','本を机に置く'], ['coin','コインを受け取る','小銭をさわる'],
+  ['chop','木を切る','斧'], ['rock','岩をくだく','金具の当たりと石'], ['land','土地をひらく','紙をめくる'],
+  ['remove','取りこわす','布をどけて、本を閉じる'], ['no','できない','鈍い こつ'], ['fanfare','発展・達成','グラスを順にたたく'],
 ];
 const BGM = [
-  ['island','のどかな島','カリンバ'], ['magic','魔法の国','オルゴールのワルツ'], ['wa','和風の城下町','琴'],
-  ['future','未来都市','電気ピアノ'], ['sea','海底都市','ビブラフォン'], ['sky','空中都市','鉄琴'], [null,'いまの島の曲にもどす',''],
+  ['island','のどかな島','Sea_Breeze'], ['magic','魔法の国','Afternoon_Garden'], ['wa','和風の城下町','Awayuki'],
+  ['future','未来都市','Sparkle'], ['sea','海底都市','Quiet_Ocean'], ['sky','空中都市','Morning Snowfields'], [null,'いまの島の曲にもどす',''],
 ];
 const game = document.getElementById('game'), state = document.getElementById('state');
 const H = () => game.contentWindow && game.contentWindow.__hiraku;
@@ -56,6 +58,8 @@ const btn = (label, sub, fn) => { const b = document.createElement('button'); b.
 function ready(){ const h = H(); if (!h || !h.sfx){ state.textContent = 'ゲームがまだ読みこめていません。少し待ってから押してください。'; return null; } h.initAudio(); return h; }
 SFX.forEach(([k, label, sub]) => document.getElementById('sfx').appendChild(btn(label, sub, () => { const h = ready(); if (h) h.sfx(k); })));
 BGM.forEach(([k, label, sub]) => document.getElementById('bgm').appendChild(btn(label, sub, b => { const h = ready(); if (!h) return; h.bgm.force = k; document.querySelectorAll('#bgm button').forEach(x => x.classList.toggle('on', x === b && !!k)); })));
+setInterval(() => { const h = H(); if (!h || !h.audioState) return; const a = h.audioState(); if (!a.mode && !a.se) return;
+  document.getElementById('mode').textContent = 'いまの鳴らし方: 効果音は ' + (a.se ? '録音（' + a.se + '個 読みこみ済み）' : '作る音（録音が読めていません）') + '／BGM は ' + (a.mode === 'rec' ? '録音の曲' : a.mode === 'synth' ? '作る音（曲のファイルが読めていません）' : '止まっています'); }, 700);
 game.addEventListener('load', () => { state.textContent = '準備できました。ゲームの設定で「効果音」「BGM」を切っていると鳴りません。'; });
 </script>
 </body>

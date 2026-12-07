@@ -1847,6 +1847,7 @@ function showSettings(){
     <label>BGM（世界ごとに曲が変わる） <button class="sw2 ${bgmOn?'on':''}" id="swBgm"></button></label>
     <label>影を表示（軽くしたいときはOFF） <button class="sw2 ${shadowsOn?'on':''}" id="swSh"></button></label>
     <p style="margin-top:12px">データはこの端末の中だけに保存されます。通信はしません。</p>
+    <p style="font-size:12px;opacity:.8">音楽: PeriTune（CC BY 4.0・音量を調整）　効果音: Kenney（CC0）</p>
     <div class="row"><button class="btn" id="bHelp">${I.tap}遊び方</button><button class="btn" id="bExport">${I.quest}島コード（保存・共有）</button></div>
     <div class="row"><button class="btn" id="bVisit">${I.globe}島コードで見学</button><button class="btn" id="bImport">${I.drag}コードを読み込む</button></div>
     <div class="row"><button class="btn d" id="bReset">${I.trash}最初から</button></div>
@@ -1950,10 +1951,32 @@ function tutorial(step){ // 段階的なヒント（S.tut: 進んだ段階）
 }
 
 // ---------------------------------------------------------------- audio
-// 音源ファイルは持たず、WebAudio でその場で作る。発振音をそのまま鳴らさず、物の音に寄せる（木・紙・小銭・カリンバ）。
-// 鳴らすたびに高さと強さを少し揺らし、同じ音が機械のように並ばないようにする。docs #0020
+// 効果音は録音した音（audio/se/*.wav。Kenney の素材、CC0）、BGM は人が作った曲（audio/bgm/*.m4a。PeriTune、CC BY 4.0）を鳴らす。docs #0021
+// 音のファイルが読めない環境（Claude Artifact・圏外の Web 版など）では、下の WebAudio で作る音（docs #0020）にもどるので、index.html だけでも音は出る。
+// 鳴らすたびに高さと強さを少し揺らし、同じ音が機械のように並ばないようにする。
 let aOut=null, aRev=null, aNoise=null, sfxBus=null, bgmBus=null, bgmFilt=null, ambGain=null, ambFilt=null;
-function initAudio(){ if (sfxCtx) { if (sfxCtx.state==='suspended') sfxCtx.resume(); return; } try{ sfxCtx = new (window.AudioContext||window.webkitAudioContext)(); audioGraph(sfxCtx); }catch(e){} }
+function initAudio(){ if (sfxCtx) { if (sfxCtx.state==='suspended') sfxCtx.resume(); return; } try{ sfxCtx = new (window.AudioContext||window.webkitAudioContext)(); audioGraph(sfxCtx); loadSE(); }catch(e){} }
+// 録音した効果音。同じ場面に何種類かあるものは、鳴らすたびに選ぶ
+const SE_FILES = { tick:['tick1','tick2','tick3'], place:['place1','place2','place3'], coin:['coin1','coin2'], chop:['chop1'], rock:['rock1'], rock2:['rock2'], land:['land1','land2'], remove:['remove1'], remove2:['remove2'], no:['no1'], chime:['chime1'] };
+const seBuf = {};
+function loadSE(){ const ctx=sfxCtx; new Set([].concat(...Object.values(SE_FILES))).forEach(n=>{ fetch('audio/se/'+n+'.wav').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>new Promise((ok,ng)=>ctx.decodeAudioData(a,ok,ng))).then(b=>{ seBuf[n]=b; }).catch(()=>{}); }); }
+function seHas(){ for (const k of arguments) if (!SE_FILES[k].some(n=>seBuf[n])) return false; return true; }
+function smp(k, t, vol, rate){ const l=SE_FILES[k].map(n=>seBuf[n]).filter(Boolean), s=sfxCtx.createBufferSource(), g=sfxCtx.createGain(); s.buffer=l[(Math.random()*l.length)|0]; s.playbackRate.value=rate||1; g.gain.value=vol; s.connect(g); g.connect(sfxBus); s.start(t); }
+// 録音で鳴らせたら true。素材がまだ読めていなければ false を返し、作る音で鳴らす
+function sfxRec(k, t, v, r){
+  switch(k){
+    case 'tick': if (!seHas('tick')) return false; smp('tick',t,0.22*v,r); return true;                       // 小さなクリック
+    case 'place': if (!seHas('place')) return false; smp('place',t,0.2*v,r); return true;                     // 本を机に置く とん
+    case 'coin': if (!seHas('coin')) return false; smp('coin',t,0.17*v,r); return true;                       // 小銭をさわる
+    case 'chop': if (!seHas('chop')) return false; smp('chop',t,0.2*v,r*0.94); return true;                   // 斧
+    case 'rock': if (!seHas('rock','rock2')) return false; smp('rock',t,0.14*v,r); smp('rock2',t+0.03,0.18*v,r*0.9); return true;   // 金具の当たりと、足もとの石
+    case 'land': if (!seHas('land')) return false; smp('land',t,0.2*v,r); return true;                        // 紙をめくる
+    case 'remove': if (!seHas('remove','remove2')) return false; smp('remove2',t,0.11*v,r); smp('remove',t+0.12,0.14*v,r*0.92); return true;   // 布をどけて、本を閉じる
+    case 'no': if (!seHas('no')) return false; smp('no',t,0.13*v,r*0.9); return true;                         // 鈍い こつ
+    case 'fanfare': if (!seHas('chime')) return false; [1,1.26,1.5,2].forEach((m,i)=>smp('chime',t+i*0.11+Math.random()*0.012,(0.13+i*0.02)*v,m)); smp('chime',t+0.5,0.16*v,2.52); return true;   // グラスを順にたたく
+  }
+  return false;
+}
 function audioGraph(ctx){
   const sr=ctx.sampleRate, rnd=rngFrom(20261207);
   const comp=ctx.createDynamicsCompressor(); comp.threshold.value=-16; comp.knee.value=12; comp.ratio.value=3; comp.attack.value=0.004; comp.release.value=0.22; comp.connect(ctx.destination);
@@ -2005,6 +2028,7 @@ const WOOD=[[1,1,0.07],[2.7,0.38,0.035],[5.2,0.14,0.02]], PENTA=[523.25,587.33,6
 function knock(t, f, vol){ voice(sfxBus, f, t, vol, WOOD, {att:0.001}); nz(sfxBus, t, 0.018, 'bandpass', f*4, f*3, 1.2, vol*0.5); }   // 木をこつんとたたく
 function sfx(k){
   if (!audioOn || !sfxCtx || !sfxBus) return; const t=sfxCtx.currentTime+0.005, v=0.85+Math.random()*0.3, r=1+(Math.random()-0.5)*0.06, K=INST.kalimba.parts;
+  if (sfxRec(k, t, v, r)) return;
   switch(k){
     case 'tick': knock(t, 960*r, 0.065*v); break;                                                            // 机を鉛筆でこつん
     case 'place': knock(t, 430*r, 0.11*v); knock(t+0.085, 365*r, 0.09*v); voice(sfxBus, PENTA[(Math.random()*5)|0], t+0.17, 0.045*v, K); break;   // 木づちで とん、とん
@@ -2047,7 +2071,29 @@ function bgmParse(d){
   const ch=d.ch.split(/\s+/).map(c=>{ const x=/^([A-G][#b]?)(m|5)?$/.exec(c), root=noteHz(x[1]+'3'), iv=x[2]==='m'?[0,3,7]:x[2]==='5'?[0,7,12]:[0,4,7]; return {root, tones:iv.map(s=>root*2*Math.pow(2,s/12))}; });
   return {bars, ch};
 }
-const bgm={world:null, song:null, bar:0, next:0, loop:0, off:false, force:null};
+const bgm={world:null, song:null, bar:0, next:0, loop:0, off:false, force:null, mode:null};
+// 録音の曲（audio/bgm/<世界>.m4a）。音量はファイルの側で控えめにしてある（iPhone は audio の volume を変えられないため）。
+// 曲が終わったら少し間をあけて、頭からもう一度。読めなかった世界は bgmBad に入れて、作る音の BGM にもどる
+const BGM_REC = {island:1, magic:1, wa:1, future:1, sea:1, sky:1}, bgmBad = {};
+let bgmEl=null, bgmElK=null, bgmWait=0, bgmVol=0, bgmNeedTap=false;
+function bgmPlay(){ try{ const p=bgmEl.play(); if (p && p.catch) p.catch(e=>{ if (e && e.name==='NotAllowedError') bgmNeedTap=true; }); }catch(e){} }
+function bgmRec(k, on){
+  if (!BGM_REC[k] || bgmBad[k]){ if (bgmEl && !bgmEl.paused) bgmEl.pause(); return false; }
+  if (!bgmEl){ bgmEl=new Audio(); bgmEl.preload='auto'; bgmEl.addEventListener('ended', ()=>{ bgmWait=performance.now()+5000; }); bgmEl.addEventListener('error', ()=>{ if (bgmElK) bgmBad[bgmElK]=true; }); }
+  if (!on){ if (!bgmEl.paused) bgmEl.pause(); return true; }
+  if (bgmElK!==k){   // 世界が変わった: 音をしぼってから曲を替える
+    if (bgmElK && !bgmEl.paused && bgmVol>0.05){ bgmVol=Math.max(0,bgmVol-0.07); bgmEl.volume=bgmVol; return true; }
+    bgmElK=k; bgmVol=0; bgmEl.volume=0; bgmWait=0; bgmEl.src='audio/bgm/'+k+'.m4a'; if (!bgmNeedTap) bgmPlay(); return true;
+  }
+  if (bgmVol<1){ bgmVol=Math.min(1,bgmVol+0.02); bgmEl.volume=bgmVol; }
+  if (bgmEl.paused && !bgmNeedTap && performance.now()>bgmWait){ if (bgmEl.ended) bgmEl.currentTime=0; bgmPlay(); }
+  return true;
+}
+// 画面を離れたら曲を止める（もどったら bgmTick が続きから鳴らす）
+document.addEventListener('visibilitychange', ()=>{ if (document.hidden && bgmEl && !bgmEl.paused) bgmEl.pause(); });
+// 指を離したとき・クリックのときに音を使えるようにする（ブラウザは、操作の中でしか音を鳴らしはじめられない）
+function audioTap(){ initAudio(); if (bgmNeedTap){ bgmNeedTap=false; if (bgmEl && bgmEl.paused && audioOn && bgmOn && performance.now()>bgmWait) bgmPlay(); } }
+['pointerup','touchend','click'].forEach(ev=>document.addEventListener(ev, audioTap, {capture:true, passive:true}));
 // 1小節ぶんを t0 から並べる。人が弾いたように、拍の強弱をつけ、音の出を少しずらす
 function bgmBar(d, song, bi, t0, loop){
   if (bi>=song.bars.length) return;   // 休みの小節。余韻と波の音だけ
@@ -2074,9 +2120,10 @@ function bgmBar(d, song, bi, t0, loop){
 }
 function bgmTick(){
   if (!sfxCtx || !bgmBus) return; const now=sfxCtx.currentTime, on = audioOn && bgmOn;
-  if (!on){ if (!bgm.off){ bgm.off=true; bgmBus.gain.cancelScheduledValues(now); bgmBus.gain.setTargetAtTime(0, now, 0.05); } return; }
-  if (!S || document.hidden || sfxCtx.state!=='running') return;
   const k = bgm.force || (BGM_DEF[T.k] ? T.k : 'island'), d=BGM_DEF[k];
+  const rec = !!S && bgmRec(k, on && !document.hidden); bgm.mode = rec ? 'rec' : 'synth'; if (rec) bgm.world=k;
+  if (!on || rec){ if (!bgm.off){ bgm.off=true; bgmBus.gain.cancelScheduledValues(now); bgmBus.gain.setTargetAtTime(0, now, 0.05); } return; }
+  if (!S || document.hidden || sfxCtx.state!=='running') return;
   if (bgm.world!==k || bgm.off){   // 世界が変わった・BGM を入れ直した: 前の音をすっと消して、頭から
     bgm.world=k; bgm.off=false; bgm.song=bgmParse(d); bgm.bar=0; bgm.loop=0; bgm.next=now+0.55;
     bgmBus.gain.cancelScheduledValues(now); bgmBus.gain.setTargetAtTime(0, now, 0.06); bgmBus.gain.setTargetAtTime(1, now+0.45, 0.03);
@@ -2205,7 +2252,7 @@ function boot(){
   requestAnimationFrame(frame);
   setTimeout(()=>$('loading').classList.add('hide'), 200);
 }
-window.__hiraku = { get S(){ return S; }, tiles, eco:()=>eco, act, calcEco, renderRes, tileAt, cam, updateCamera, applyTheme, walkers, bgm, sfx, initAudio, showQuests, talk, walkerAt, showEditor, goIsland, chat, chatStart, chatEnd, curKind, B, THUMB, makeBuilding, makeWalker, get ED(){ return ED; } };
+window.__hiraku = { get S(){ return S; }, tiles, eco:()=>eco, act, calcEco, renderRes, tileAt, cam, updateCamera, applyTheme, walkers, bgm, sfx, initAudio, audioState:()=>({mode:bgm.mode, world:bgm.world, se:Object.keys(seBuf).length, t:bgmEl?+bgmEl.currentTime.toFixed(2):0, paused:bgmEl?bgmEl.paused:true, bad:Object.keys(bgmBad), needTap:bgmNeedTap}), showQuests, talk, walkerAt, showEditor, goIsland, chat, chatStart, chatEnd, curKind, B, THUMB, makeBuilding, makeWalker, get ED(){ return ED; } };
 try { boot(); } catch(e){ document.getElementById('loading').innerHTML = '<h1>エラー</h1><small>'+e.message+'</small>'; console.error(e); }
 })();
 </script>

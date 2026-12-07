@@ -24,6 +24,7 @@ on:
       - "icon-192.png"
       - "icon-512.png"
       - "apple-touch-icon.png"
+      - "audio/**"
       - "ios-app/**"
       - "!ios-app/**/*.md"
       - "!ios-app/screenshots/**"
@@ -138,6 +139,9 @@ jobs:
           # three.js を同梱していること（CDN に頼らず圏外でも動く）
           test -s "$APP/public/three.min.js" || { echo "::error::three.min.js が同梱されていません"; exit 1; }
           if grep -q "cdnjs.cloudflare.com" "$APP/public/index.html"; then echo "::error::index.html に CDN の参照が残っています"; exit 1; fi
+          # 音（効果音 17個と BGM 6曲）を同梱していること
+          [ "$(ls "$APP/public/audio/se"/*.wav | wc -l | tr -d " ")" = "17" ] || { echo "::error::効果音（audio/se/*.wav）が17個入っていません"; exit 1; }
+          for w in island magic wa future sea sky; do test -s "$APP/public/audio/bgm/$w.m4a" || { echo "::error::BGM audio/bgm/$w.m4a が入っていません"; exit 1; }; done
           echo "表示名: $($PB -c "Print :CFBundleDisplayName" "$APP/Info.plist")"
           echo "同梱した Web 資産:"; ls -1 "$APP/public"
           echo "フレームワーク:"; ls -1 "$APP/Frameworks"

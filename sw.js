@@ -1,5 +1,5 @@
 // ひらく島 Service Worker: 本体と three.js をキャッシュしてオフラインで動かす
-const CACHE = 'hiraku-v2';
+const CACHE = 'hiraku-v3';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'];
 self.addEventListener('install', e => {
@@ -10,6 +10,9 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // 曲（audio/bgm/）は手を出さない。プレーヤーは曲を少しずつ取りにくるので、丸ごとのキャッシュを返すと Safari で鳴らないことがある。
+  // 圏外のときは読めず、アプリは WebAudio で作る BGM にもどる（効果音の wav は下の処理でキャッシュされる）
+  if (new URL(e.request.url).pathname.includes('/audio/bgm/')) return;
   const isPage = e.request.mode === 'navigate' || e.request.url.endsWith('index.html');
   if (isPage) {
     // 本体はネット優先（更新を拾う）。つながらなければキャッシュ
