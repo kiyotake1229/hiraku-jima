@@ -32,15 +32,16 @@ button,input,textarea{font-family:inherit}
 
 /* ---------- top bar ---------- */
 #top{position:fixed;left:0;right:0;top:0;padding:calc(var(--safe-t) + 8px) 10px 6px;pointer-events:none;z-index:5;}
-#res{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;padding:0 2px 4px;}
+#res{display:flex;flex-wrap:wrap;gap:5px 6px;pointer-events:none;padding:0 2px 4px;} /* 入りきらない幅では2段にする（横にずらさないと見えない札を作らない） */
 #res::-webkit-scrollbar{display:none}
-.r{flex:0 0 auto;display:flex;align-items:center;gap:5px;background:var(--paper2);border:2px solid var(--ink);
+.r{flex:0 0 auto;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:5px;background:var(--paper2);border:2px solid var(--ink);
   border-radius:999px;padding:3px 10px 3px 6px;font-size:13px;font-weight:700;box-shadow:0 2px 0 var(--ink);
   font-variant-numeric:tabular-nums;transition:transform .15s;}
 .r.bump{transform:scale(1.12);}
+.r.hi{background:var(--yel)}.r.hi small{color:var(--ink)}.r.lo{border-color:var(--red);box-shadow:0 2px 0 var(--red)}
 .r svg{width:16px;height:16px;flex:0 0 auto}
 .r small{font-weight:600;color:var(--ink2);font-size:11px;margin-left:1px}
-#era{margin-top:6px;display:flex;align-items:center;gap:8px;pointer-events:auto;}
+#era{margin-top:6px;margin-right:54px;display:flex;align-items:center;gap:8px;pointer-events:auto;}
 /* 時代の札は、朱色のはんこ */
 #eraBadge{background:var(--paper2);color:var(--red);font-weight:800;font-size:12px;
   padding:3px 9px;border:2px solid var(--red);border-radius:7px;rotate:-2deg;box-shadow:0 2px 0 rgba(74,56,42,.3);white-space:nowrap;display:flex;gap:5px;align-items:center}
@@ -176,6 +177,7 @@ button,input,textarea{font-family:inherit}
 .q .qi svg{width:18px;height:18px}
 .q .qt{flex:1;min-width:0}
 .q .qn{font-size:13px;font-weight:700}
+.q .qd{font-size:11px;font-weight:600;color:var(--accent);line-height:1.5}
 .q .qp{height:9px;background:var(--paper2);border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin-top:4px}
 .q .qp i{display:block;height:100%;background:var(--grn);transition:width .4s}
 .qr{font-size:11px;font-weight:700;color:var(--ink2);white-space:nowrap;display:flex;align-items:center;gap:6px;margin-top:3px}
@@ -206,6 +208,19 @@ button,input,textarea{font-family:inherit}
 .letter .foot .qr{margin:0}
 .letter.review{background:var(--paper2);rotate:none;border-radius:14px}
 .letter.review .body{line-height:1.6}
+/* きょうの島・お祭りの札、島の日記 */
+.ev{display:flex;gap:10px;align-items:center;background:var(--paper2);border:2px solid var(--ink);border-radius:12px 14px 12px 15px;padding:8px 12px;margin:2px 0 8px;box-shadow:0 2px 0 var(--ink)}
+.ev b{display:flex;align-items:center;gap:5px;font-size:14px}.ev b svg{width:15px;height:15px;flex:0 0 auto}
+.ev span{display:block;font-size:12px;color:var(--ink2);font-weight:600;line-height:1.5}
+.ev .btn{margin-left:auto;flex:0 0 auto;padding:6px 12px;font-size:12px}
+.dy{display:flex;gap:10px;padding:9px 0;border-bottom:2px dashed var(--paper3)}
+.dy img{width:64px;height:64px;border-radius:8px;border:2px solid var(--ink);object-fit:cover;flex:0 0 auto;rotate:-2deg;background:var(--paper3)}
+.dy:nth-child(even) img{rotate:2deg}
+.dy .dd{font-size:12px;font-weight:800;color:var(--accent)}
+.dy .dt{font-size:12px;font-weight:600;line-height:1.6}
+.dycmp{display:flex;gap:10px;margin:8px 0 10px}
+.dycmp figure{flex:1;margin:0;text-align:center;font-size:11px;font-weight:700;color:var(--ink2)}
+.dycmp img{width:100%;aspect-ratio:1;object-fit:cover;border:2px solid var(--ink);border-radius:8px;display:block;margin-bottom:4px;background:var(--paper3)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:6px 0}
 .stat{background:var(--paper2);border:2px solid var(--paper3);border-radius:12px;padding:7px 10px}
 .stat .v{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -372,8 +387,8 @@ const ERAS = [
   {n:'集落',   pop:6,   msg:'人が集まってきた。石切り場と市場が建てられる。'},
   {n:'村',     pop:20,  msg:'立派な村だ。水辺を埋め立てて土地を広げられる。'},
   {n:'町',     pop:60,  msg:'町になった。工場や学校で暮らしが豊かになる。'},
-  {n:'都市',   pop:150, msg:'都市に成長。オフィスや病院が建つ。'},
-  {n:'大都市', pop:400, msg:'大都市だ。あとは好きなだけ、自分の世界を描こう。'},
+  {n:'都市',   pop:180, msg:'都市に成長。オフィスや病院が建つ。'},
+  {n:'大都市', pop:500, msg:'大都市だ。ここから先にゴールはない。毎日すこしずつ、好きな島にしていこう。'},
 ];
 const TABS = [
   {k:'land', n:'開拓', ic:I.land},
@@ -392,7 +407,7 @@ const B = {
   tower:   {n:'タワー',    cat:'home', era:4, cost:{c:4000,w:200,s:700},pop:60,d:'60人が住める大きな塔'},
   farm:    {n:'畑',        cat:'prod', era:0, cost:{c:15,w:5},         food:5, d:'食料+5。人口は食料まで増える'},
   lumber:  {n:'木こり小屋',cat:'prod', era:0, cost:{c:40,w:15},        wood:0.15, d:'隣の森1つにつき木材+0.15/秒'},
-  quarry:  {n:'石切り場',  cat:'prod', era:1, cost:{c:60,w:25},        stone:0.15,d:'隣の岩1つにつき石+0.15/秒'},
+  quarry:  {n:'石切り場',  cat:'prod', era:1, cost:{c:60,w:25},        stone:0.2, d:'隣の岩1つにつき石+0.2/秒'},
   market:  {n:'市場',      cat:'prod', era:1, cost:{c:150,w:40,s:10},  coins:1.5, d:'コイン+1.5/秒'},
   windmill:{n:'風車',      cat:'prod', era:1, cost:{c:200,w:60,s:20},  food:12, d:'食料+12。くるくる回る'},
   bigfarm: {n:'大農場',    cat:'prod', era:2, cost:{c:400,w:120,s:40}, food:25, d:'食料+25'},
@@ -569,10 +584,10 @@ const LAND_ACTS = {
   clear: {n:'伐採',  ic:I.axe,  d:'森を切って木材を得る'},
   mine:  {n:'採掘',  ic:I.pick, d:'岩を砕いて石を得る'},
   plant: {n:'木を植える', ic:I.deco, d:'草地を森に戻す（5コイン）'},
-  fill:  {n:'埋め立て', ic:I.wave, d:'水を土地にする（40石）村から'},
+  fill:  {n:'埋め立て', ic:I.wave, d:'水を土地にする（石40から。埋めるたびに少し上がる）村から'},
   bridge:{n:'橋',  ic:I.bridge, d:'海に橋をかけて隣の島へ（木材15・石5）集落から'},
   remove:{n:'撤去',  ic:I.trash, d:'建物を取り壊す（半額戻る）'},
-  hand:  {n:'えらぶ', ic:I.hand, d:'タップで情報を見る・コインを集める'},
+  hand:  {n:'えらぶ', ic:I.hand, d:'タップで説明を見る・コインのしるしを受け取る'},
 };
 
 // ---------------------------------------------------------------- state
@@ -629,7 +644,7 @@ function genMap(seed, shape, kind){
 
 function newState(){
   return {seed:(Math.random()*1e9)|0, coins:120, wood:40, stone:10, stars:0, pop:0, era:0, bought:0, time:Date.now(), tut:0, cam:null,
-    name:'', day:'', streak:0, quests:[], cnt:{}, life:{}, goals:[], bonusClaimed:false, world:'island', worlds:['island'], seasonLock:null, letter:null, maxPop:0, shape:'round', wk:null, review:null, found:[], islands:null, isle:0, people:null, custom:[]};
+    name:'', day:'', streak:0, quests:[], cnt:{}, life:{}, goals:[], bonusClaimed:false, world:'island', worlds:['island'], seasonLock:null, letter:null, maxPop:0, shape:'round', wk:null, review:null, found:[], islands:null, isle:0, people:null, custom:[], fes:null};
 }
 
 // ---------------------------------------------------------------- three setup
@@ -987,7 +1002,7 @@ const nearDeco = i => neighbors8(i).some(j=>tiles[j].b && B[tiles[j].b].cat==='d
 const nearWaterOrMill = i => neighbors8(i).some(j=>(tiles[j].p&&P[tiles[j].p].water) || tiles[j].b==='windmill');
 const nearHomes = i => neighbors8(i).filter(j=>tiles[j].b && B[tiles[j].b].pop).length;
 function calcEco(){
-  let housing=0, food=6, happy=50, coins=0, wood=0, stone=0, flowerN=0, roadBonus=0;
+  let housing=0, food=6, happy=50, coins=0, wood=0, stone=0, flowerN=0, roadBonus=0; const ev = S ? dayEvent().k : '';
   for (let i=0;i<N*N;i++){ const tl=tiles[i]; if (!tl.own) continue;
     if (tl.p && P[tl.p].fl) flowerN++;
     if (!tl.b) continue; const b=B[tl.b]; const m=LV_MULT[(tl.l||1)-1]; const eff = v => v<0 ? v : v*m;
@@ -999,11 +1014,47 @@ function calcEco(){
     if (b.stone) stone += eff(b.stone) * neighbors8(i).filter(j=>tiles[j].t==='r').length;
   }
   happy += Math.min(20, flowerN*0.5);
+  housing = Math.floor(housing);
+  const crowd = Math.min(25, housing/16);              // 住める人が増えるほど、楽しみが要る（飾り・花の塗りで補う）
+  const fes = !!S && S.fes===todayStr();               // お祭りは、ひらいた日のあいだだけ
+  happy -= crowd; if (ev==='guest') happy += 8; if (fes) happy += 15;
   happy = Math.max(0, Math.min(100, happy));
-  housing = Math.floor(housing); food = Math.floor(food);
-  const hm = happy<30 ? 0.6 : happy<50 ? 0.85 : 1;   // 幸福が低いと人が住み着かない
-  eco = {housing, food, happy, coins, wood, stone, popTarget: Math.floor(Math.min(housing, food)*hm), roadBonus, hm};
+  if (ev==='rain') food = 6 + (food-6)*1.2; if (ev==='market') coins *= 1.25; if (ev==='forest') wood *= 1.5; if (ev==='stone') stone *= 1.5;
+  food = Math.floor(food);
+  // 幸福度の段: 25%未満は×0.6、40%未満は×0.85、70%から×1.1、90%から×1.2（にぎわい）
+  const hm = happy<25 ? 0.6 : happy<40 ? 0.85 : happy>=90 ? 1.2 : happy>=70 ? 1.1 : 1;
+  eco = {housing, food, happy, coins, wood, stone, popTarget: Math.floor(Math.min(housing, food)*hm), roadBonus, hm, crowd, fes};
 }
+// ---- コインのおすそわけ: 建物ごとにたまり、しるしが出たらタップで受け取る（連打では増えない。docs #0023）
+const TIP_MIN=40, TIP_CAP=300, TIP_RATE=0.6;           // 40秒でしるしが出る。たまるのは5分ぶんまで。受け取れるのは、その建物のかせぎの6割
+const nowS = () => Date.now()/1000;
+function tipBase(i){ // この建物が毎秒かせいでいるコイン
+  const tl=tiles[i]; if (!tl.own || !tl.b || tl.b==='bridge' || tl.b==='__big') return 0; const b=B[tl.b]; if (!b) return 0; const m=LV_MULT[(tl.l||1)-1]; let v=0;
+  if (b.coins>0) v += b.coins*m + (tl.b==='market' ? 0.3*nearHomes(i) : 0);
+  if (b.pop && eco.housing>0) v += (b.pop*m/eco.housing) * S.pop*0.15*(0.5+eco.happy/100);
+  return v; }
+function tipWait(i){ return Math.max(0, Math.ceil(TIP_MIN - (nowS()-(tiles[i].ct||0)))); }
+function tipOf(i){ const tl=tiles[i]; const el=Math.min(TIP_CAP, nowS()-(tl.ct||0)); if (el<TIP_MIN) return 0; const base=tipBase(i); if (base<=0) return 0; return Math.max(1, Math.round(base*el*TIP_RATE*(dayEvent().k==='calm'?1.5:1))); }
+let tipDirty=true;
+function collectTips(i, sx, sy){ // タップした建物と、まわり2マスの「たまっているぶん」をまとめて受け取る
+  const x0=i%N, z0=(i/N)|0; let sum=0, n=0;
+  for (let dz=-2;dz<=2;dz++) for (let dx=-2;dx<=2;dx++){ const x=x0+dx, z=z0+dz; if (x<0||z<0||x>=N||z>=N) continue; const j=z*N+x; const g=tipOf(j); if (!g) continue; sum+=g; n++; tiles[j].ct=nowS(); const m=buildMeshes[j]; if (m) m.userData.bounce=1; }
+  if (!n) return false; S.coins+=sum; float(sx,sy,'+'+fmt(sum)); bump('rCoin'); sfx('coin'); haptic(8); tipDirty=true; count('tap', n); return true; }
+// しるし（建物の上でまわるコイン）。1つの InstancedMesh で描く
+const TIP_N=160; const tipM = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.17,0.17,0.05,14), new THREE.MeshLambertMaterial({color:0xffc857, emissive:0x7a5512}), TIP_N);
+tipM.frustumCulled=false; tipM.castShadow=false; tipM.count=0; world.add(tipM);
+const tipR = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.2,0.2,0.035,14), new THREE.MeshBasicMaterial({color:0x4a382a}), TIP_N); tipR.frustumCulled=false; tipR.castShadow=false; tipR.count=0; world.add(tipR);
+const tipList=[]; let tipAcc=0; const _e = new THREE.Euler();
+function tipUpdate(dt, t){
+  tipAcc+=dt; if (tipAcc>0.5 || tipDirty){ tipAcc=0; tipDirty=false; tipList.length=0; if (S && !visiting) for (let i=0;i<N*N && tipList.length<TIP_N;i++){ const tl=tiles[i]; if (tl.own && tl.b && tipOf(i)>0) tipList.push(i); } tipM.count=tipR.count=tipList.length; }
+  for (let n=0;n<tipList.length;n++){ const i=tipList[n], g=buildMeshes[i]; let top=1.3, x=i%N, z=(i/N)|0;
+    if (g){ x=g.position.x; z=g.position.z; if (g.userData.top===undefined && g.userData.popT===undefined && !g.userData.bounce) g.userData.top=new THREE.Box3().setFromObject(g).max.y; if (g.userData.top!==undefined) top=g.userData.top; }
+    _m.compose(_p.set(x, top+0.38+Math.sin(t*2.4+i)*0.07, z), _q.setFromEuler(_e.set(Math.PI/2, t*1.6+i, 0, 'YXZ')), _s.set(1,1,1)); tipM.setMatrixAt(n,_m); tipR.setMatrixAt(n,_m); }
+  if (tipList.length){ tipM.instanceMatrix.needsUpdate=true; tipR.instanceMatrix.needsUpdate=true; }
+}
+// ---- 市場での交換（木材 ⇄ 石。30 を渡して 10 を受け取る）。片方だけ足りなくなるのをやわらげる
+const TRADE_SHOPS = ['market','shoutengai','nightmkt','bigport'];
+function tradeGet(){ return dayEvent().k==='trader' ? 15 : 10; }
 function upCost(k, lv){ const b=B[k]; const m = lv===1 ? 1.5 : 3; return {c:Math.ceil((b.cost.c||300)*m), w:Math.ceil((b.cost.w||0)*m), s:Math.ceil((b.cost.s||0)*m)}; }
 function costText(c){ const a=[]; if (c.c) a.push('コイン'+fmt(c.c)); if (c.w) a.push('木材'+fmt(c.w)); if (c.s) a.push('石'+fmt(c.s)); if (c.st) a.push('星'+c.st); return a.join(' '); }
 // 行動のカウント（今日のおねがい・目標に使う）
@@ -1036,7 +1087,7 @@ async function nativeScheduleQuestNotice(){
     if (p.display!=='granted') return;
     try{ await CAP.LocalNotifications.cancel({ notifications:[{ id:2001 }] }); }catch(e){}
     const at = new Date(); at.setDate(at.getDate()+1); at.setHours(9,0,0,0);
-    await CAP.LocalNotifications.schedule({ notifications:[{ id:2001, title:'ひらく島', body:'今日のおねがいが届いたよ', schedule:{ at, allowWhileIdle:true } }] });
+    await CAP.LocalNotifications.schedule({ notifications:[{ id:2001, title:'ひらく島', body:`きょうの島は「${dayEvent(todayStr(at)).n}」。おねがいも届いたよ`, schedule:{ at, allowWhileIdle:true } }] });
   }catch(e){}
 }
 
@@ -1046,19 +1097,29 @@ function renderRes(){
   $('rWood').innerHTML = I.wood + fmt(S.wood) + (eco.wood? `<small>+${eco.wood.toFixed(1)}</small>`:'');
   $('rStone').innerHTML = I.stone + fmt(S.stone) + (eco.stone? `<small>+${eco.stone.toFixed(1)}</small>`:'');
   $('rFood').innerHTML = I.food + fmt(eco.food) + `<small>食料</small>`;
-  $('rPop').innerHTML = I.pop + fmt(S.pop) + `<small>/${eco.housing}${otherPop()?' +'+fmt(otherPop()):''}</small>`;
-  $('rHappy').innerHTML = I.happy + Math.round(eco.happy) + `<small>${eco.hm<1?'% 不満':'%'}</small>`;
+  $('rPop').innerHTML = I.pop + fmt(S.pop) + `<small>/${Math.floor(eco.housing*Math.max(1,eco.hm))}${otherPop()?' +'+fmt(otherPop()):''}</small>`;
+  $('rHappy').innerHTML = I.happy + Math.round(eco.happy) + `<small>${eco.hm<1?'% 不満':'%'}</small>`; $('rHappy').classList.toggle('hi', eco.hm>1); $('rHappy').classList.toggle('lo', eco.hm<1);
   $('rStar').innerHTML = I.star + S.stars + `<small>星</small>`;
   const e = ERAS[S.era], nx = ERAS[S.era+1];
   $('eraBadge').innerHTML = I.star + (S.name ? S.name + '・' : '') + e.n;
   renderBadge();
   if (nx){ const p = Math.min(1, (totalPop() - e.pop)/(nx.pop - e.pop)); $('eraFill').style.width=(p*100)+'%'; $('eraTxt').textContent = `${nx.n}まで 人口${nx.pop}`; }
-  else { $('eraFill').style.width='100%'; $('eraTxt').textContent='最高の発展'; }
+  else { $('eraFill').style.width='100%'; $('eraTxt').textContent=`年輪 ${ringN()}本`; }
 }
 function costHtml(cost){ const parts=[]; if (cost.c) parts.push(`<span class="${S.coins<cost.c?'ng':''}">${I.coin}${cost.c}</span>`); if (cost.w) parts.push(`<span class="${S.wood<cost.w?'ng':''}">${I.wood}${cost.w}</span>`); if (cost.s) parts.push(`<span class="${S.stone<cost.s?'ng':''}">${I.stone}${cost.s}</span>`); if (cost.st) parts.push(`<span class="${S.stars<cost.st?'ng':''}">${I.star}${cost.st}</span>`); return parts.join('') || '<span>無料</span>'; }
 function canPay(cost){ return S.coins>=(cost.c||0) && S.wood>=(cost.w||0) && S.stone>=(cost.s||0) && S.stars>=(cost.st||0); }
 function pay(cost, sign){ const s=sign||-1; S.coins+=s*(cost.c||0); S.wood+=s*(cost.w||0); S.stone+=s*(cost.s||0); S.stars+=s*(cost.st||0); }
-function landCost(){ return Math.floor(10 * Math.pow(1.07, S.bought) + S.bought*2); }
+function landCost(){ const f = n => 10*Math.pow(1.07, n) + n*2; const n=S.bought; return Math.floor(n<=80 ? f(n) : f(80) + (n-80)*150); } // 80マスまでは少しずつ、そこから先は1マスごとに+150（前は倍々で増えて、広げられなくなっていた）
+function fillCost(){ return Math.min(300, 40 + 4*((S.life && S.life.fill)||0)); }
+function ringN(){ return (S && S.life && S.life.days) || 1; } // 年輪 = 遊んだ日の数。ゴールのかわりに積み重なっていくもの
+// 上の札をタップすると、その数字の意味を出す
+$('rHappy').onclick=()=>toast(eco.hm>1 ? `幸福度${Math.round(eco.happy)}%。にぎわって人口+${Math.round((eco.hm-1)*100)}%（70%で+10%、90%で+20%）` : `幸福度${Math.round(eco.happy)}%。70%で人口+10%、90%で+20%。40%を切ると人が減る`);
+$('rPop').onclick=()=>toast('人口 / 住める人数。家と食料の少ないほうまで増える');
+$('rFood').onclick=()=>toast('食料。この数まで人が住める。畑や風車で増える');
+$('rStar').onclick=()=>toast('星。おねがいや目標でもらえる。世界・お祭り・星の飾りに使う');
+$('rCoin').onclick=()=>toast('コイン。毎秒たまる。建物の上のしるしをタップすると、おすそわけがもらえる');
+$('rWood').onclick=()=>toast('木材。森を伐採するか、森のそばの木こり小屋で増える。市場で石と交換できる');
+$('rStone').onclick=()=>toast('石。岩を採掘するか、岩のそばの石切り場で増える。市場で木材と交換できる');
 
 function renderTabs(){
   $('tabs').innerHTML = TABS.map(t=>`<button class="tab ${tool.tab===t.k?'on':''}" data-k="${t.k}">${t.ic}${t.n}</button>`).join('');
@@ -1069,7 +1130,7 @@ function renderItems(){
   if (tool.tab==='land'){
     ['hand','buy','clear','mine','up','rot','plant','fill','bridge','remove'].forEach(k=>{ const a=LAND_ACTS[k]; const lock = (k==='fill' && S.era<2) || (k==='bridge' && S.era<1);
       const img = k==='plant' ? `<img src="${THUMB.plant}">` : k==='bridge' ? `<img src="${THUMB.bridge}">` : `<div class="sw">${a.ic}</div>`;
-      const cs = k==='buy' ? `<span>${I.coin}${landCost()}</span>` : k==='plant' ? `<span>${I.coin}5</span>` : k==='fill' ? `<span>${I.stone}40</span>` : k==='bridge' ? `<span>${I.wood}15</span><span>${I.stone}5</span>` : '<span>無料</span>';
+      const cs = k==='buy' ? `<span>${I.coin}${landCost()}</span>` : k==='plant' ? `<span>${I.coin}5</span>` : k==='fill' ? `<span>${I.stone}${fillCost()}</span>` : k==='bridge' ? `<span>${I.wood}15</span><span>${I.stone}5</span>` : '<span>無料</span>';
       html += `<div class="it ${tool.k===k?'on':''} ${lock?'lock':''}" data-k="${k}">${img}<div class="nm">${a.n}</div><div class="cs">${cs}</div>${lock?`<div class="lk">${k==='fill'?'村から':'集落から'}</div>`:''}</div>`; });
   } else if (tool.tab==='paint'){
     html += `<div class="it ${dragPaint?'on':''}" data-k="__drag"><div class="sw">${I.drag}</div><div class="nm">なぞって塗る</div><div class="cs"><span>${dragPaint?'ON':'OFF'}</span></div></div>`;
@@ -1097,7 +1158,7 @@ function nextHint(){ // いまの状況から「次にやること」を1つ選�
   const short = (w, c) => {
     if (S.wood<w && eco.wood<=0) return ownForest ? '木材が足りない。「開拓」の<b>伐採</b>で森を切ろう' : '木材が足りない。「開拓」で森のある土地を買って<b>伐採</b>しよう';
     if (S.wood<w) return '木材がたまるのを待とう。森のそばに<b>木こり小屋</b>を増やすと早い';
-    if (S.coins<c) return 'コインが足りない。建物を<b>タップ</b>するとコインがもらえる';
+    if (S.coins<c) return 'コインが足りない。<b>コインのしるし</b>が出た建物をタップすると、おすそわけがもらえる';
     if (!freeLand) return '建てる場所がない。「開拓」で暗い土地を買って広げよう';
     return null; };
   if (!homes) return short(10,20) || '「住まい」から<b>小さな家</b>を建てよう';
@@ -1106,10 +1167,14 @@ function nextHint(){ // いまの状況から「次にやること」を1つ選�
   const grow = (S.pop>=eco.popTarget && eco.popTarget<eco.housing && eco.food<=eco.housing) ? (short(5,15) || '食料が上限。<b>畑</b>や<b>風車</b>で食料を増やそう')
              : (S.pop>=eco.popTarget && eco.housing<=eco.food) ? (short(10,20) || '家がいっぱい。「住まい」を増やそう') : null;
   if (grow && S.era<1) return grow;
-  if (eco.hm<1) return '幸福度が低い。「飾り」を置くと人が増える';
+  if (eco.hm<1) return '幸福度が低い。「飾り」を置くか、花を塗ると人が増える';
   if (claimableCount()>0) return '右上のリストに<b>ごほうび</b>がある。受け取ろう';
   // ここからは急がない案内。15秒ごとに順番に出す
   const opt=[]; if (grow) opt.push(grow);
+  { const ev=dayEvent(); opt.push(`きょうは<b>${evName(ev)}</b>。${evDesc(ev)}`); }
+  if (S.era>=1 && eco.hm===1) opt.push(`幸福度を<b>70%</b>にすると人口+10%（いま${Math.round(eco.happy)}%）。飾りや花の塗りで上がる`);
+  if (S.era>=1 && ((S.stone<40 && S.wood>=60) || (S.wood<40 && S.stone>=60)) && cntB(t=>TRADE_SHOPS.includes(t.b))) opt.push('木材や石が足りないときは、<b>市場</b>をタップすると、もう片方と交換できる');
+  if (S.era>=1 && S.tut>=4 && tipList.length>=3) opt.push('建物の上の<b>コインのしるし</b>をタップ。まわりの分もまとめて受け取れる');
   if (S.era>=1 && !S.found.length) opt.push('<b>合体</b>を試そう。小さな家を3軒、となり合わせに建てると…？');
   if (S.letter && !S.letter.done){ const l=LETTERS.find(x=>x.id===S.letter.id); if (l) opt.push(`手紙: ${l.from}「${l.t}」`); }
   if (S.era>=2 && !hasPort() && S.islands && S.islands.length<2 && tiles.some((t,i)=>t.own&&t.t!=='w'&&neighbors4(i).some(j=>tiles[j].t==='w'))) opt.push('海ぎわに<b>港</b>を建てると、船で新しい島を探せる');
@@ -1127,14 +1192,14 @@ function setHint(){
   else if (tool.k==='clear') h.innerHTML='森をタップして伐採（木材が手に入る）';
   else if (tool.k==='mine') h.innerHTML='岩をタップして採掘（石が手に入る）';
   else if (tool.k==='plant') h.innerHTML='草地をタップして森にする';
-  else if (tool.k==='fill') h.innerHTML='自分の土地に接した水をタップして埋め立てる';
+  else if (tool.k==='fill') h.innerHTML=`自分の土地に接した水をタップして埋め立てる <b>石${fillCost()}</b>`;
   else if (tool.k==='bridge') h.innerHTML='自分の土地か橋に接した<b>海</b>をタップして橋をかける。つなげていくと隣の島を開拓できる';
   else if (tool.k==='remove') h.innerHTML='建物をタップして撤去';
   else if (tool.k==='rot') h.innerHTML='建物をタップして向きを変える';
   else if (tool.k==='up') h.innerHTML='建物をタップして強化。Lv2で効果×1.6、Lv3で×2.4';
   else if (tool.k==='__erase') h.innerHTML='塗った地面をタップして元に戻す';
   else if (tool.k.startsWith('p:')) h.innerHTML=`<b>${P[tool.k.slice(2)].n}</b> を塗る。自分の土地なら建物の下も塗れる`;
-  else { const b=B[tool.k]; h.innerHTML=`<b>${b.n}</b>: ${b.d}`; }
+  else { const b=B[tool.k]; h.innerHTML=`<b>${b.n}</b>: ${b.d}` + (b.pop ? '。<b>道</b>のとなりで+25%、<b>飾り</b>のとなりで+10%' : (tool.k==='farm'||tool.k==='bigfarm') ? '。池か風車のとなりで×1.5' : tool.k==='market' ? '。となりの家1軒ごとに+0.3/秒' : ''); }
 }
 
 // ---------------------------------------------------------------- actions
@@ -1146,10 +1211,8 @@ function act(i, k, sx, sy){
   if (tl.b==='__big' && tl.ref!=null && ['hand','remove','up','rot'].includes(k)) return act(tl.ref, k, sx, sy);
   if (visiting){ if (k==='hand'){ showInfo(i); return true; } return fail('見学中は変えられません'); }
   if (k==='rot'){ if (!tl.b) return fail('建物を選んでね'); tl.r=((tl.r||0)+1)%4; sfx('tick'); haptic(); refreshTile(i); flushInstances(); return true; }
-  if (k==='hand'){ if (tl.b && tl.b!=='bridge' && tl.own){ // コイン収集
-      const g=buildMeshes[i]; if (g){ g.userData.bounce = 1; }
-      const gain = Math.max(1, Math.round(incomePerSec()*4)); S.coins+=gain; float(sx,sy,'+'+gain); bump('rCoin'); sfx('coin'); haptic(8); hideInfo(); count('tap'); return true; }
-    showInfo(i); return true; }
+  if (k==='hand'){ if (tl.own && tl.b && tipOf(i)>0){ collectTips(i, sx, sy); hideInfo(); return true; } // しるしが出ていれば受け取る
+    showInfo(i); return true; }                                                                        // 出ていなければ説明（強化・交換・合体のヒント）
   if (k==='buy'){ if (tl.own) return fail('もう自分の土地です'); if (tl.t==='w') return fail('水は「埋め立て」で土地にできます（村から）');
     if (!neighbors4(i).some(j=>tiles[j].own)) return fail('自分の土地に隣り合った場所を選んでね');
     const c=landCost(); if (S.coins<c) return fail(`コインが足りない（${c}必要）`);
@@ -1161,12 +1224,14 @@ function act(i, k, sx, sy){
     tl.own=true; tl.b='bridge'; tl.l=1; tl.p=null; tl.r = horiz ? 0 : 1; float(sx,sy,'-15 木材','n'); sfx('place'); haptic(12); pop(i); refreshTile(i); flushInstances(); renderItems(); setHint(); count('bridge'); return true; }
   if (k==='fill'){ if (S.era<2) return fail('村になると埋め立てできます'); if (!isWater) return fail('水を選んでね'); if (tl.b==='bridge') return fail('橋を撤去してから埋め立ててね');
     if (!tl.own && !neighbors4(i).some(j=>tiles[j].own)) return fail('自分の土地に接した水を選んでね');
-    if (S.stone<40) return fail('石が足りない（40必要）'); S.stone-=40; tl.t='s'; tl.p=null; tl.own=true; float(sx,sy,'-40 石','n'); sfx('land'); haptic(15); puff(i,0x9fd6ff); refreshTile(i); flushInstances(); count('fill'); return true; }
+    const fc=fillCost(); if (S.stone<fc) return fail(`石が足りない（${fc}必要）`); S.stone-=fc; tl.t='s'; tl.p=null; tl.own=true; float(sx,sy,'-'+fc+' 石','n'); sfx('land'); haptic(15); puff(i,0x9fd6ff); refreshTile(i); flushInstances(); count('fill'); renderItems(); return true; }
   if (!tl.own) return fail('まず「開拓」で土地を買おう');
-  if (k==='clear'){ if (tl.t!=='f'||isWater) return fail('森を選んでね'); const w=4+Math.round(tl.v*3); S.wood+=w; tl.t='g'; float(sx,sy,'+'+w+' 木材','w'); bump('rWood'); sfx('chop'); haptic(12); puff(i,0x6aa84f); refreshTile(i); flushInstances(); tutorial(2); count('clear'); return true; }
-  if (k==='mine'){ if (tl.t!=='r') return fail('岩を選んでね'); const s=3+Math.round(tl.v*3); S.stone+=s; tl.t='g'; float(sx,sy,'+'+s+' 石','s'); bump('rStone'); sfx('rock'); haptic(12); puff(i,0xb4bcc6); refreshTile(i); flushInstances(); count('mine'); return true; }
+  if (k==='trade'){ const get=tradeGet(); if (S.wood<30) return fail('木材が足りない（30必要）'); S.wood-=30; S.stone+=get; float(sx,sy,'+'+get+' 石','s'); bump('rStone'); sfx('coin'); haptic(10); count('trade'); return true; }
+  if (k==='trade2'){ const get=tradeGet(); if (S.stone<30) return fail('石が足りない（30必要）'); S.stone-=30; S.wood+=get; float(sx,sy,'+'+get+' 木材','w'); bump('rWood'); sfx('coin'); haptic(10); count('trade'); return true; }
+  if (k==='clear'){ if (tl.t!=='f'||isWater) return fail('森を選んでね'); const w=(4+Math.round(tl.v*3))*(dayEvent().k==='forest'?2:1); S.wood+=w; tl.t='g'; float(sx,sy,'+'+w+' 木材','w'); bump('rWood'); sfx('chop'); haptic(12); puff(i,0x6aa84f); refreshTile(i); flushInstances(); tutorial(2); count('clear'); return true; }
+  if (k==='mine'){ if (tl.t!=='r') return fail('岩を選んでね'); const s=(3+Math.round(tl.v*3))*(dayEvent().k==='stone'?2:1); S.stone+=s; tl.t='g'; float(sx,sy,'+'+s+' 石','s'); bump('rStone'); sfx('rock'); haptic(12); puff(i,0xb4bcc6); refreshTile(i); flushInstances(); count('mine'); return true; }
   if (k==='plant'){ if (tl.b) return fail('建物があります'); if (isWater) return fail('水には植えられません'); if (tl.t==='f') return fail('もう森です'); if (S.coins<5) return fail('コインが足りない'); S.coins-=5; tl.t='f'; if (tl.p && P[tl.p].fl) tl.p=null; sfx('place'); haptic(); pop(i); refreshTile(i); flushInstances(); count('plant'); return true; }
-  if (k==='remove'){ if (!tl.b) return fail('建物がありません'); const b=B[tl.b]; const back={c:Math.floor((b.cost.c||0)/2),w:Math.floor((b.cost.w||0)/2),s:Math.floor((b.cost.s||0)/2),st:Math.floor((b.cost.st||0)/2)}; pay(back,+1); if (b.big){ bigCells(i).forEach(j=>{ if (j!==i && tiles[j].b==='__big'){ tiles[j].b=null; tiles[j].ref=undefined; refreshTile(j); } }); } if (tl.b==='bridge') tl.own=false; tl.b=null; tl.l=1; tl.r=0; sfx('remove'); haptic(20); puff(i,0xdddddd); refreshTile(i); flushInstances(); calcEco(); renderRes(); return true; }
+  if (k==='remove'){ if (!tl.b) return fail('建物がありません'); const b=B[tl.b]; const back={c:Math.floor((b.cost.c||0)/2),w:Math.floor((b.cost.w||0)/2),s:Math.floor((b.cost.s||0)/2),st:Math.floor((b.cost.st||0)/2)}; pay(back,+1); if (b.big){ bigCells(i).forEach(j=>{ if (j!==i && tiles[j].b==='__big'){ tiles[j].b=null; tiles[j].ref=undefined; refreshTile(j); } }); } if (tl.b==='bridge') tl.own=false; tl.b=null; tl.l=1; tl.r=0; tipDirty=true; sfx('remove'); haptic(20); puff(i,0xdddddd); refreshTile(i); flushInstances(); calcEco(); renderRes(); return true; }
   if (k==='__erase'){ if (!tl.p) return fail('塗られていません'); if (P[tl.p].water && tl.b) return fail('建物があります'); tl.p=null; sfx('tick'); refreshTile(i); flushInstances(); return true; }
   if (k.startsWith('p:')){ const pk=k.slice(2); const pd=P[pk];
     if (tl.t==='w') return fail('海は塗れません。埋め立ててから');
@@ -1188,10 +1253,13 @@ function act(i, k, sx, sy){
   if (tl.t==='f') return fail('先に「伐採」で森を切ろう');
   if (tl.t==='r') return fail('先に「採掘」で岩を砕こう');
   if (!canPay(b.cost)) return fail('材料が足りない');
-  pay(b.cost); tl.b=k; tl.l=1; tl.r=0; if (b.big){ bigCells(i).forEach(j=>{ if (j!==i){ tiles[j].b='__big'; tiles[j].ref=i; refreshTile(j); } }); } sfx('place'); haptic(12); pop(i); refreshTile(i); flushInstances(); calcEco(); renderRes(); renderItems();
+  pay(b.cost); tl.b=k; tl.l=1; tl.r=0; tl.ct=nowS(); tipDirty=true; if (b.big){ bigCells(i).forEach(j=>{ if (j!==i){ tiles[j].b='__big'; tiles[j].ref=i; refreshTile(j); } }); } sfx('place'); haptic(12); pop(i); refreshTile(i); flushInstances(); calcEco(); renderRes(); renderItems();
   if (k==='hut') tutorial(3); if (k==='farm') tutorial(4);
   count('build'); if (b.cat==='deco') count('deco'); if (b.food) count('farmbuild');
-  checkFusions(i);
+  if (!checkFusions(i)){ // 置いた場所の良さをその場で見せる。合体まであと1つなら知らせる
+    const notes=[]; if (b.pop){ if (nearRoad(i)) notes.push('道 +25%'); if (nearDeco(i)) notes.push('飾り +10%'); } if ((k==='farm'||k==='bigfarm') && nearWaterOrMill(i)) notes.push('食料 ×1.5');
+    if (notes.length) setTimeout(()=>float(sx, sy-30, notes.join('　'), 'w'), 260);
+    nearToast(i); }
   return true;
 }
 
@@ -1407,11 +1475,41 @@ const QUEST_DEFS = {
   flowerpaint:{n:'花を塗る', base:5, ic:I.paint, season:0}, pond:{n:'池を作る', base:2, ic:I.wave, season:1},
   farmbuild:{n:'食料の建物を建てる', base:2, ic:I.food, season:2}, snowpaint:{n:'雪を塗る', base:6, ic:I.paint, season:3},
 };
+// おねがいは、名前のある住民から届く
+const QUEST_SAY = { clear:'薪が足りないんだ。森を切ってきてくれない？', mine:'石垣を直したいの。岩をくだいてほしいな', buy:'島をもう少し広くしてほしいな', build:'新しい建物ができるところを見たいんだ', deco:'広場がさみしいの。飾りを置いてくれない？', paint:'地面に色があると、歩くのが楽しいんだ', tap:'みんなのおすそわけ、受け取ってあげて', up:'建物をもっと立派にしてほしいな', plant:'木かげがほしい。木を植えてくれない？', flowerpaint:'春だね。花をいっぱい咲かせてほしいな', pond:'暑いねえ。水辺を作ってほしいな', farmbuild:'実りの秋だよ。食べものの建物を増やそう', snowpaint:'雪の道を歩いてみたいな' };
+const QUEST_THANKS = ['ありがとう！','助かったよ','うれしいな','これで安心だ','また頼むね'];
+// きょうの島: 日付で決まる、その日だけの出来事。毎日ちがう顔を見せる
+const DAY_EVENTS = [
+  {k:'rain',   n:'雨の日',         d:'畑がよく育つ。食料+20%'},
+  {k:'market', n:'市の立つ日',     d:'お店がにぎわう。建物のコイン+25%'},
+  {k:'forest', n:'森のめぐみの日', d:'伐採の木材が2倍。木こり小屋も+50%'},
+  {k:'stone',  n:'石工の日',       d:'採掘の石が2倍。石切り場も+50%'},
+  {k:'trader', n:'行商人が来る日', d:'市場の交換がお得（30を渡して15もらえる）'},
+  {k:'guest',  n:'旅人が来る日',   d:'島がにぎわう。幸福度+8'},
+  {k:'calm',   n:'おだやかな日',   d:'コインのおすそわけが1.5倍'},
+];
+let evCache={d:'', seed:0, ev:DAY_EVENTS[0]};
+function dayEvent(dstr){ dstr=dstr||todayStr(); const seed=(S&&S.seed)||0; if (evCache.d===dstr && evCache.seed===seed) return evCache.ev;
+  let h=(seed>>>0)^0x9e3779b9; for (let i=0;i<dstr.length;i++) h=Math.imul(h^dstr.charCodeAt(i), 16777619)>>>0; h^=h>>>13; h=Math.imul(h, 0x5bd1e995)>>>0; h^=h>>>15;
+  const ev=DAY_EVENTS[(h>>>0)%DAY_EVENTS.length]; evCache={d:dstr, seed, ev}; return ev; }
+function evName(ev){ return ev.k==='rain' && seasonIdx()===3 ? '雪の日' : ev.n; }
+function evDesc(ev){ return ev.k==='rain' && seasonIdx()===3 ? '雪どけ水で畑がうるおう。食料+20%' : ev.d; }
+// ---- 島の日記: 遊んだ日ごとに1行と写真1枚。ゴールのかわりに、積み重ねをふり返る場所（島コードには入れない）
+const DIARY_KEY='hiraku.diary'; const esc = t => String(t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let diary=null, snapWant=false, snapAcc=30, diaryT=0;
+function diaryLoad(){ if (diary) return diary; try{ diary=JSON.parse(LS.get(DIARY_KEY)||'[]'); }catch(e){ diary=[]; } if (!Array.isArray(diary)) diary=[]; return diary; }
+function diarySave(){ if (noSave || visiting || !diary) return; // 写真は、はじめの日と新しい12日ぶんだけ残す
+  diary.forEach((e,i)=>{ if (e.img && i>0 && i<diary.length-12) delete e.img; }); if (diary.length>400) diary.splice(1, diary.length-400); LS.set(DIARY_KEY, JSON.stringify(diary)); }
+function diaryToday(){ const d=diaryLoad(); let e=d[d.length-1]; if (!e || e.d!==S.day){ e={d:S.day, n:[]}; d.push(e); } if (!e.n) e.n=[]; return e; }
+function diaryUpdate(){ if (!S || visiting || !S.day) return; const e=diaryToday(); e.pop=totalPop(); e.b=cntB(); e.land=tiles.reduce((n,t)=>n+(t.own?1:0),0); e.built=S.cnt.build||0; e.paint=S.cnt.paint||0; e.ev=dayEvent(S.day).k; e.ring=ringN(); e.era=S.era; }
+function diaryNote(t){ if (!S || visiting || !S.day) return; const e=diaryToday(); if (e.n.length<8 && !e.n.includes(t)) e.n.push(t); }
+function diarySnap(){ try{ const src=renderer.domElement, sz=Math.min(src.width, src.height), c=document.createElement('canvas'); c.width=c.height=200; c.getContext('2d').drawImage(src, (src.width-sz)/2, (src.height-sz)*0.42, sz, sz, 0, 0, 200, 200); diaryToday().img=c.toDataURL('image/jpeg', 0.72); }catch(e){} }
 function genQuests(){ const keys=Object.keys(QUEST_DEFS).filter(k=>QUEST_DEFS[k].season==null && !(k==='up'&&S.era<1)&&!(k==='deco'&&S.era<1)); const picks=[];
   const sk = Object.keys(QUEST_DEFS).find(k=>QUEST_DEFS[k].season===seasonIdx()); const want = (S.era>=1 && sk) ? 2 : 3;
   while (picks.length<want){ const k=keys[(Math.random()*keys.length)|0]; if (!picks.includes(k)) picks.push(k); }
   if (want===2) picks.push(sk);
-  const mul=1+S.era*0.5; return picks.map(k=>({k, need:Math.max(1,Math.round(QUEST_DEFS[k].base*mul)), done:false, claimed:false, s:QUEST_DEFS[k].season!=null})); }
+  ensurePeople(); const p0=(Math.random()*S.people.length)|0;
+  const mul=1+S.era*0.5; return picks.map((k,qi)=>({k, need:Math.max(1,Math.round(QUEST_DEFS[k].base*mul)), done:false, claimed:false, s:QUEST_DEFS[k].season!=null, p:(p0+qi*5)%S.people.length})); }
 function questReward(q){ return {c: Math.max(30, Math.round(incomePerSec()*40)), st: (q&&q.s)?2:1}; }
 function loginBonus(){ const s=Math.min(7,S.streak); return {c: Math.max(50, Math.round(incomePerSec()*60*(1+s*0.25))), w:10*s, s:5*s, st: s>=7?2:(s>=3?1:0)}; }
 function checkQuests(){ let hit=false; for (const q of S.quests){ if (!q.done && (S.cnt[q.k]||0)>=q.need){ q.done=true; hit=true; } } if (hit){ toast('おねがい達成！右上のリストで受け取ろう'); sfx('coin'); renderBadge(); } }
@@ -1543,15 +1641,23 @@ function kindSpecials(kind){ return FUSIONS.filter(r=>r.kind===kind); }
 const NEED_N = {sea:'海', pond:'池', road:'道', flowerp:'花の塗り', snowp:'雪の塗り', beach:'砂浜', forest:'森', rock:'岩'};
 function needText(need){ return Object.keys(need).map(k=>`${B[k]?B[k].n:NEED_N[k]}×${need[k]}`).join('・'); }
 function recipeText(r){ return `${B[r.base].n} のまわりに ${needText(r.need)}${r.kind?`（${KINDS[r.kind].n}だけ）`:''}`; }
-function fusionMatch(j, r){ const cnt={};
-  if (r.kind && curKind()!==r.kind) return false;
+function fusionCount(j){ const cnt={};
   for (const q of neighbors8(j)){ const t=tiles[q]; if (t.t==='w') cnt.sea=(cnt.sea||0)+1; if (t.t==='s') cnt.beach=(cnt.beach||0)+1; if (t.t==='f') cnt.forest=(cnt.forest||0)+1; if (t.t==='r') cnt.rock=(cnt.rock||0)+1; if (t.p==='snow') cnt.snowp=(cnt.snowp||0)+1; if (t.p){ const p=P[t.p]; if (p.water) cnt.pond=(cnt.pond||0)+1; if (p.road) cnt.road=(cnt.road||0)+1; if (p.fl) cnt.flowerp=(cnt.flowerp||0)+1; } if (t.own && t.b && t.b!=='__big') cnt[t.b]=(cnt[t.b]||0)+1; }
+  return cnt; }
+function fusionMatch(j, r){ if (r.kind && curKind()!==r.kind) return false; const cnt=fusionCount(j);
   for (const k in r.need) if ((cnt[k]||0) < r.need[k]) return false; return true; }
+function fusionNear(j){ // あと少しで合体しそうな組み合わせ（足りない数の少ない順）
+  const tl=tiles[j]; if (!tl.own || !tl.b) return []; const out=[]; let cnt=null;
+  for (const r of FUSIONS){ if (r.base!==tl.b) continue; if (r.kind && curKind()!==r.kind) continue; cnt = cnt || fusionCount(j); const miss={}; let n=0; for (const k in r.need){ const d=r.need[k]-(cnt[k]||0); if (d>0){ miss[k]=d; n+=d; } } if (n>0) out.push({r, miss, n}); }
+  return out.sort((a,b)=>a.n-b.n); }
+function nearText(a){ return S.found.includes(a.r.id) ? `あと ${needText(a.miss)} で「${B[a.r.res].n}」になる` : `あと ${needText(a.miss)} で、何かに合体しそう…`; }
+let nearT=-1e9;
+function nearToast(i){ if (S.tut<4 || performance.now()-nearT<15000) return; let best=null; for (const j of [i, ...neighbors8(i)]){ const a=fusionNear(j)[0]; if (a && a.n===1){ best=a; break; } } if (!best) return; nearT=performance.now(); setTimeout(()=>toast(nearText(best)), 900); }
 function checkFusions(i){ if (visiting) return false;
   for (const j of [i, ...neighbors8(i)]){ const tl=tiles[j]; if (!tl.own || !tl.b) continue;
     for (const r of FUSIONS){ if (r.base!==tl.b) continue; if (!fusionMatch(j, r)) continue;
       tl.b=r.res; refreshTile(j); flushInstances(); pop(j); burst(j%N, 1.0, (j/N)|0); sfx('fanfare'); haptic([10,30,10,30,10]); calcEco(); renderRes();
-      if (!S.found.includes(r.id)){ S.found.push(r.id); count('fusion'); showDiscovery(r); } else toast(`${B[r.res].n}になった！`);
+      if (!S.found.includes(r.id)){ S.found.push(r.id); count('fusion'); diaryNote(`「${B[r.res].n}」を見つけた`); showDiscovery(r); } else toast(`${B[r.res].n}になった！`);
       return true; } }
   return false; }
 function showDiscovery(r){ const b=B[r.res];
@@ -1593,16 +1699,19 @@ let ovTab='today';
 function showQuests(tab, extraHtml){
   ovTab = tab||ovTab; let body='';
   if (ovTab==='today'){
-    const lb=loginBonus();
+    const lb=loginBonus(); const ev=dayEvent(), fesOn=S.fes===todayStr();
     body += extraHtml||'';
+    body += `<div class="ev"><div><b>${I.globe}きょうの島: ${evName(ev)}</b><span>${evDesc(ev)}</span></div></div>`;
+    body += `<div class="ev"><div><b>${I.star}お祭り${fesOn?'（開催中）':''}</b><span>${fesOn?'きょういっぱい幸福度+15。夜は花火が上がる':'星3でひらく。きょういっぱい幸福度+15、夜は花火'}</span></div>${fesOn?'':`<button class="btn ${S.stars>=3?'p':''}" data-claim="fes" ${S.stars>=3?'':'disabled style="opacity:.5"'}>ひらく</button>`}</div>`;
     if (S.review && !S.review.seen) body += reviewHtml(S.review, true);
     body += `<div class="q ${S.bonusClaimed?'done':''}"><div class="qi">${I.gift}</div><div class="qt"><div class="qn">ログインボーナス<span class="tag">${S.streak}日連続</span></div><div class="qr">${rewardHtml(lb)}</div></div>${S.bonusClaimed?'<span class="tag g">受取済み</span>':'<button class="btn p" data-claim="bonus">受け取る</button>'}</div>`;
     body += `<div class="streak">${[1,2,3,4,5,6,7].map(d=>`<span class="${d<=((S.streak-1)%7)+1?'on':''}">${d}日</span>`).join('')}</div>`;
     body += `<div class="sub">今日のおねがい（達成で星がもらえる）</div>`;
     S.quests.forEach((q,qi)=>{ const def=QUEST_DEFS[q.k]; const cur=Math.min(q.need,S.cnt[q.k]||0);
-      body += `<div class="q ${q.claimed?'done':''}"><div class="qi">${def.ic}</div><div class="qt"><div class="qn">${def.n} <span class="tag">${cur}/${q.need}</span>${q.s?`<span class="tag g">${SEASONS[def.season].n}のおねがい</span>`:''}</div><div class="qp"><i style="width:${cur/q.need*100}%"></i></div><div class="qr">${rewardHtml(questReward(q))}</div></div>${q.claimed?'<span class="tag g">受取済み</span>':(q.done?`<button class="btn p" data-claim="q${qi}">受け取る</button>`:'')}</div>`; });
+      const who=(q.p!=null && S.people && S.people[q.p]) ? `<div class="qd">${S.people[q.p].n}「${QUEST_SAY[q.k]||''}」</div>` : '';
+      body += `<div class="q ${q.claimed?'done':''}"><div class="qi">${def.ic}</div><div class="qt">${who}<div class="qn">${def.n} <span class="tag">${cur}/${q.need}</span>${q.s?`<span class="tag g">${SEASONS[def.season].n}のおねがい</span>`:''}</div><div class="qp"><i style="width:${cur/q.need*100}%"></i></div><div class="qr">${rewardHtml(questReward(q))}</div></div>${q.claimed?'<span class="tag g">受取済み</span>':(q.done?`<button class="btn p" data-claim="q${qi}">受け取る</button>`:'')}</div>`; });
     if (S.letter){ const l=LETTERS.find(x=>x.id===S.letter.id); if (l){ body += `<div class="sub">住民からの手紙</div><div class="letter"><div class="from">${l.from} より</div><div class="body">${l.t}</div><div class="foot"><div class="qr">${rewardHtml(letterReward())}</div>${S.letter.claimed?'<span class="tag g">かなえた</span>':(S.letter.done?'<button class="btn p" data-claim="letter">受け取る</button>':'<span class="tag">まだ</span>')}</div></div>`; } }
-    body += `<p style="margin:10px 0 0">星は「飾り」タブの さくら・灯台・神社・気球 と交換できます。日付が変わると新しいおねがいと手紙が届きます。</p>`;
+    body += `<p style="margin:10px 0 0">星は、お祭り・世界・「飾り」タブの さくら・灯台・神社・気球 に使えます。日付が変わると、新しいおねがいと手紙が届き、島の出来事も変わります。</p>`;
   } else if (ovTab==='stats'){
     const nt=nextTitle(); const L=S.life;
     body += `<div class="title-badge">${I.star}${titleOf()}</div><div class="qr" style="margin-bottom:6px">${nt?`次の称号「${nt.name}」まで 目標あと${nt.n-S.goals.length}件`:'最高の称号です'}</div>`;
@@ -1611,6 +1720,13 @@ function showQuests(tab, extraHtml){
     if (S.review) body += reviewHtml(S.review, false); else body += `<p>月曜日になると「先週のふりかえり」がここに届きます。</p>`;
     ensurePeople(); const np=Math.min(S.people.length, Math.max(1, Math.floor(S.pop/4)));
     body += `<div class="sub">この島の住民（${np}人。歩いている人をタップすると話せる）</div><div class="ppl">${S.people.slice(0,np).map(p=>`<span class="pp"><b>${p.n}</b> ${TRAITS[p.tr].n}</span>`).join('')}</div>`;
+  } else if (ovTab==='diary'){
+    diaryUpdate(); const d=diaryLoad(), first=d[0], cur=d[d.length-1]; const md = x => { const a=String(x||'').split('-'); return a.length===3 ? `${+a[1]}/${+a[2]}` : ''; };
+    body += `<div class="title-badge">${I.land}年輪 ${ringN()}本</div><p style="margin:6px 0 8px">遊んだ日の数だけ、島に年輪がふえる。ゴールはない。きょうの島を、きょうの気分で。</p>`;
+    if (first && cur && first!==cur && first.img && cur.img) body += `<div class="dycmp"><figure><img src="${first.img}" alt="">はじめの日（${md(first.d)}）</figure><figure><img src="${cur.img}" alt="">きょう（${md(cur.d)}）</figure></div>`;
+    body += `<div class="sub">きょうのひとこと</div><input id="inMemo" maxlength="40" placeholder="（例）川ぞいに花を植えた" value="${esc(cur.memo||'')}">`;
+    body += `<div class="sub">これまでの日々</div>` + d.slice().reverse().slice(0,60).map(e=>{ const ev=DAY_EVENTS.find(x=>x.k===e.ev); return `<div class="dy">${e.img?`<img src="${e.img}" alt="">`:''}<div><div class="dd">${md(e.d)}　年輪${e.ring||1}本目${ev?'　'+ev.n:''}</div><div class="dt">人口${e.pop||0}人・建物${e.b||0}・土地${e.land||0}マス${e.built?`・建てた${e.built}回`:''}${e.paint?`・塗った${e.paint}マス`:''}${e.n&&e.n.length?'<br>'+e.n.map(esc).join('、'):''}${e.memo?`<br>「${esc(e.memo)}」`:''}</div></div></div>`; }).join('');
+    body += `<p style="margin:10px 0 0;font-size:11px">写真は、遊んでいるあいだに自動で1日1枚のこります。日記はこの端末の中だけに保存され、島コードには入りません。</p>`;
   } else if (ovTab==='badges'){
     const doneN=S.goals.length; const nt=nextTitle();
     body += `<div class="title-badge">${I.medal}${titleOf()}</div><div class="qr" style="margin-bottom:6px">バッジ ${doneN} / ${GOALS.length}${nt?`　次の称号まであと${nt.n-doneN}個`:''}</div>`;
@@ -1624,14 +1740,16 @@ function showQuests(tab, extraHtml){
     body += `<div class="sub">達成 ${doneN} / ${GOALS.length}</div><div class="list">` + list.map(({g,done,can})=>{ const cur=Math.min(g.need,g.v());
       return `<div class="q ${done?'done':''}"><div class="qi">${I.starS}</div><div class="qt"><div class="qn">${g.n}</div>${done?'':`<div class="qp"><i style="width:${cur/g.need*100}%"></i></div>`}<div class="qr">${rewardHtml(g.r)}</div></div>${done?'<span class="tag g">達成</span>':(can?`<button class="btn p" data-claim="g:${g.id}">受け取る</button>`:`<span class="tag">${fmt(cur)}/${fmt(g.need)}</span>`)}</div>`; }).join('') + `</div>`;
   }
-  overlay(`<h2>${I.quest}毎日コツコツ</h2><div class="ovtabs"><button class="tab ${ovTab==='today'?'on':''}" data-t="today">今日</button><button class="tab ${ovTab==='goals'?'on':''}" data-t="goals">目標</button><button class="tab ${ovTab==='badges'?'on':''}" data-t="badges">バッジ</button><button class="tab ${ovTab==='stats'?'on':''}" data-t="stats">記録</button></div>${body}<div class="row"><button class="btn p" id="bOk">閉じる</button></div>`);
+  overlay(`<h2>${I.quest}毎日コツコツ</h2><div class="ovtabs"><button class="tab ${ovTab==='today'?'on':''}" data-t="today">今日</button><button class="tab ${ovTab==='goals'?'on':''}" data-t="goals">目標</button><button class="tab ${ovTab==='badges'?'on':''}" data-t="badges">バッジ</button><button class="tab ${ovTab==='stats'?'on':''}" data-t="stats">記録</button><button class="tab ${ovTab==='diary'?'on':''}" data-t="diary">日記</button></div>${body}<div class="row"><button class="btn p" id="bOk">閉じる</button></div>`);
   $('bOk').onclick=closeOv;
+  if ($('inMemo')) $('inMemo').oninput=()=>{ diaryToday().memo=$('inMemo').value.slice(0,40); diaryT=0; };
   $('ovCard').querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{ const g=GOALS.find(x=>x.id===b.dataset.b); if (!g) return; const done=S.goals.includes(g.id); toast(done ? `${g.n}: 達成！` : `${g.n}: ${fmt(Math.min(g.need,g.v()))} / ${fmt(g.need)}`); });
   $('ovCard').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>showQuests(b.dataset.t));
   $('ovCard').querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>{ const c=b.dataset.claim;
     if (c==='bonus'){ if (S.bonusClaimed) return; giveReward(loginBonus()); S.bonusClaimed=true; }
-    else if (c[0]==='q'){ const q=S.quests[+c.slice(1)]; if (!q||q.claimed||!q.done) return; giveReward(questReward(q)); q.claimed=true; }
-    else if (c==='letter'){ if (!S.letter||!S.letter.done||S.letter.claimed) return; giveReward(letterReward()); S.letter.claimed=true; count('letter'); }
+    else if (c[0]==='q'){ const q=S.quests[+c.slice(1)]; if (!q||q.claimed||!q.done) return; giveReward(questReward(q)); q.claimed=true; if (q.p!=null && S.people && S.people[q.p]) toast(`${S.people[q.p].n}「${QUEST_THANKS[(Math.random()*QUEST_THANKS.length)|0]}」`); }
+    else if (c==='fes'){ if (S.fes===todayStr() || S.stars<3) return; S.stars-=3; S.fes=todayStr(); calcEco(); diaryNote('お祭りをひらいた'); fesNow=6; toast('お祭りがはじまった！'); }
+    else if (c==='letter'){ if (!S.letter||!S.letter.done||S.letter.claimed) return; giveReward(letterReward()); S.letter.claimed=true; count('letter'); diaryNote('手紙の願いをかなえた'); }
     else if (c==='review'){ if (!S.review||S.review.seen) return; if (S.review.days>=3) giveReward({st:1}); S.review.seen=true; }
     else { const id=c.slice(2); const g=GOALS.find(x=>x.id===id); if (!g||S.goals.includes(id)||g.v()<g.need) return; giveReward(g.r); S.goals.push(id); }
     sfx('fanfare'); haptic([10,30,10]); renderRes(); renderItems(); lastBadge=-1; renderBadge(); showQuests(ovTab); });
@@ -1642,7 +1760,7 @@ const amb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05,5,4), new THRE
 amb.frustumCulled = false; world.add(amb);
 const ambP = []; for (let i=0;i<AMB_N;i++) ambP.push({x:0,y:0,z:0,vx:0,vy:0,phase:Math.random()*6.28, life:Math.random(), sc:1});
 let ambType = null;
-const AMB_COL = {cloud:[0xffffff,0xf4f9ff], petal:[0xffb7d5,0xffd4e6,0xff9fc7], leaf:[0xe08a3d,0xd9534f,0xf2c94c], snow:[0xffffff,0xf0f6ff], firefly:[0xd8ff6a,0xfff29a], bubble:[0xcfefff,0xffffff], sparkle:[0xffd0ff,0xfff0a0,0xa0e8ff]};
+const AMB_COL = {rain:[0xa9cfe8,0xd3e6f4], cloud:[0xffffff,0xf4f9ff], petal:[0xffb7d5,0xffd4e6,0xff9fc7], leaf:[0xe08a3d,0xd9534f,0xf2c94c], snow:[0xffffff,0xf0f6ff], firefly:[0xd8ff6a,0xfff29a], bubble:[0xcfefff,0xffffff], sparkle:[0xffd0ff,0xfff0a0,0xa0e8ff]};
 function ambReset(p, init){
   const cx=cam.tx+(N-1)/2, cz=cam.tz+(N-1)/2; p.x=cx+(Math.random()-0.5)*26; p.z=cz+(Math.random()-0.5)*26; p.phase=Math.random()*6.28; p.life=Math.random();
   switch(ambType){
@@ -1650,6 +1768,7 @@ function ambReset(p, init){
     case 'leaf':  p.y=init?Math.random()*7:7; p.vy=-(0.6+Math.random()*0.5); p.sc=1; break;
     case 'snow':  p.y=init?Math.random()*8:8; p.vy=-(0.35+Math.random()*0.35); p.sc=0.9; break;
     case 'firefly': p.y=0.7+Math.random()*1.6; p.vy=0; p.sc=0.7; break;
+    case 'rain':  p.y=init?Math.random()*8:8; p.vy=-(7+Math.random()*3); p.sc=1; break;
     case 'bubble': p.y=init?Math.random()*8:0.6; p.vy=0.5+Math.random()*0.8; p.sc=0.5+Math.random()*0.8; break;
     case 'cloud': p.y=2.5+Math.random()*4; p.vy=0; p.sc=2.2+Math.random()*2.2; break;
     default: p.y=1+Math.random()*5; p.vy=0; p.sc=0.6; break;
@@ -1660,13 +1779,13 @@ function ambUpdate(dt, t, night){
   if (!ambType) return;
   const vis = ambType==='firefly' ? Math.max(0, night*1.5-0.3) : ambType==='sparkle' ? 0.6+night*0.4 : 1;
   for (let i=0;i<AMB_N;i++){ const p=ambP[i];
-    p.y += p.vy*dt; p.x += Math.sin(t*1.5+p.phase)*dt*0.5; if (ambType==='cloud') p.x += dt*0.35; p.z += Math.cos(t*1.1+p.phase)*dt*0.3;
+    p.y += p.vy*dt; if (ambType!=='rain'){ p.x += Math.sin(t*1.5+p.phase)*dt*0.5; if (ambType==='cloud') p.x += dt*0.35; p.z += Math.cos(t*1.1+p.phase)*dt*0.3; }
     let sc=p.sc;
     if (ambType==='firefly'){ p.y += Math.sin(t*2+p.phase)*dt*0.3; sc *= 0.5+0.5*Math.max(0,Math.sin(t*3+p.phase*3)); }
     if (ambType==='sparkle'){ sc *= Math.max(0, Math.sin(t*2+p.phase)); }
     if ((p.vy<0 && p.y<0.55) || (p.vy>0 && p.y>8.5)) ambReset(p,false);
     const cx=cam.tx+(N-1)/2, cz=cam.tz+(N-1)/2; if (Math.abs(p.x-cx)>15 || Math.abs(p.z-cz)>15) ambReset(p,false);
-    sc *= vis; _m.compose(_p.set(p.x,p.y,p.z), _q.identity(), _s.set(sc, ambType==='petal'||ambType==='leaf'?sc*0.4:sc, sc)); amb.setMatrixAt(i,_m);
+    sc *= vis; _m.compose(_p.set(p.x,p.y,p.z), _q.identity(), ambType==='rain' ? _s.set(sc*0.3, sc*5, sc*0.3) : _s.set(sc, ambType==='petal'||ambType==='leaf'?sc*0.4:sc, sc)); amb.setMatrixAt(i,_m);
   }
   amb.instanceMatrix.needsUpdate=true;
 }
@@ -1679,7 +1798,8 @@ function makeBird(){ const g=new THREE.Group(); const b=sph(g,0.12,0xf8f8f8,0,0,
 function setRoamers(kind){ roamers.forEach(r=>world.remove(r.g)); roamers.length=0; if (!kind) return; const n = kind==='fish'?8:kind==='bird'?6:kind==='ship'?4:5;
   for (let i=0;i<n;i++){ const g = kind==='fish'?makeFish():kind==='bird'?makeBird():kind==='ship'?makeShip():makeCar(); const r={g, kind, cx:(N-1)/2+(Math.random()-0.5)*12, cz:(N-1)/2+(Math.random()-0.5)*12, r:4+Math.random()*9, h: kind==='fish'?(2.2+Math.random()*3):kind==='bird'?(4.5+Math.random()*2.5):kind==='ship'?(5+Math.random()*2.5):(3.2+Math.random()*2.5), sp:(0.12+Math.random()*0.18)*(Math.random()<0.5?1:-1), ph:Math.random()*6.28}; world.add(g); roamers.push(r); } }
 function roamUpdate(dt, t){ for (const r of roamers){ const a=r.ph+t*r.sp; const x=r.cx+Math.cos(a)*r.r, z=r.cz+Math.sin(a)*r.r; const y=r.h+Math.sin(t*1.3+r.ph)*0.25; const dx=-Math.sin(a)*r.sp, dz=Math.cos(a)*r.sp; r.g.position.set(x,y,z); r.g.rotation.y=Math.atan2(-dz,dx); if (r.g.userData.tail) r.g.userData.tail.rotation.y=Math.sin(t*8+r.ph)*0.5; if (r.g.userData.wings){ const f=Math.sin(t*6+r.ph)*0.5; r.g.userData.wings[0].rotation.x=f; r.g.userData.wings[1].rotation.x=-f; } } }
-function ambTypeFor(){ if (T.amb) return T.amb; if (!T.seasons) return null; const sp=SEASONS[seasonIdx()]; if (T.k==='magic' && sp.part==='firefly') return 'sparkle'; return sp.part; }
+function ambTypeFor(){ if (T.amb) return T.amb; if (!T.seasons) return null; const sp=SEASONS[seasonIdx()]; if (dayEvent().k==='rain' && sp.part!=='snow') return 'rain'; // 雨の日（冬は雪のまま）
+  if (T.k==='magic' && sp.part==='firefly') return 'sparkle'; return sp.part; }
 function applyTheme(){
   T = WORLDS[S.world] || WORLDS.island;
   const g = T.ground, sg = (T.seasons ? SEASONS[seasonIdx()].ground : [1,1,1]);
@@ -1699,7 +1819,7 @@ function showWorlds(){
   $('bOk').onclick=closeOv;
   $('ovCard').querySelectorAll('[data-season]').forEach(b=>b.onclick=()=>{ const v=+b.dataset.season; S.seasonLock = v<0 ? null : v; applyTheme(); renderItems(); sfx('tick'); showWorlds(); });
   $('ovCard').querySelectorAll('[data-world]').forEach(b=>b.onclick=()=>{ const k=b.dataset.world; const w=WORLDS[k];
-    if (!S.worlds.includes(k)){ if (S.era<w.unlock.era || S.stars<w.unlock.st) return; S.stars-=w.unlock.st; S.worlds.push(k); sfx('fanfare'); haptic([20,40,20]); toast(`${w.n}をひらいた！`); } else sfx('land');
+    if (!S.worlds.includes(k)){ if (S.era<w.unlock.era || S.stars<w.unlock.st) return; S.stars-=w.unlock.st; S.worlds.push(k); diaryNote(`${w.n}をひらいた`); sfx('fanfare'); haptic([20,40,20]); toast(`${w.n}をひらいた！`); } else sfx('land');
     S.world=k; applyTheme(); renderItems(); setHint(); renderRes(); showWorlds(); });
 }
 // ---------------------------------------------------------------- 島の写真
@@ -1742,21 +1862,24 @@ function showInfo(i){
   $('infoT').innerHTML = tileName(tl) + (tl.b && lv>1 ? `<span class="tag g">Lv${lv} 効果×${LV_MULT[lv-1]}</span>` : '');
   let d='', acts=[];
   if (tl.b){ const b=B[tl.b]; d=b.d; const notes=[];
-    if (b.pop){ if (nearRoad(i)) notes.push('道に面して人口+25%'); if (nearDeco(i)) notes.push('飾りが隣で+10%'); if (eco.hm<1) notes.push('幸福度が低くて人が住み着きにくい（飾りを増やそう）'); }
+    if (b.pop){ notes.push(nearRoad(i) ? '道に面して人口+25%' : '隣に道を塗ると人口+25%（塗るタブ・無料）'); notes.push(nearDeco(i) ? '飾りが隣で+10%' : '隣に飾りを置くと+10%'); if (eco.hm<1) notes.push('幸福度が低くて人が住み着きにくい（飾りを増やそう）'); }
     if (tl.b==='farm'||tl.b==='bigfarm'){ notes.push(nearWaterOrMill(i) ? '池か風車が隣で食料×1.5' : '池か風車を隣に置くと食料×1.5'); }
     if (tl.b==='market'){ const n=nearHomes(i); notes.push(`隣の家${n}軒でコイン+${(0.3*n).toFixed(1)}/秒`); }
+    if (!visiting && tl.own && tipBase(i)>0){ const w=tipWait(i); if (w>0) notes.push(`コインのおすそわけは、あと${w}秒でたまる`); }
+    if (!visiting) fusionNear(i).filter(a=>a.n<=2).slice(0,2).forEach(a=>notes.push(nearText(a)));
     if (notes.length) d += '。' + notes.join('。');
+    if (TRADE_SHOPS.includes(tl.b) && tl.own){ acts.push(['trade',`木材30 → 石${tradeGet()}`,'',I.stone]); acts.push(['trade2',`石30 → 木材${tradeGet()}`,'',I.wood]); }
     if (lv<3 && tl.b!=='bridge') acts.push(['up',`強化 Lv${lv+1}（${costText(upCost(tl.b,lv))}）`,'g',I.up]);
     acts.push(['remove','撤去','d',I.trash]); }
-  else if (!tl.own){ d = tl.t==='w' ? '海。村になったら埋め立てて土地にできる（石40）' : `開拓して自分の土地にする（${landCost()}コイン）`; if (tl.t!=='w') acts.push(['buy','開拓する','p',I.flag]); else if (S.era>=2 && neighbors4(i).some(j=>tiles[j].own)) acts.push(['fill','埋め立て（石40）','g',I.wave]); }
-  else if (isWater){ d='池。埋め立てると建てられる'; if (S.era>=2) acts.push(['fill','埋め立て（石40）','g',I.wave]); }
+  else if (!tl.own){ d = tl.t==='w' ? `海。村になったら埋め立てて土地にできる（石${fillCost()}）` : `開拓して自分の土地にする（${landCost()}コイン）`; if (tl.t!=='w') acts.push(['buy','開拓する','p',I.flag]); else if (S.era>=2 && neighbors4(i).some(j=>tiles[j].own)) acts.push(['fill',`埋め立て（石${fillCost()}）`,'g',I.wave]); }
+  else if (isWater){ d='池。埋め立てると建てられる'; if (S.era>=2) acts.push(['fill',`埋め立て（石${fillCost()}）`,'g',I.wave]); }
   else if (tl.t==='f'){ d='木材が手に入る。木こり小屋の隣に残すと毎秒木材が増える'; acts.push(['clear','伐採する','g',I.axe]); }
   else if (tl.t==='r'){ d='石が手に入る。石切り場の隣に残すと毎秒石が増える'; acts.push(['mine','採掘する','g',I.pick]); }
   else { d='何でも建てられる土地。下のメニューから選んでタップ'; acts.push(['plant','木を植える（5コイン）','',I.deco]); }
   $('infoD').textContent = d;
   if (visiting) acts=[];
   $('infoA').innerHTML = acts.map(a=>`<button class="btn ${a[2]}" data-k="${a[0]}">${a[3]}${a[1]}</button>`).join('');
-  $('infoA').querySelectorAll('.btn').forEach(b=>b.onclick=()=>{ const r=act(i,b.dataset.k, innerWidth/2, innerHeight*0.45); if (r) { hideInfo(); calcEco(); renderRes(); } });
+  $('infoA').querySelectorAll('.btn').forEach(b=>b.onclick=()=>{ const r=act(i,b.dataset.k, innerWidth/2, innerHeight*0.45); if (r) { if (b.dataset.k.startsWith('trade')){ renderRes(); showInfo(i); } else { hideInfo(); calcEco(); renderRes(); } } });
   $('info').style.display='block';
   $('info').style.bottom = ($('bottom').offsetHeight + 8) + 'px';
 }
@@ -1879,8 +2002,8 @@ function showSettings(){
   $('swSh').onclick=()=>{ shadowsOn=!shadowsOn; LS.set('hiraku.shadow', shadowsOn?'1':'0'); renderer.shadowMap.enabled=shadowsOn; sun.castShadow=shadowsOn; matCache && Object.values(matCache).forEach(m=>m.needsUpdate=true); $('swSh').classList.toggle('on',shadowsOn); };
   $('inName').onchange=()=>{ S.name=$('inName').value.trim().slice(0,12); renderRes(); };
   $('bOk').onclick=()=>{ S.name=$('inName').value.trim().slice(0,12); renderRes(); closeOv(); }; $('bHelp').onclick=showGuide;
-  $('bReset').onclick=()=>{ overlay(`<h2>最初から？</h2><p>いまの島は消えます。この操作は戻せません。</p><div class="row"><button class="btn" id="bNo">やめる</button><button class="btn d" id="bYes">消して始める</button></div>`);
-    $('bNo').onclick=showSettings; $('bYes').onclick=()=>{ noSave=true; LS.del(SAVE_KEY); location.reload(); }; };
+  $('bReset').onclick=()=>{ overlay(`<h2>最初から？</h2><p>いまの島と島の日記は消えます。この操作は戻せません。</p><div class="row"><button class="btn" id="bNo">やめる</button><button class="btn d" id="bYes">消して始める</button></div>`);
+    $('bNo').onclick=showSettings; $('bYes').onclick=()=>{ noSave=true; LS.del(SAVE_KEY); LS.del(DIARY_KEY); location.reload(); }; };
 }
 function showShapeSelect(){
   let html = `<h2>${I.land}島の形をえらぶ</h2><p style="margin:0 0 4px">あとから変えられません。どれでも同じように遊べます。</p>`;
@@ -1893,13 +2016,16 @@ const GUIDE = [
     '<b>開拓</b>タブで暗い土地を買い、森を<b>伐採</b>、岩を<b>採掘</b>して材料を集める',
     '<b>住まい</b>を建てると人が住む。<b>畑</b>の食料の分だけ人口が増える',
     '人口が増えると 集落→村→町→都市→大都市 と発展し、新しい建物が増える',
-    '人口と幸福度でコインが毎秒たまる。建物をタップしてもコインがもらえる',
-    '<b>道</b>に面した家は人口+25%。<b>飾り</b>で幸福度を上げるとコインも増える',
+    '人口と幸福度でコインが毎秒たまる。建物の上に<b>コインのしるし</b>が出たら、タップで<b>おすそわけ</b>を受け取れる（まわりの分もまとめて）。しるしの無い建物をタップすると、説明・強化・合体のヒントが出る',
+    '<b>道</b>に面した家は人口+25%。<b>飾り</b>や花の塗りで幸福度が上がる。<b>70%で人口+10%、90%で+20%</b>。人が増えるほど幸福度は下がるので、街に合わせて飾りを足していく',
+    '木材や石が足りないときは、<b>市場</b>をタップすると、もう片方と交換できる（30を渡して10）',
     '<b>塗る</b>タブで地面に色を塗って、自分だけの模様の世界を描こう',
     '1本指でドラッグ: 移動 / 2本指: ズーム / 右の回転ボタン: 視点回転',
   ]],
   ['毎日コツコツ', [
-    '<b>毎日コツコツ</b>: 毎日開くと連続ボーナス。「今日のおねがい」3つと「目標」を達成すると<b>星</b>がもらえる',
+    '<b>毎日コツコツ</b>: 毎日開くと連続ボーナス。住民からの「今日のおねがい」3つと「目標」を達成すると<b>星</b>がもらえる',
+    '<b>きょうの島</b>: 雨の日、市の立つ日、行商人が来る日…。日ごとに島の出来事が変わる。星3で<b>お祭り</b>もひらける',
+    '<b>島の日記</b>: 遊んだ日ごとに、島のようすと写真が1枚のこる。ゴールはない。年輪（遊んだ日の数）を重ねて、はじめの日とくらべてみよう',
     '星は さくら・灯台・神社・気球 と交換。建物は<b>強化</b>でLv3まで育つ',
     'カメラボタンで<b>島の写真</b>を撮って共有できる。住民からの<b>手紙</b>の願いをかなえると星がもらえる',
   ]],
@@ -1938,7 +2064,7 @@ function showHelp(){ // はじめての人に見せる短い案内。細かい�
   $('bOk').onclick=closeOv; $('bMore').onclick=showGuide;
 }
 function eraUp(newEra){
-  S.era = newEra; const e=ERAS[newEra]; const unl = Object.keys(B).filter(k=>B[k].era===newEra && B[k].cat!=='found' && B[k].cat!=='none' && !B[k].custom && (!B[k].world || B[k].world===S.world) && (B[k].season==null || B[k].season===seasonIdx()));
+  S.era = newEra; const e=ERAS[newEra]; diaryNote(`${e.n}になった`); const unl = Object.keys(B).filter(k=>B[k].era===newEra && B[k].cat!=='found' && B[k].cat!=='none' && !B[k].custom && (!B[k].world || B[k].world===S.world) && (B[k].season==null || B[k].season===seasonIdx()));
   sfx('fanfare'); haptic([30,40,30]);
   overlay(`<h2>${I.star}${e.n} になった！</h2><p>${e.msg}</p>${unl.length?`<p style="margin-bottom:4px">新しく建てられるもの</p><div class="unl">${unl.map(k=>`<div class="un"><img src="${THUMB[k]}" alt=""><span>${B[k].n}</span></div>`).join('')}</div>`:''}
     <div class="row"><button class="btn p" id="bOk">つづける</button></div>`);
@@ -2137,7 +2263,7 @@ function bgmTick(){
 // ---------------------------------------------------------------- save / load
 let noSave=false; // 「最初から」「読み込み」のあとの再読み込みで、閉じるときの保存が上書きしないように
 let visiting=false; // 島コードで他の人の島を見学中（変更も保存もしない）
-function unpackTiles(arr){ tiles.length=0; arr.forEach(a=>tiles.push({t:a[0], own:!!a[1], b:a[2]||null, p:a[3]||null, v:a[4]/1000, l:a[5]||1, r:a[6]||0, ref:(a[7]!=null&&a[7]>=0)?a[7]:undefined})); }
+function unpackTiles(arr){ tiles.length=0; arr.forEach(a=>tiles.push({t:a[0], own:!!a[1], b:a[2]||null, p:a[3]||null, v:a[4]/1000, l:a[5]||1, r:a[6]||0, ref:(a[7]!=null&&a[7]>=0)?a[7]:undefined, ct:a[8]||0})); tipDirty=true; }
 function parseCode(v){ v=(v||'').trim(); if (!v.startsWith('HIRAKU1.')) return null; try{ const d=JSON.parse(decodeURIComponent(escape(atob(v.slice(8))))); if (!d.s||!d.tl||d.tl.length!==N*N) return null; return d; }catch(e){ return null; } }
 function makeCode(){ save(); const raw=LS.get(SAVE_KEY)||''; return 'HIRAKU1.'+btoa(unescape(encodeURIComponent(raw))); }
 function visitLink(code){ return location.origin + location.pathname + '#visit=' + encodeURIComponent(code); }
@@ -2145,8 +2271,9 @@ function enterVisit(d){ noSave=true; visiting=true; S=Object.assign(newState(), 
   cam.tx=0; cam.tz=0; cam.dist=18; calcEco(); applyTheme(); renderTabs(); renderItems(); renderRes(); hideInfo(); closeOv();
   $('visit').style.display='flex'; $('visitT').textContent=`${S.name||'なまえのない'}島を見学中`; $('hint').innerHTML='見学中。タップで建物の説明が見られる。自分の島には「もどる」で帰れる'; }
 $('visitBack').onclick=()=>{ noSave=true; location.hash=''; location.reload(); };
-function packTiles(){ return tiles.map(t => [t.t, t.own?1:0, t.b||'', t.p||'', Math.round(t.v*1000), t.l||1, t.r||0, t.ref==null?-1:t.ref]); }
+function packTiles(){ return tiles.map(t => [t.t, t.own?1:0, t.b||'', t.p||'', Math.round(t.v*1000), t.l||1, t.r||0, t.ref==null?-1:t.ref, t.ct?Math.round(t.ct):0]); }
 function save(){ if (!S || noSave) return; S.time=Date.now(); S.cam={tx:cam.tx,tz:cam.tz,dist:cam.dist,ang:cam.ang};
+  diaryUpdate(); if (Date.now()-diaryT>30000 || document.hidden){ diaryT=Date.now(); diarySave(); }
   try{ LS.set(SAVE_KEY, JSON.stringify({s:S, tl:packTiles()})); }catch(e){} }
 // ---------------------------------------------------------------- 島（複数の島を行き来する）
 function ensureIslands(){ if (!S.islands || !S.islands.length){ S.islands=[{n:'はじまりの島', seed:S.seed, shape:S.shape||'round', kind:'green', pop:S.pop||0, eco:{}, tl:null}]; S.isle=0; } if (S.isle==null || !S.islands[S.isle]) S.isle=0; }
@@ -2163,7 +2290,7 @@ function hasPort(){ return tiles.some(t=>t.own && t.b==='port'); }
 function findIsland(){ const cost=isleCost(); if (S.era<2) return fail2('村になると航海できます'); if (!hasPort()) return fail2('この島に「港」を建てると船が出せる（仕事タブ）'); if (!canPay(cost)) return fail2('材料が足りない（'+costText(cost)+'）');
   pay(cost); const rnd=rngFrom((Math.random()*1e9)|0); const kinds=Object.keys(KINDS); const shapes=Object.keys(SHAPES);
   const isl={n:isleName(rnd), seed:(rnd()*1e9)|0, shape:shapes[(rnd()*shapes.length)|0], kind:kinds[(rnd()*kinds.length)|0], pop:0, eco:{}, tl:null};
-  S.islands.push(isl); count('isle'); sfx('fanfare'); haptic([20,40,20]); goIsland(S.islands.length-1); closeOv();
+  S.islands.push(isl); count('isle'); diaryNote(`${isl.n}を見つけた`); sfx('fanfare'); haptic([20,40,20]); goIsland(S.islands.length-1); closeOv();
   overlay(`<h2>${I.ship}新しい島を見つけた！</h2><div class="disc"><div class="zq" style="width:64px;height:64px;font-size:30px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--paper3)">${I.land}</div><div><div class="qn">${isl.n}</div><div class="qd">${KINDS[isl.kind].n}・${SHAPES[isl.shape].n}。${KINDS[isl.kind].d}</div></div></div><p>まんなかの土地から開拓できる。コインや材料は島のあいだで共通。島は右の船ボタンで行き来できる。</p><p style="color:var(--accent)">この島だけの名物（合体）が${kindSpecials(isl.kind).length}つある。図鑑のヒントを見てみよう。</p><div class="row"><button class="btn p" id="bOk">上陸する</button></div>`); $('bOk').onclick=closeOv; return true; }
 function fail2(m){ toast(m); sfx('no'); return false; }
 function showIslands(){ ensureIslands(); const cost=isleCost();
@@ -2185,10 +2312,10 @@ function load(){
 setInterval(save, 5000);
 if ('serviceWorker' in navigator && !NATIVE && /^https?:/.test(location.protocol) && !/claude\.ai|claudeusercontent/.test(location.host)) { navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 document.addEventListener('visibilitychange', ()=>{ if (document.hidden) save(); });
-window.addEventListener('pagehide', save);
+window.addEventListener('pagehide', ()=>{ save(); diarySave(); });
 
 // ---------------------------------------------------------------- game loop
-let last=performance.now(), acc=0, popAcc=0, dayT=0, dayAcc=0; const perf={on:true, n:0, t:0};
+let last=performance.now(), acc=0, popAcc=0, dayT=0, dayAcc=0, fesAcc=0, fesNow=0; const perf={on:true, n:0, t:0};
 const _sky = new THREE.Color();
 function tick(dt){
   // 収入
@@ -2199,7 +2326,8 @@ function tick(dt){
   let ne=S.era; while (ERAS[ne+1] && totalPop()>=ERAS[ne+1].pop) ne++;
   if (ne>S.era) eraUp(ne);
   // 日付が変わったら新しい一日
-  dayAcc += dt; if (dayAcc>5){ dayAcc=0; if (todayStr()!==S.day){ newDay(); applyTheme(); renderItems(); lastBadge=-1; renderBadge(); if (!$('ov').classList.contains('show')) showQuests('today', '<p>日付が変わった！新しいおねがいが届きました。</p>'); } }
+  snapAcc += dt; if (snapAcc>45){ snapAcc=0; snapWant=true; }   // 日記の写真（その日の最後の1枚がのこる）
+  dayAcc += dt; if (dayAcc>5){ dayAcc=0; if (todayStr()!==S.day){ newDay(); calcEco(); applyTheme(); renderItems(); lastBadge=-1; renderBadge(); if (!$('ov').classList.contains('show')) showQuests('today', '<p>日付が変わった！新しいおねがいが届きました。</p>'); } }
 }
 function frame(now){
   requestAnimationFrame(frame);
@@ -2224,8 +2352,11 @@ function frame(now){
     if (g.userData.bounce){ g.userData.bounce-=dt*3; const b=Math.max(0,g.userData.bounce); g.scale.set(1+b*0.12,1-b*0.15+Math.sin(b*Math.PI)*0.2,1+b*0.12); if (b<=0){ g.scale.set(1,1,1); g.userData.bounce=0; } } }
   for (let i=particles.length-1;i>=0;i--){ const p=particles[i]; p.userData.life-=dt*(p.userData.decay||1.6); p.userData.v.y-=(p.userData.g!==undefined?p.userData.g:9)*dt; p.position.addScaledVector(p.userData.v, dt); p.rotation.x+=dt*5; p.rotation.z+=dt*3; p.scale.setScalar(Math.max(0.01,p.userData.life)*(p.userData.base||1)); if (p.userData.life<=0){ world.remove(p); particles.splice(i,1); } }
   selMesh.material.opacity = 0.45+0.25*Math.sin(t*6);
-  if (S){ updateWalkers(dt); ambUpdate(dt, t, night); roamUpdate(dt, t); bgmTick(); bubbleUpdate(); chatUpdate(dt); }
+  if (S){ updateWalkers(dt); ambUpdate(dt, t, night); roamUpdate(dt, t); bgmTick(); bubbleUpdate(); chatUpdate(dt); tipUpdate(dt, t);
+    // お祭りの花火（ひらいた直後に6発、あとは夜のあいだ）
+    if (eco.fes && !visiting){ fesAcc+=dt; if ((fesNow>0 && fesAcc>0.45) || (night>0.5 && fesAcc>2.6)){ fesAcc=0; if (fesNow>0) fesNow--; burst((N-1)/2+cam.tx+(Math.random()-0.5)*9, 3+Math.random()*1.8, (N-1)/2+cam.tz+(Math.random()-0.5)*9); } } }
   renderer.render(scene, camera);
+  if (snapWant && S && !visiting){ snapWant=false; diarySnap(); }
 }
 function resize(){ renderer.setSize(innerWidth, innerHeight, false); camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); updateCamera(); }
 window.addEventListener('resize', resize);
@@ -2252,7 +2383,7 @@ function boot(){
   requestAnimationFrame(frame);
   setTimeout(()=>$('loading').classList.add('hide'), 200);
 }
-window.__hiraku = { get S(){ return S; }, tiles, eco:()=>eco, act, calcEco, renderRes, tileAt, cam, updateCamera, applyTheme, walkers, bgm, sfx, initAudio, audioState:()=>({mode:bgm.mode, world:bgm.world, se:Object.keys(seBuf).length, t:bgmEl?+bgmEl.currentTime.toFixed(2):0, paused:bgmEl?bgmEl.paused:true, bad:Object.keys(bgmBad), needTap:bgmNeedTap}), showQuests, talk, walkerAt, showEditor, goIsland, chat, chatStart, chatEnd, curKind, B, THUMB, makeBuilding, makeWalker, get ED(){ return ED; } };
+window.__hiraku = { get S(){ return S; }, tiles, eco:()=>eco, act, calcEco, renderRes, tileAt, cam, updateCamera, applyTheme, walkers, bgm, sfx, initAudio, audioState:()=>({mode:bgm.mode, world:bgm.world, se:Object.keys(seBuf).length, t:bgmEl?+bgmEl.currentTime.toFixed(2):0, paused:bgmEl?bgmEl.paused:true, bad:Object.keys(bgmBad), needTap:bgmNeedTap}), showQuests, talk, walkerAt, tipOf, collectTips, dayEvent, fusionNear, showInfo, landCost, fillCost, diary:()=>diaryLoad(), showEditor, goIsland, chat, chatStart, chatEnd, curKind, B, THUMB, makeBuilding, makeWalker, get ED(){ return ED; } };
 try { boot(); } catch(e){ document.getElementById('loading').innerHTML = '<h1>エラー</h1><small>'+e.message+'</small>'; console.error(e); }
 })();
 </script>
