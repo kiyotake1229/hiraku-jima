@@ -270,6 +270,19 @@ button,input,textarea{font-family:inherit}
 .seg{display:flex;gap:4px;background:var(--paper3);border-radius:999px;padding:3px;margin:6px 0 4px}
 .seg .tab{padding:6px 2px;font-size:12px}
 .wc{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:2px dashed var(--paper3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
+.chip{padding:7px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--paper2);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:transform .1s,background .15s}
+.chip.on{background:var(--yel);transform:rotate(-2deg);box-shadow:0 2px 0 var(--ink)}.chip:active{transform:scale(.95)}
+.card input.cin{width:46px;height:34px;padding:2px;margin:0;border-radius:9px;flex:0 0 auto;cursor:pointer}
+.cpgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:8px 0}.cprow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:14px}
+.edk{font-size:11px;color:var(--ink2);margin:-4px 0 6px}
+.sw3.k-glass{background-image:linear-gradient(135deg,rgba(255,255,255,.85) 0 30%,rgba(255,255,255,0) 30% 55%,rgba(255,255,255,.6) 55% 68%,rgba(255,255,255,0) 68%)}
+.sw3.k-win{background-image:linear-gradient(rgba(0,0,0,0) 44%,var(--ink) 44% 56%,rgba(0,0,0,0) 56%),linear-gradient(90deg,rgba(0,0,0,0) 44%,var(--ink) 44% 56%,rgba(0,0,0,0) 56%)}
+.sw3.k-glow{background-image:radial-gradient(circle,#fff 0 18%,rgba(255,255,255,0) 62%);box-shadow:0 0 0 2px var(--yel)}
+.sw3.k-water{background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.6) 0 2px,rgba(255,255,255,0) 2px 8px)}
+.mwpv{position:relative;height:86px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin:8px 0}.mwpv i{position:absolute;display:block}
+.mwpv .s{inset:0}.mwpv .w{left:0;right:0;bottom:0;height:28px}.mwpv .l{left:16%;right:16%;bottom:14px;height:26px;border:2px solid var(--ink);border-radius:40px 40px 12px 12px}
+.mwpv .t{bottom:38px;left:40%;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:26px solid #3f9a4a}.mwpv .t2{left:54%;border-left-width:8px;border-right-width:8px;border-bottom-width:19px}
 .wc .sky{width:44px;height:44px;border-radius:12px;border:2px solid var(--ink);flex:0 0 auto;box-shadow:inset 0 -14px 0 rgba(0,0,0,.16)}
 .wc .qt{flex:1;min-width:0}
 .wc .qn{font-size:14px;font-weight:700}
@@ -363,6 +376,10 @@ const I = {
   land:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-9 4 6 3-4 6 7z" fill="currentColor" opacity=".25"/><path d="M3 17l5-9 4 6 3-4 6 7z"/><path d="M3 21h18"/></svg>',
   star:'<svg viewBox="0 0 24 24" fill="#ffc857"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>',
   wave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 16c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>',
+  hill:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-9 4 5 2-3 6 7z"/><path d="M12 9V3M9.5 5.5L12 3l2.5 2.5"/></svg>',
+  lower:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 15h12"/><path d="M12 3v7M9.5 7.5L12 10l2.5-2.5"/></svg>',
+  dig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h5v7c0 2.5 1.8 4 4 4s4-1.5 4-4V8h5"/><path d="M9 14c1.5-1.2 4.5-1.2 6 0"/></svg>',
+  boulder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l2-9 5-4 6 2 3 7-2 4z"/><path d="M11 6l1 6 6 3"/></svg>',
   tap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 1 1 4 0v6"/><path d="M13 10a2 2 0 1 1 4 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3 14a1.6 1.6 0 0 1 2.5-2L9 15"/></svg>',
   quest:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg>',
   gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></svg>',
@@ -576,6 +593,21 @@ const WORLDS = {
   sea:   {n:'海底都市',    d:'海の底にドームの街。魚と泡に囲まれる',          day:0x1f78b4, eve:0x1a6698, night:0x062a4a, fog:[12,45], hemi:[0x7fc8ff,0x0a2a4a], water:0x8fe8ff, ground:[0.7,0.88,1.0],  seasons:false, tree:[0x2fa08a,0x3fb89a], special:null, winBase:0.5, sunMax:0.55, unlock:{era:4, st:8}, amb:'bubble', roam:'fish'},
 };
 for (const k in WORLDS){ const w=WORLDS[k]; w.k=k; w.dayC=new THREE.Color(w.day); w.eveC=new THREE.Color(w.eve); w.nightC=new THREE.Color(w.night); }
+// じぶんの世界: 空・水・地面・木の色、舞うもの、空を行くもの、住民のすがた、音楽を自分で決める（S.myw）。WORLDS.my に組み立てる
+const hexN = v => parseInt(String(v||'').replace('#',''),16)||0, hexS = n => '#'+('000000'+((n>>>0)&0xffffff).toString(16)).slice(-6);
+const MYW_DEF = {n:'じぶんの世界', sky:'#8fd0f0', water:'#3fa8e0', land:'#7cc46a', tree:'#3f9a4a', seasons:false, amb:'auto', roam:'', look:'island', bgm:'island'};
+const MYW_AMB = [['auto','季節にまかせる'],['none','なし'],['petal','花びら'],['leaf','落ち葉'],['snow','雪'],['firefly','ほたる'],['sparkle','きらめき'],['bubble','泡'],['cloud','雲'],['rain','雨']];
+const MYW_ROAM = [['','なし'],['bird','鳥'],['ship','飛行船'],['car','空飛ぶ車'],['fish','魚']];
+const MYW_SETS = [['草原','#8fd0f0','#3fa8e0','#7cc46a','#3f9a4a'],['夕焼け','#f2a86b','#d9825a','#c9a45a','#a8562a'],['砂漠','#f2d9a0','#4fb8c8','#e2c078','#7a9a4a'],['氷の国','#cfe8f5','#7fc8e8','#eaf4fa','#9fc8d8'],['お菓子','#ffd0e4','#ffb0d0','#ffe9b0','#ff8fb8'],['火山','#6b4a55','#e2562a','#7a6666','#3a3a3a'],['夜の森','#3a4a7b','#2a6b8a','#3f7a5a','#1f5a3a'],['白黒','#e6e6e6','#9a9a9a','#cfcfcf','#4a4a4a']];
+function mixHex(a, b, t){ return new THREE.Color(a).lerp(new THREE.Color(b), t).getHex(); }
+function registerMyWorld(){
+  const m = Object.assign({}, MYW_DEF, (S && S.myw) || {}); const sky=hexN(m.sky), water=hexN(m.water), land=hexN(m.land), tree=hexN(m.tree);
+  const w = {k:'my', my:true, n:String(m.n||'じぶんの世界').slice(0,10), d:'空・水・地面・木の色、舞うもの、空を行くものを自分で決めた世界', day:sky, eve:mixHex(sky,0xf2a86b,0.55), night:mixHex(sky,0x0b1230,0.86),
+    fog:[40,90], hemi:[mixHex(sky,0xffffff,0.6), mixHex(land,0x1a2a2a,0.55)], water, seabed:mixHex(water,0x10202a,0.5), ground:[1,1,1], land, seasons:!!m.seasons, tree:[tree, mixHex(tree,0xffffff,0.15)], winBase:0.12, look:m.look||'island', bgm:m.bgm||'island'};
+  if (m.amb && m.amb!=='auto') w.amb=m.amb; if (m.roam) w.roam=m.roam;
+  w.dayC=new THREE.Color(w.day); w.eveC=new THREE.Color(w.eve); w.nightC=new THREE.Color(w.night); WORLDS.my=w;
+}
+function worldOk(wk){ return wk===S.world || (S.world==='my' && S.worlds.includes(wk)); } // じぶんの世界では、ひらいた世界の建物と塗りをまとめて使える
 function seasonIdx(){ if (S && S.seasonLock!=null) return S.seasonLock; const m=new Date().getMonth()+1; return (m>=3&&m<=5)?0:(m>=6&&m<=8)?1:(m>=9&&m<=11)?2:3; }
 const LAND_ACTS = {
   up:    {n:'強化',  ic:I.up,   d:'建物をLv3まで強化して効果を上げる'},
@@ -584,28 +616,34 @@ const LAND_ACTS = {
   clear: {n:'伐採',  ic:I.axe,  d:'森を切って木材を得る'},
   mine:  {n:'採掘',  ic:I.pick, d:'岩を砕いて石を得る'},
   plant: {n:'木を植える', ic:I.deco, d:'草地を森に戻す（5コイン）'},
-  fill:  {n:'埋め立て', ic:I.wave, d:'水を土地にする（石40から。埋めるたびに少し上がる）村から'},
+  rock:  {n:'岩を置く', ic:I.boulder, d:'草地に岩を置く（石6）'},
+  raise: {n:'盛る', ic:I.hill, d:'土を盛って1段高くする（石2。3段まで）'},
+  lower: {n:'削る', ic:I.lower, d:'高い土地を1段けずる（石が1もどる）'},
+  dig:   {n:'掘る', ic:I.dig, d:'自分の土地を掘って海にする。入り江・水路・お堀が作れる'},
+  fill:  {n:'埋め立て', ic:I.wave, d:'水を土地にする。自分で掘った水と池は石5。海は石40から（村から）'},
   bridge:{n:'橋',  ic:I.bridge, d:'海に橋をかけて隣の島へ（木材15・石5）集落から'},
   remove:{n:'撤去',  ic:I.trash, d:'建物を取り壊す（半額戻る）'},
   hand:  {n:'えらぶ', ic:I.hand, d:'タップで説明を見る・コインのしるしを受け取る'},
 };
 
+const DRAG_LAND = ['clear','mine','plant','rock','raise','lower','dig','fill']; // 「なぞって使う」が効く道具
 // ---------------------------------------------------------------- state
 const LS = { get:(k)=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set:(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} }, del:(k)=>{ try{ localStorage.removeItem(k); }catch(e){} } };
 let S = null;                  // ゲーム状態
+registerMyWorld();
 const tiles = [];              // {t:'g'|'w'|'s'|'r'|'f', own, b, p, v}
 let tool = {tab:'land', k:'hand'}; // 選択中のツール
-let dragPaint = false;
+let dragPaint = false, dragLand = false, dragQuiet = false;
 let selected = -1;
 let audioOn = true, shadowsOn = true, bgmOn = true;
 let sfxCtx = null;
 
 function rngFrom(seed){ let s = seed>>>0; return () => { s = (s*1664525 + 1013904223)>>>0; return s/4294967296; }; }
 
-const KINDS = {green:{n:'みどりの島', d:'森と岩がほどよくある、ふつうの島'}, forest:{n:'深い森の島', d:'森だらけ。木材には困らない'}, rock:{n:'岩の島', d:'岩が多い。石がたくさん採れる'}, snow:{n:'雪の島', d:'一面の雪。白い街が作れる'}, sand:{n:'砂の島', d:'砂浜が広い。森は少なめ'}};
+const KINDS = {green:{n:'みどりの島', d:'森と岩がほどよくある、ふつうの島'}, forest:{n:'深い森の島', d:'森だらけ。木材には困らない'}, rock:{n:'岩の島', d:'岩が多い。石がたくさん採れる'}, snow:{n:'雪の島', d:'一面の雪。白い街が作れる'}, sand:{n:'砂の島', d:'砂浜が広い。森は少なめ'}, plain:{n:'草原の島', d:'木も岩も少ない、まっさらな島。地形から自分で作る'}};
 const ISLE_A=['ナミ','ソラ','ハナ','カゼ','ユキ','ホシ','ミナ','トリ','ヒカリ','モリ','イワ','シオ','ツキ','クモ','ニジ','サクラ','アサ','ユウ'], ISLE_B=['ノ島','島','ヶ島','の浜','の岬','の入り江'];
 function isleName(rnd){ return ISLE_A[(rnd()*ISLE_A.length)|0] + ISLE_B[(rnd()*ISLE_B.length)|0]; }
-const SHAPES = {round:{n:'丸い島', d:'まんなかに広い土地。いちばん遊びやすい'}, moon:{n:'三日月の島', d:'入り江のある島。海辺の街が作れる'}, archi:{n:'群島', d:'小さな島がいくつも。埋め立てでつなごう'}};
+const SHAPES = {round:{n:'丸い島', d:'まんなかに広い土地。いちばん遊びやすい'}, moon:{n:'三日月の島', d:'入り江のある島。海辺の街が作れる'}, archi:{n:'群島', d:'小さな島がいくつも。埋め立てでつなごう'}, wide:{n:'広い大地', d:'海が少なく、土地がたっぷり。掘って川や湖を作ろう'}, lake:{n:'湖の島', d:'大きな湖をかかえた島。水辺の街が作れる'}};
 function genMap(seed, shape, kind){
   shape = shape || 'round'; kind = kind || 'green';
   const rnd = rngFrom(seed);
@@ -628,11 +666,13 @@ function genMap(seed, shape, kind){
     let h = noise(x,z)*0.9 + 0.35 - dist*dist*1.1;
     if (shape==='moon'){ const bx=dx-0.5, bz=dz+0.4; const d2=Math.sqrt(bx*bx+bz*bz); h -= Math.max(0, 0.8-d2*1.5); }
     if (shape==='archi'){ const cs=[[0,0],[0.62,0.2],[-0.55,0.45],[0.15,-0.62],[-0.5,-0.42],[0.55,-0.5]]; let best=-1; for (const [ax,az] of cs){ const d=Math.sqrt((dx-ax)*(dx-ax)+(dz-az)*(dz-az)); best=Math.max(best, 0.4-d*1.5); } h = best + noise(x,z)*0.35 - 0.05; }
+    if (shape==='wide'){ h = noise(x,z)*0.5 + 0.62 - dist*dist*0.62; }
+    if (shape==='lake'){ const bx=dx+0.42, bz=dz-0.38; const d2=Math.sqrt(bx*bx+bz*bz); h += 0.12; h -= Math.max(0, 0.75-d2*2.3); }
     let t;
     if (Math.abs(x-c)<=3.5 && Math.abs(z-c)<=3.5) t='g';
     else if (h < 0.18) t='w';
     else if (h < 0.26) t='s';
-    else { const n2=noise2(x,z); const rt = kind==='rock'?0.5:kind==='sand'?0.8:0.68, ft = kind==='forest'?0.2:kind==='sand'?0.7:0.42; t = n2>rt ? 'r' : (n2>ft ? 'f' : (kind==='sand' && n2>0.3 ? 's' : 'g')); }
+    else { const n2=noise2(x,z); const rt = kind==='rock'?0.5:kind==='sand'?0.8:kind==='plain'?0.93:0.68, ft = kind==='forest'?0.2:kind==='sand'?0.7:kind==='plain'?0.8:0.42; t = n2>rt ? 'r' : (n2>ft ? 'f' : (kind==='sand' && n2>0.3 ? 's' : 'g')); }
     const own = Math.abs(x-c)<=2.5 && Math.abs(z-c)<=2.5;
     tiles.push({t, own, b:null, p:(kind==='snow' && t!=='w') ? 'snow' : null, v:rnd(), l:1});
   }
@@ -644,7 +684,7 @@ function genMap(seed, shape, kind){
 
 function newState(){
   return {seed:(Math.random()*1e9)|0, coins:120, wood:40, stone:10, stars:0, pop:0, era:0, bought:0, time:Date.now(), tut:0, cam:null,
-    name:'', day:'', streak:0, quests:[], cnt:{}, life:{}, goals:[], bonusClaimed:false, world:'island', worlds:['island'], seasonLock:null, letter:null, maxPop:0, shape:'round', wk:null, review:null, found:[], islands:null, isle:0, people:null, custom:[], fes:null};
+    name:'', day:'', streak:0, quests:[], cnt:{}, life:{}, goals:[], bonusClaimed:false, world:'island', worlds:['island'], seasonLock:null, letter:null, maxPop:0, shape:'round', wk:null, review:null, found:[], islands:null, isle:0, people:null, custom:[], fes:null, cpaint:[], myw:null};
 }
 
 // ---------------------------------------------------------------- three setup
@@ -690,7 +730,9 @@ const G = {
 };
 
 // ---- instanced ground / trees / rocks / flowers
-const ground = new THREE.InstancedMesh(new THREE.BoxGeometry(1,0.5,1), new THREE.MeshLambertMaterial({color:0xffffff}), N*N);
+const groundGeo = new THREE.BoxGeometry(1,0.5,1); { // 側面をすこし暗くして、盛った土地の段が見えるようにする
+  const nrm=groundGeo.attributes.normal, col=new Float32Array(nrm.count*3); for (let i=0;i<nrm.count;i++){ const v = nrm.getY(i)>0.5 ? 1 : 0.74; col[i*3]=col[i*3+1]=col[i*3+2]=v; } groundGeo.setAttribute('color', new THREE.BufferAttribute(col,3)); }
+const ground = new THREE.InstancedMesh(groundGeo, new THREE.MeshLambertMaterial({color:0xffffff, vertexColors:true}), N*N);
 ground.receiveShadow = true; ground.castShadow = false; world.add(ground);
 const waterM = new THREE.InstancedMesh(new THREE.BoxGeometry(1,0.36,1), new THREE.MeshLambertMaterial({color:0x3fa8e0, transparent:true, opacity:0.82}), N*N);
 world.add(waterM);
@@ -711,12 +753,14 @@ const FL_OFF = [[-0.28,-0.28],[0.28,-0.22],[-0.22,0.3],[0.3,0.28]];
 const buildMeshes = new Array(N*N).fill(null);
 const anims = [];
 
+const HS = 0.25, HMAX = 3;   // 土地の高さ: 1段 0.25、3段まで（tl.h）。水は高さを持たない
+const hOf = i => { const t=tiles[i]; return (t && t.t!=='w' && !(t.p && P[t.p] && P[t.p].water)) ? (t.h||0)*HS : 0; };
 function groundColorOf(tl){
   let c;
   if (tl.p) c = P[tl.p].col;
   else if (tl.t==='s') c = 0xe9d8a6;
   else if (tl.t==='r') c = 0x9aa3ad;
-  else c = 0x7cc46a;
+  else c = T.land!==undefined ? T.land : 0x7cc46a;
   _c.setHex(c);
   const v = (tl.v-0.5)*0.08; _c.offsetHSL(0, 0, v);
   if (!tl.p || !P[tl.p].fl) _c.multiply(curTint);
@@ -733,12 +777,13 @@ function treeColor(tl, k){
 function refreshTile(i){
   const tl = tiles[i]; const x=i%N, z=(i/N)|0;
   const isWater = tl.t==='w' || (tl.p && P[tl.p].water);
+  const hh = isWater ? 0 : (tl.h||0)*HS;
   if (isWater){
     ground.setMatrixAt(i, ZERO);
     _m.makeTranslation(x, 0.18, z); waterM.setMatrixAt(i, _m);
-    _c.setHex(tl.t==='w' ? 0x3fa8e0 : 0x4fb8ea); if (!tl.own && tl.t==='w') _c.multiplyScalar(0.75); waterM.setColorAt(i,_c);
+    _c.setHex(T.my ? (tl.t==='w' ? 0xffffff : 0xdff0ff) : (tl.t==='w' ? 0x3fa8e0 : 0x4fb8ea)); if (!tl.own && tl.t==='w') _c.multiplyScalar(0.75); waterM.setColorAt(i,_c); // じぶんの世界では、選んだ水の色がそのまま見える
   } else {
-    _m.makeTranslation(x, 0.25, z); ground.setMatrixAt(i, _m);
+    _m.compose(_p.set(x, 0.25+hh/2, z), _q.identity(), _s.set(1, 1+hh*2, 1)); ground.setMatrixAt(i, _m);
     ground.setColorAt(i, groundColorOf(tl));
     waterM.setMatrixAt(i, ZERO);
   }
@@ -748,8 +793,8 @@ function refreshTile(i){
     if (tl.t==='f' && !isWater){
       const sc = 0.8 + ((tl.v*7+k*3.1)%1)*0.5;
       const ox = TREE_OFF[k][0], oz = TREE_OFF[k][1];
-      _m.compose(_p.set(x+ox, 0.5+0.15*sc, z+oz), _q.identity(), _s.set(1,sc,1)); trunk.setMatrixAt(j,_m);
-      _m.compose(_p.set(x+ox, 0.5+0.3*sc+0.31*sc, z+oz), _q.identity(), _s.set(sc,sc,sc)); canopy.setMatrixAt(j,_m);
+      _m.compose(_p.set(x+ox, hh+0.5+0.15*sc, z+oz), _q.identity(), _s.set(1,sc,1)); trunk.setMatrixAt(j,_m);
+      _m.compose(_p.set(x+ox, hh+0.5+0.3*sc+0.31*sc, z+oz), _q.identity(), _s.set(sc,sc,sc)); canopy.setMatrixAt(j,_m);
       treeColor(tl, k); _c.offsetHSL(0,0,(tl.v-0.5)*0.1); if(!tl.own) _c.multiplyScalar(0.42); canopy.setColorAt(j,_c);
     } else { trunk.setMatrixAt(j,ZERO); canopy.setMatrixAt(j,ZERO); }
   }
@@ -759,7 +804,7 @@ function refreshTile(i){
     if (tl.t==='r' && !isWater){
       const sc = 0.7 + ((tl.v*5+k*2.3)%1)*0.6;
       const ox = k? 0.22 : -0.2, oz = k? -0.18 : 0.2;
-      _m.compose(_p.set(x+ox, 0.5+0.1*sc, z+oz), _q.setFromEuler(new THREE.Euler(tl.v*3, tl.v*6+k, 0)), _s.set(sc,sc*0.8,sc)); rocks.setMatrixAt(j,_m);
+      _m.compose(_p.set(x+ox, hh+0.5+0.1*sc, z+oz), _q.setFromEuler(new THREE.Euler(tl.v*3, tl.v*6+k, 0)), _s.set(sc,sc*0.8,sc)); rocks.setMatrixAt(j,_m);
       _c.setHex(k? 0xb4bcc6 : 0x8e98a4); if(!tl.own) _c.multiplyScalar(0.42); rocks.setColorAt(j,_c);
     } else rocks.setMatrixAt(j,ZERO);
   }
@@ -768,7 +813,7 @@ function refreshTile(i){
     const j=i*FPT+k;
     if (tl.p && P[tl.p].fl && !tl.b){
       const ox=FL_OFF[k][0]+((tl.v*3+k)%1-0.5)*0.12, oz=FL_OFF[k][1]+((tl.v*9+k)%1-0.5)*0.12;
-      _m.compose(_p.set(x+ox, 0.56, z+oz), _q.identity(), _s.set(1,0.7,1)); flowers.setMatrixAt(j,_m);
+      _m.compose(_p.set(x+ox, hh+0.56, z+oz), _q.identity(), _s.set(1,0.7,1)); flowers.setMatrixAt(j,_m);
       _c.setHex(P[tl.p].fl); flowers.setColorAt(j,_c);
     } else flowers.setMatrixAt(j,ZERO);
   }
@@ -776,9 +821,10 @@ function refreshTile(i){
   const cur = buildMeshes[i];
   if (cur && (cur.userData.k !== tl.b || cur.userData.l !== (tl.l||1) || cur.userData.r !== (tl.r||0))){ world.remove(cur); removeAnim(cur); buildMeshes[i]=null; }
   if (tl.b && tl.b!=='__big' && !buildMeshes[i]){
-    const big = !!B[tl.b].big; const g = makeBuilding(tl.b, tl.v, tl.l||1); g.position.set(big?x+0.5:x, 0.5, big?z+0.5:z); g.rotation.y = -(tl.r||0)*Math.PI/2; g.userData.k = tl.b; g.userData.i = i; g.userData.l = tl.l||1; g.userData.r = tl.r||0;
+    const big = !!B[tl.b].big; const g = makeBuilding(tl.b, tl.v, tl.l||1); g.position.set(big?x+0.5:x, 0.5+hh, big?z+0.5:z); g.rotation.y = -(tl.r||0)*Math.PI/2; g.userData.k = tl.b; g.userData.i = i; g.userData.l = tl.l||1; g.userData.r = tl.r||0;
     world.add(g); buildMeshes[i]=g;
   }
+  const bm = buildMeshes[i]; if (bm && bm.position.y!==0.5+hh){ bm.position.y=0.5+hh; bm.userData.top=undefined; } // 盛る・削るで建物もいっしょに上下する
 }
 function flushInstances(){
   [ground, waterM, trunk, canopy, rocks, flowers].forEach(m => { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
@@ -1128,24 +1174,29 @@ function renderTabs(){
 function renderItems(){
   const el = $('items'); let html='';
   if (tool.tab==='land'){
-    ['hand','buy','clear','mine','up','rot','plant','fill','bridge','remove'].forEach(k=>{ const a=LAND_ACTS[k]; const lock = (k==='fill' && S.era<2) || (k==='bridge' && S.era<1);
+    const landCs = {buy:()=>`<span>${I.coin}${landCost()}</span>`, plant:()=>`<span>${I.coin}5</span>`, rock:()=>`<span>${I.stone}6</span>`, raise:()=>`<span>${I.stone}2</span>`, lower:()=>`<span>${I.stone}+1</span>`, fill:()=>`<span>${I.stone}5〜</span>`, bridge:()=>`<span>${I.wood}15</span><span>${I.stone}5</span>`};
+    ['hand','buy','clear','mine','up','rot','__drag','plant','rock','raise','lower','dig','fill','bridge','remove'].forEach(k=>{
+      if (k==='__drag'){ html += `<div class="it ${dragLand?'on':''}" data-k="__drag"><div class="sw">${I.drag}</div><div class="nm">なぞって使う</div><div class="cs"><span>${dragLand?'ON':'OFF'}</span></div></div>`; return; }
+      const a=LAND_ACTS[k]; const lock = (k==='bridge' && S.era<1);
       const img = k==='plant' ? `<img src="${THUMB.plant}">` : k==='bridge' ? `<img src="${THUMB.bridge}">` : `<div class="sw">${a.ic}</div>`;
-      const cs = k==='buy' ? `<span>${I.coin}${landCost()}</span>` : k==='plant' ? `<span>${I.coin}5</span>` : k==='fill' ? `<span>${I.stone}${fillCost()}</span>` : k==='bridge' ? `<span>${I.wood}15</span><span>${I.stone}5</span>` : '<span>無料</span>';
-      html += `<div class="it ${tool.k===k?'on':''} ${lock?'lock':''}" data-k="${k}">${img}<div class="nm">${a.n}</div><div class="cs">${cs}</div>${lock?`<div class="lk">${k==='fill'?'村から':'集落から'}</div>`:''}</div>`; });
+      const cs = landCs[k] ? landCs[k]() : '<span>無料</span>';
+      html += `<div class="it ${tool.k===k?'on':''} ${lock?'lock':''}" data-k="${k}">${img}<div class="nm">${a.n}</div><div class="cs">${cs}</div>${lock?`<div class="lk">集落から</div>`:''}</div>`; });
   } else if (tool.tab==='paint'){
     html += `<div class="it ${dragPaint?'on':''}" data-k="__drag"><div class="sw">${I.drag}</div><div class="nm">なぞって塗る</div><div class="cs"><span>${dragPaint?'ON':'OFF'}</span></div></div>`;
+    html += `<div class="it" data-k="__mkpaint"><div class="sw">${I.paint}</div><div class="nm">色を作る</div><div class="cs"><span>作る</span></div></div>`;
     html += `<div class="it ${tool.k==='__erase'?'on':''}" data-k="__erase"><div class="sw">${I.trash}</div><div class="nm">塗りを消す</div><div class="cs"><span>無料</span></div></div>`;
-    for (const k in P){ if (P[k].world && P[k].world!==S.world) continue; const lock = P[k].water && S.era<1; html += `<div class="it ${tool.k==='p:'+k?'on':''} ${lock?'lock':''}" data-k="p:${k}"><img src="${THUMB['p:'+k]}"><div class="nm">${P[k].n}</div><div class="cs"><span>${P[k].water?I.stone+'10':'無料'}</span></div>${lock?'<div class="lk">集落から</div>':''}</div>`; }
+    for (const k in P){ if (P[k].world && !worldOk(P[k].world)) continue; const lock = P[k].water && S.era<1; html += `<div class="it ${tool.k==='p:'+k?'on':''} ${lock?'lock':''}" data-k="p:${k}"><img src="${THUMB['p:'+k]}"><div class="nm">${P[k].n}</div><div class="cs"><span>${P[k].water?I.stone+'10':'無料'}</span></div>${lock?'<div class="lk">集落から</div>':''}</div>`; }
   } else {
     html += `<div class="it" data-k="__edit"><div class="sw">${I.build}</div><div class="nm">じぶんの建物</div><div class="cs"><span>作る</span></div></div>`;
-    for (const k in B){ const b=B[k]; if (b.cat!==tool.tab) continue; if (b.world && b.world!==S.world) continue;
+    for (const k in B){ const b=B[k]; if (b.cat!==tool.tab) continue; if (b.world && !worldOk(b.world)) continue;
       const sl = b.season!=null && b.season!==seasonIdx(); const lock = b.era>S.era || sl; const lk = sl ? SEASONS[b.season].n+'限定' : (b.season!=null ? SEASONS[b.season].n+'限定' : ERAS[b.era].n+'から');
       html += `<div class="it ${tool.k===k?'on':''} ${lock?'lock':''}" data-k="${k}"><img src="${THUMB[k]}"><div class="nm">${b.n}</div><div class="cs">${costHtml(b.cost)}</div>${(lock||b.season!=null)?`<div class="lk">${lk}</div>`:''}</div>`; }
   }
   el.innerHTML = html;
   el.querySelectorAll('.it').forEach(d=>d.onclick=()=>{
     const k=d.dataset.k;
-    if (k==='__drag'){ dragPaint=!dragPaint; renderItems(); toast(dragPaint?'指でなぞって塗れます（移動は2本指）':'なぞり塗りOFF'); return; }
+    if (k==='__drag'){ let on; if (tool.tab==='land') on = dragLand = !dragLand; else on = dragPaint = !dragPaint; renderItems(); toast(on ? (tool.tab==='land' ? '伐採・採掘・植える・岩・盛る・削る・掘る・埋め立てを、指でなぞって使えます（移動は2本指）' : '指でなぞって塗れます（移動は2本指）') : 'なぞりOFF'); return; }
+    if (k==='__mkpaint'){ hideInfo(); showPaintMaker(null); return; }
     if (k==='__edit'){ hideInfo(); showEditor(null); return; }
     if (d.classList.contains('lock')){ const b=B[k]; toast(!b ? 'まだ使えません' : (b.season!=null && b.season!==seasonIdx()) ? `${SEASONS[b.season].n}になると建てられます（世界と季節の画面で季節を固定もできる）` : `${ERAS[b.era].n}になると建てられます`); return; }
     tool.k = (tool.k===k) ? (tool.tab==='land'?'hand':null) : k; renderItems(); setHint(); hideInfo(); sfx('tick');
@@ -1192,14 +1243,18 @@ function setHint(){
   else if (tool.k==='clear') h.innerHTML='森をタップして伐採（木材が手に入る）';
   else if (tool.k==='mine') h.innerHTML='岩をタップして採掘（石が手に入る）';
   else if (tool.k==='plant') h.innerHTML='草地をタップして森にする';
-  else if (tool.k==='fill') h.innerHTML=`自分の土地に接した水をタップして埋め立てる <b>石${fillCost()}</b>`;
+  else if (tool.k==='fill') h.innerHTML=`水をタップして土地にする。自分で掘った水と池は<b>石5</b>、海は<b>石${fillCost()}</b>（村から）`;
+  else if (tool.k==='raise') h.innerHTML='自分の土地をタップして<b>1段高く</b>する（石2、3段まで）。建物ごと持ち上がる';
+  else if (tool.k==='lower') h.innerHTML='高くした土地をタップして<b>1段けずる</b>（石が1もどる）';
+  else if (tool.k==='dig') h.innerHTML='自分の土地をタップして<b>海にする</b>。入り江・水路・お堀が作れる。「埋め立て」（石5）で戻せる';
+  else if (tool.k==='rock') h.innerHTML='草地をタップして<b>岩を置く</b>（石6）';
   else if (tool.k==='bridge') h.innerHTML='自分の土地か橋に接した<b>海</b>をタップして橋をかける。つなげていくと隣の島を開拓できる';
   else if (tool.k==='remove') h.innerHTML='建物をタップして撤去';
   else if (tool.k==='rot') h.innerHTML='建物をタップして向きを変える';
   else if (tool.k==='up') h.innerHTML='建物をタップして強化。Lv2で効果×1.6、Lv3で×2.4';
   else if (tool.k==='__erase') h.innerHTML='塗った地面をタップして元に戻す';
-  else if (tool.k.startsWith('p:')) h.innerHTML=`<b>${P[tool.k.slice(2)].n}</b> を塗る。自分の土地なら建物の下も塗れる`;
-  else { const b=B[tool.k]; h.innerHTML=`<b>${b.n}</b>: ${b.d}` + (b.pop ? '。<b>道</b>のとなりで+25%、<b>飾り</b>のとなりで+10%' : (tool.k==='farm'||tool.k==='bigfarm') ? '。池か風車のとなりで×1.5' : tool.k==='market' ? '。となりの家1軒ごとに+0.3/秒' : ''); }
+  else if (tool.k.startsWith('p:')) h.innerHTML=`<b>${(P[tool.k.slice(2)]||{n:''}).n}</b> を塗る。自分の土地なら建物の下も塗れる`;
+  else { const b=B[tool.k]; if (!b){ h.innerHTML=''; return; } h.innerHTML=`<b>${b.n}</b>: ${b.d}` + (b.pop ? '。<b>道</b>のとなりで+25%、<b>飾り</b>のとなりで+10%' : (tool.k==='farm'||tool.k==='bigfarm') ? '。池か風車のとなりで×1.5' : tool.k==='market' ? '。となりの家1軒ごとに+0.3/秒' : ''); }
 }
 
 // ---------------------------------------------------------------- actions
@@ -1207,7 +1262,7 @@ function tileName(tl){ if (tl.b==='__big' && tl.ref!=null) return B[tiles[tl.ref
 function act(i, k, sx, sy){
   if (i<0 || i>=N*N || !tiles[i]) return false;
   const tl = tiles[i]; const isWater = tl.t==='w' || (tl.p&&P[tl.p].water);
-  const fail = m => { toast(m); sfx('no'); return false; };
+  const fail = m => { if (!dragQuiet){ toast(m); sfx('no'); } return false; };
   if (tl.b==='__big' && tl.ref!=null && ['hand','remove','up','rot'].includes(k)) return act(tl.ref, k, sx, sy);
   if (visiting){ if (k==='hand'){ showInfo(i); return true; } return fail('見学中は変えられません'); }
   if (k==='rot'){ if (!tl.b) return fail('建物を選んでね'); tl.r=((tl.r||0)+1)%4; sfx('tick'); haptic(); refreshTile(i); flushInstances(); return true; }
@@ -1222,10 +1277,21 @@ function act(i, k, sx, sy){
     if (S.wood<15 || S.stone<5) return fail('材料が足りない（木材15・石5）'); S.wood-=15; S.stone-=5;
     const sideLand = j => j>=0 && j<N*N && ((tiles[j].own && tiles[j].t!=='w') || tiles[j].b==='bridge'); const lx=i%N; const horiz = (lx>0 && sideLand(i-1)) || (lx<N-1 && sideLand(i+1));
     tl.own=true; tl.b='bridge'; tl.l=1; tl.p=null; tl.r = horiz ? 0 : 1; float(sx,sy,'-15 木材','n'); sfx('place'); haptic(12); pop(i); refreshTile(i); flushInstances(); renderItems(); setHint(); count('bridge'); return true; }
-  if (k==='fill'){ if (S.era<2) return fail('村になると埋め立てできます'); if (!isWater) return fail('水を選んでね'); if (tl.b==='bridge') return fail('橋を撤去してから埋め立ててね');
-    if (!tl.own && !neighbors4(i).some(j=>tiles[j].own)) return fail('自分の土地に接した水を選んでね');
-    const fc=fillCost(); if (S.stone<fc) return fail(`石が足りない（${fc}必要）`); S.stone-=fc; tl.t='s'; tl.p=null; tl.own=true; float(sx,sy,'-'+fc+' 石','n'); sfx('land'); haptic(15); puff(i,0x9fd6ff); refreshTile(i); flushInstances(); count('fill'); renderItems(); return true; }
+  if (k==='fill'){ if (!isWater) return fail('水を選んでね'); if (tl.b==='bridge') return fail('橋を撤去してから埋め立ててね'); if (tl.b) return fail('建物があります');
+    const mine = tl.own;   // 自分で掘った水と池は、石5でいつでも戻せる。海を埋めて広げるのは村から
+    if (!mine && S.era<2) return fail('村になると海を埋め立てできます');
+    if (!mine && !neighbors4(i).some(j=>tiles[j].own)) return fail('自分の土地に接した水を選んでね');
+    const fc = mine ? 5 : fillCost(); if (S.stone<fc) return fail(`石が足りない（${fc}必要）`); S.stone-=fc; if (tl.t==='w') tl.t = mine ? 'g' : 's'; tl.p=null; tl.own=true; float(sx,sy,'-'+fc+' 石','n'); sfx('land'); haptic(15); puff(i,0x9fd6ff); refreshTile(i); flushInstances(); count(mine ? 'refill' : 'fill'); if (!dragQuiet) renderItems(); return true; }
   if (!tl.own) return fail('まず「開拓」で土地を買おう');
+  if (k==='raise' || k==='lower'){ const h=tl.h||0; if (tl.b==='__big' || (tl.b && B[tl.b].big)) return fail('大きな建物の下は変えられません'); if (tl.b==='bridge') return fail('橋は変えられません');
+    if (k==='raise'){ if (isWater) return fail('水は盛れません。先に「埋め立て」で土地にしてね'); if (h>=HMAX) return fail('これ以上は高くできません（3段まで）'); if (S.stone<2) return fail('石が足りない（2必要）'); S.stone-=2; tl.h=h+1; float(sx,sy,'-2 石','n'); sfx('land'); }
+    else { if (isWater || h<=0) return fail('ここはいちばん低い土地です。水にするなら「掘る」'); tl.h=h-1; S.stone+=1; float(sx,sy,'+1 石','s'); bump('rStone'); sfx('rock'); }
+    haptic(10); puff(i,0xb08a5a); refreshTile(i); flushInstances(); tipDirty=true; count(k); return true; }
+  if (k==='dig'){ if (isWater) return fail('もう水です'); if (tl.b) return fail('建物があります'); if (tl.t==='f'||tl.t==='r') return fail('先に伐採・採掘してね');
+    let land=0; for (const t of tiles) if (t.own && t.t!=='w') land++; if (land<=9) return fail('これ以上掘ると、土地がなくなってしまいます');
+    tl.t='w'; tl.p=null; tl.h=0; sfx('land'); haptic(12); puff(i,0x9fd6ff); refreshTile(i); flushInstances(); count('dig'); return true; }
+  if (k==='rock'){ if (tl.b) return fail('建物があります'); if (isWater) return fail('水には置けません'); if (tl.t==='r') return fail('もう岩です'); if (tl.t==='f') return fail('先に伐採してね'); if (S.stone<6) return fail('石が足りない（6必要）');
+    S.stone-=6; tl.t='r'; if (tl.p && P[tl.p].fl) tl.p=null; float(sx,sy,'-6 石','n'); sfx('place'); haptic(); refreshTile(i); flushInstances(); count('rockput'); return true; }
   if (k==='trade'){ const get=tradeGet(); if (S.wood<30) return fail('木材が足りない（30必要）'); S.wood-=30; S.stone+=get; float(sx,sy,'+'+get+' 石','s'); bump('rStone'); sfx('coin'); haptic(10); count('trade'); return true; }
   if (k==='trade2'){ const get=tradeGet(); if (S.stone<30) return fail('石が足りない（30必要）'); S.stone-=30; S.wood+=get; float(sx,sy,'+'+get+' 木材','w'); bump('rWood'); sfx('coin'); haptic(10); count('trade'); return true; }
   if (k==='clear'){ if (tl.t!=='f'||isWater) return fail('森を選んでね'); const w=(4+Math.round(tl.v*3))*(dayEvent().k==='forest'?2:1); S.wood+=w; tl.t='g'; float(sx,sy,'+'+w+' 木材','w'); bump('rWood'); sfx('chop'); haptic(12); puff(i,0x6aa84f); refreshTile(i); flushInstances(); tutorial(2); count('clear'); return true; }
@@ -1247,7 +1313,7 @@ function act(i, k, sx, sy){
   if (b.world && !S.worlds.includes(b.world)) return fail(`${WORLDS[b.world].n}の世界をひらくと建てられます`);
   if (tl.b) return fail('もう建物があります（撤去してから）');
   if (b.big){ const cells=bigCells(i); if (!cells) return fail('端すぎて置けません（2×2マス必要）');
-    for (const j of cells){ const c=tiles[j]; const cw=c.t==='w'||(c.p&&P[c.p].water); if (!c.own) return fail('2×2マスぜんぶ自分の土地が必要'); if (c.b) return fail('2×2マスに建物があります'); if (cw) return fail('2×2マスに水があります'); if (c.t==='f'||c.t==='r') return fail('2×2マスの森・岩を先に片付けよう'); } }
+    for (const j of cells){ const c=tiles[j]; const cw=c.t==='w'||(c.p&&P[c.p].water); if (!c.own) return fail('2×2マスぜんぶ自分の土地が必要'); if (c.b) return fail('2×2マスに建物があります'); if (cw) return fail('2×2マスに水があります'); if (c.t==='f'||c.t==='r') return fail('2×2マスの森・岩を先に片付けよう'); if ((c.h||0)!==(tl.h||0)) return fail('2×2マスの高さをそろえてね（盛る・削る）'); } }
   if (isWater) return fail('水の上には建てられません');
   if (k==='port' && !neighbors4(i).some(j=>tiles[j].t==='w')) return fail('港は海に面した土地に建ててね');
   if (tl.t==='f') return fail('先に「伐採」で森を切ろう');
@@ -1268,13 +1334,13 @@ function pop(i){ const g=buildMeshes[i]; if (g){ g.scale.set(0.01,0.01,0.01); g.
 const particles = [];
 const partGeo = new THREE.BoxGeometry(0.12,0.12,0.12);
 function burst(x, y, z){ const cs=[0xff4d6d,0xffe14d,0x5ad1a6,0x8ecbff,0xff9fd0,0xffffff]; const c=cs[(Math.random()*cs.length)|0]; for (let k=0;k<18;k++){ const m=new THREE.Mesh(G.sph, gmat(c)); m.scale.setScalar(0.1); m.position.set(x,y,z); const th=Math.random()*6.28, ph=Math.acos(2*Math.random()-1), sp=1.6+Math.random()*1.2; m.userData.v=new THREE.Vector3(Math.sin(ph)*Math.cos(th)*sp, Math.cos(ph)*sp, Math.sin(ph)*Math.sin(th)*sp); m.userData.life=1; m.userData.g=1.2; m.userData.decay=0.9; m.userData.base=0.12; m.castShadow=false; world.add(m); particles.push(m); } if (audioOn && sfxCtx && Math.random()<0.5) sfx('rock'); }
-function puff(i, color){ const x=i%N, z=(i/N)|0; for (let k=0;k<10;k++){ const m=new THREE.Mesh(partGeo, mat(color)); m.position.set(x+(Math.random()-0.5)*0.5, 0.6, z+(Math.random()-0.5)*0.5); m.userData.v=new THREE.Vector3((Math.random()-0.5)*2.5, 2+Math.random()*2.5, (Math.random()-0.5)*2.5); m.userData.life=1; world.add(m); particles.push(m); } }
+function puff(i, color){ const x=i%N, z=(i/N)|0; for (let k=0;k<10;k++){ const m=new THREE.Mesh(partGeo, mat(color)); m.position.set(x+(Math.random()-0.5)*0.5, 0.6+hOf(i), z+(Math.random()-0.5)*0.5); m.userData.v=new THREE.Vector3((Math.random()-0.5)*2.5, 2+Math.random()*2.5, (Math.random()-0.5)*2.5); m.userData.life=1; world.add(m); particles.push(m); } }
 
 // ---------------------------------------------------------------- 住民（道を歩く）
 const walkers = []; const WCOL = [0xff6b6b,0x5ad1a6,0x8ecbff,0xffc857,0xb79be6,0xff8a5c];
 const pick = a => a[(Math.random()*a.length)|0];
 function makeWalker(){ // 世界ごとに住民の見た目が変わる
-  const g=new THREE.Group(); const k=T.k; const ns=o=>{ o.castShadow=false; return o; };
+  const g=new THREE.Group(); const k=T.look||T.k; const ns=o=>{ o.castShadow=false; return o; };
   if (k==='future'){ const m=pick([0xcfd8e3,0x8e9bb0,0xb8c4d6]); ns(bx(g,0.13,0.16,0.1,m,0,0,0)); ns(bx(g,0.12,0.1,0.1,0xdfe6ee,0,0.19,0)); ns(bx(g,0.08,0.02,0.01,0x35e3ff,0,0.23,0.05,gmat(0x35e3ff))); ns(bx(g,0.012,0.05,0.012,0x8e9bb0,0,0.29,0)); ns(sph(g,0.022,0x35e3ff,0,0.35,0,gmat(0x35e3ff))); }
   else if (k==='sea'){ ns(cyl(g,0.08,0.17,pick([0xffc857,0xff8a5c,0x5ad1a6,0xf0f4f8]),0,0,0)); ns(sph(g,0.075,0xf6d9b5,0,0.25,0)); ns(sph(g,0.1,0xcfefff,0,0.25,0,glass(0xcfefff))); ns(bx(g,0.07,0.11,0.04,0x9aa3ad,0,0.06,-0.085)); }
   else if (k==='magic'){ ns(cyl(g,0.07,0.17,pick([0x8b4fd6,0x5a7cff,0xff6fa8,0x3fb89a]),0,0,0)); ns(sph(g,0.075,0xf6d9b5,0,0.25,0)); const hc=pick([0x4a2a6b,0x2a2a6b,0x6b2a4a]); ns(cone(g,0.1,0.18,hc,0,0.29,0)); ns(cyl(g,0.12,0.015,hc,0,0.285,0)); ns(sph(g,0.02,0xfff0a0,0,0.47,0,gmat(0xfff0a0))); }
@@ -1285,7 +1351,7 @@ function makeWalker(){ // 世界ごとに住民の見た目が変わる
 function walkable(j){ const t=tiles[j]; return t.b==='bridge' || (t.own && !t.b && t.t!=='w' && t.t!=='f' && t.t!=='r' && !(t.p&&P[t.p].water)); }
 function updateWalkers(dt){
   const want = Math.min(16, Math.floor(S.pop/4));
-  if (walkers.length<want){ const cands=[]; for (let i=0;i<N*N;i++) if (walkable(i)) cands.push(i); if (cands.length){ const g=makeWalker(); assignPerson(g); const i=cands[(Math.random()*cands.length)|0]; g.userData.i=i; g.userData.from=i; g.position.set(i%N,0.5,(i/N)|0); world.add(g); walkers.push(g); } }
+  if (walkers.length<want){ const cands=[]; for (let i=0;i<N*N;i++) if (walkable(i)) cands.push(i); if (cands.length){ const g=makeWalker(); assignPerson(g); const i=cands[(Math.random()*cands.length)|0]; g.userData.i=i; g.userData.from=i; g.position.set(i%N,0.5+hOf(i),(i/N)|0); world.add(g); walkers.push(g); } }
   while (walkers.length>want) world.remove(walkers.pop());
   for (let w=walkers.length-1; w>=0; w--){ const g=walkers[w]; const u=g.userData;
     if (u.pause) continue; // 会話中はその場で止まる
@@ -1296,20 +1362,58 @@ function updateWalkers(dt){
       u.from=u.i; u.i=j; u.t=0; u.speed=0.5+Math.random()*0.4; g.rotation.y=Math.atan2((j%N)-(u.from%N), ((j/N)|0)-((u.from/N)|0));
     }
     u.t+=dt*u.speed; const a=Math.min(1,u.t); const fx=u.from%N, fz=(u.from/N)|0, tx=u.i%N, tz=(u.i/N)|0;
-    g.position.set(fx+(tx-fx)*a, 0.5+Math.abs(Math.sin(u.t*Math.PI*3))*0.03, fz+(tz-fz)*a);
+    const hf=hOf(u.from), ht=hOf(u.i); g.position.set(fx+(tx-fx)*a, 0.5+hf+(ht-hf)*a+Math.abs(Math.sin(u.t*Math.PI*3))*0.03, fz+(tz-fz)*a);
   }
 }
 
 // ---------------------------------------------------------------- じぶんの建物（8×8×6 のボクセル）
-const VX=8, VY=6; const VPAL=[0xf6e7c9,0xd9534f,0x5b7fb5,0x6a9a5b,0xffc857,0x8b5e8c,0xff8a5c,0x5ad1a6,0x8ecbff,0xff6fa8,0x3a2a1a,0xffffff];
-const VCH='0123456789abc';
+const VX=8, VY=6; const VPAL=[0xf6e7c9,0xd9534f,0x5b7fb5,0x6a9a5b,0xffc857,0x8b5e8c,0xff8a5c,0x5ad1a6,0x8ecbff,0xff6fa8,0x3a2a1a,0xffffff,
+  0x9aa3ad,0x5b5f66,0x9b6b3a,0x9fd06a,0x2a3a6b,0xf7c6d9, 0x9fd6ff,0xffd27a,0x9fd6ff,0xfff2b0,0x35e3ff,0x3fa8e0];
+const VKIND=['','','','','','','','','','','','', '','','','','','', 'glass','glass','win','glow','glow','water']; // 13〜18は色、19〜24は素材（ガラス・窓・光・水）
+const VKN={glass:'ガラス', win:'窓（夜に灯る）', glow:'光るブロック', water:'水'};
+const VCH='0123456789abcdefghijklmno';
+function vMat(ix){ const k=VKIND[ix], c=VPAL[ix]; return k==='glass' ? glass(c) : k==='win' ? WIN : k==='glow' ? gmat(c) : k==='water' ? mat(c, {transparent:true, opacity:0.8}) : undefined; }
 const vIdx=(x,y,z)=>y*VX*VX+z*VX+x;
 function customStats(cat, vox){ const n=[...vox].filter(c=>c!=='0').length; const st={cost:{c:50+n*8, w:n*2}};
   if (cat==='home'){ st.pop=4+Math.floor(n/40); st.d=`じぶんで作った家。${st.pop}人が住める`; } else if (cat==='prod'){ st.coins=Math.round((1+n/80)*10)/10; st.d=`じぶんで作った仕事場。コイン+${st.coins}/秒`; } else { st.happy=3+Math.floor(n/50); st.d=`じぶんで作った飾り。幸福+${st.happy}`; }
   return st; }
 function registerCustom(cb){ const st=customStats(cb.cat, cb.vox); B['c'+cb.id]={n:cb.n, cat:cb.cat, era:0, custom:true, vox:cb.vox, cost:st.cost, pop:st.pop, coins:st.coins, happy:st.happy, d:st.d, h:0.9}; }
-function registerAllCustom(){ (S.custom||[]).forEach(cb=>{ registerCustom(cb); if (!THUMB['c'+cb.id]) thumbOne('c'+cb.id); }); }
-function voxMesh(g, vox){ for (let y=0;y<VY;y++) for (let z=0;z<VX;z++){ let x=0; while (x<VX){ const c=vox[vIdx(x,y,z)]; if (c==='0'){ x++; continue; } let r=1; while (x+r<VX && vox[vIdx(x+r,y,z)]===c) r++; bx(g, r*0.125, 0.125, 0.125, VPAL[VCH.indexOf(c)-1], (x+r/2-4)*0.125, y*0.125, (z+0.5-4)*0.125); x+=r; } } }
+function registerAllCustom(){ (S.custom||[]).forEach(cb=>{ registerCustom(cb); if (!THUMB['c'+cb.id]) thumbOne('c'+cb.id); });
+  for (const k in P) if (P[k].custom) delete P[k]; (S.cpaint||[]).forEach(cp=>{ registerPaint(cp); if (!THUMB['p:u'+cp.id]) thumbPaint('u'+cp.id); }); cleanPaint(); registerMyWorld(); }
+// ---------------------------------------------------------------- じぶんの塗り（色を作る）: 好きな色の地面・道・花畑。S.cpaint → P['u'+id]
+const CP_MAX=12, CP_SW=['#7cc46a','#4f9a4a','#e9d8a6','#c9a27a','#8a5a32','#5b5f66','#b9bec6','#f6fbff','#c0623f','#e25555','#ff8a5c','#ffc857','#f4a3c4','#b79be6','#5b7fb5','#35e3ff','#2a3a6b','#2b2b33'];
+function registerPaint(cp){ P['u'+cp.id]={n:cp.n, col:hexN(cp.col), road:cp.k==='r'||undefined, fl:cp.k==='f'?hexN(cp.fl||'#ffffff'):undefined, custom:true}; }
+function cleanPaint(){ for (const t of tiles) if (t.p && !P[t.p]) t.p=null; } // 消した色・知らない色が残っていたら外す
+function thumbPaint(k){ const r=new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true}); r.setSize(96,96); r.setPixelRatio(1); r.outputEncoding=THREE.sRGBEncoding;
+  const sc=new THREE.Scene(); sc.add(new THREE.HemisphereLight(0xffffff,0x667788,0.9)); const dl=new THREE.DirectionalLight(0xffffff,0.8); dl.position.set(3,5,2); sc.add(dl);
+  const c=new THREE.OrthographicCamera(-0.8,0.8,0.8,-0.8,0.1,50); c.position.set(3,3.2,3); c.lookAt(0,0.3,0);
+  const gg=new THREE.Group(); const m=new THREE.Mesh(new THREE.BoxGeometry(1,0.5,1), new THREE.MeshLambertMaterial({color:P[k].col})); m.position.y=-0.25; gg.add(m);
+  if (P[k].fl){ FL_OFF.forEach(([x,z])=>{ const f=new THREE.Mesh(G.sph, new THREE.MeshLambertMaterial({color:P[k].fl})); f.scale.setScalar(0.16); f.position.set(x,0.06,z); gg.add(f); }); }
+  gg.position.y=-0.1; sc.add(gg); r.render(sc,c); THUMB['p:'+k]=r.domElement.toDataURL(); r.dispose(); r.forceContextLoss(); }
+let CPE=null;
+function showPaintMaker(id){ if (visiting) return toast('見学中は作れません');
+  S.cpaint=S.cpaint||[]; const cp = id ? S.cpaint.find(c=>c.id===id) : null;
+  CPE={id:cp?cp.id:null, col:cp?cp.col:'#c9a27a', k:cp?cp.k:'g', fl:cp?(cp.fl||'#ffffff'):'#ffffff'};
+  const sw=(idp,cur)=>`<div class="chips" id="${idp}">${CP_SW.map(c=>`<button class="sw3 ${c===cur?'on':''}" data-c="${c}" style="background:${c}"></button>`).join('')}<input type="color" class="cin" value="${cur}"></div>`;
+  overlay(`<h2>${I.paint}色を作る</h2><p style="margin:0 0 6px">好きな色の地面を作ると、塗るタブに並ぶ（${CP_MAX}個まで）。道にすると面した家の人口が+25%、花畑にすると幸福度が上がる。右はしの四角で、どんな色でも選べる。</p>
+    <input id="cpName" maxlength="8" placeholder="名前（8文字まで）" value="${cp?esc(cp.n):''}">
+    <div class="seg" id="cpKind">${[['g','地面'],['r','道'],['f','花畑']].map(([k,n])=>`<button class="tab ${CPE.k===k?'on':''}" data-k="${k}">${n}</button>`).join('')}</div>
+    <div class="sub">地面の色</div>${sw('cpCol',CPE.col)}
+    <div id="cpFlBox" style="display:${CPE.k==='f'?'block':'none'}"><div class="sub">花の色</div>${sw('cpFl',CPE.fl)}</div>
+    <div class="row stk"><button class="btn p" id="cpSave">${cp?'保存する':'作る'}</button>${cp?'<button class="btn" id="cpDel">消す</button>':''}<button class="btn" id="bOk">やめる</button></div>
+    ${S.cpaint.length?`<div class="sub">作った色（タップで直す）</div><div class="edlist">${S.cpaint.map(c=>`<div class="edi"><img src="${THUMB['p:u'+c.id]||''}" data-cp="${c.id}"><span>${esc(c.n)}</span></div>`).join('')}</div>`:''}`);
+  $('bOk').onclick=closeOv;
+  $('cpKind').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ CPE.k=b.dataset.k; $('cpKind').querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x===b)); $('cpFlBox').style.display = CPE.k==='f' ? 'block' : 'none'; });
+  const bind=(idp,key)=>{ const box=$(idp), inp=box.querySelector('.cin'); const set=v=>{ CPE[key]=v; inp.value=v; box.querySelectorAll('.sw3').forEach(x=>x.classList.toggle('on', x.dataset.c===v)); }; box.querySelectorAll('.sw3').forEach(b=>b.onclick=()=>{ set(b.dataset.c); sfx('tick'); }); inp.oninput=()=>set(inp.value); };
+  bind('cpCol','col'); bind('cpFl','fl');
+  $('ovCard').querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>showPaintMaker(b.dataset.cp));
+  $('cpSave').onclick=()=>{ const n=$('cpName').value.trim().slice(0,8) || {g:'じぶんの地面', r:'じぶんの道', f:'じぶんの花'}[CPE.k]; let c;
+    if (CPE.id) c=S.cpaint.find(x=>x.id===CPE.id); else { if (S.cpaint.length>=CP_MAX) return toast(`作れるのは${CP_MAX}個まで。作った色を直してね`); c={id:Math.random().toString(36).slice(2,7)}; S.cpaint.push(c); count('cpaint'); }
+    c.n=n; c.col=CPE.col; c.k=CPE.k; c.fl = CPE.k==='f' ? CPE.fl : undefined; registerPaint(c); thumbPaint('u'+c.id); refreshAll(); calcEco(); renderRes(); closeOv();
+    tool.tab='paint'; tool.k='p:u'+c.id; renderTabs(); renderItems(); setHint(); sfx('fanfare'); haptic([10,30,10]); toast(`「${n}」ができた。タップして塗ろう`); save(); };
+  if ($('cpDel')) $('cpDel').onclick=()=>{ const k='u'+CPE.id; S.cpaint=S.cpaint.filter(x=>x.id!==CPE.id); delete P[k]; cleanPaint(); if (tool.k==='p:'+k) tool.k=null; refreshAll(); calcEco(); renderRes(); renderItems(); sfx('remove'); toast('色を消しました（塗ってあった場所は元の地面にもどる）'); save(); showPaintMaker(null); };
+}
+function voxMesh(g, vox){ for (let y=0;y<VY;y++) for (let z=0;z<VX;z++){ let x=0; while (x<VX){ const c=vox[vIdx(x,y,z)]; if (c==='0'){ x++; continue; } let r=1; while (x+r<VX && vox[vIdx(x+r,y,z)]===c) r++; const ix=VCH.indexOf(c)-1; bx(g, r*0.125, 0.125, 0.125, VPAL[ix], (x+r/2-4)*0.125, y*0.125, (z+0.5-4)*0.125, vMat(ix)); x+=r; } } }
 function thumbOne(k){ const r=new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true}); r.setSize(96,96); r.setPixelRatio(1); r.outputEncoding=THREE.sRGBEncoding;
   const sc=new THREE.Scene(); sc.add(new THREE.HemisphereLight(0xffffff,0x667788,0.9)); const dl=new THREE.DirectionalLight(0xffffff,0.8); dl.position.set(3,5,2); sc.add(dl);
   const c=new THREE.OrthographicCamera(-0.9,0.9,0.9,-0.9,0.1,50); c.position.set(3,3.2,3); c.lookAt(0,0.3,0);
@@ -1318,14 +1422,16 @@ function thumbOne(k){ const r=new THREE.WebGLRenderer({antialias:true, alpha:tru
 let ED=null; // エディタの状態
 function showEditor(id){ if (visiting) return toast('見学中は作れません');
   S.custom=S.custom||[]; const cb = id ? S.custom.find(c=>c.id===id) : null;
-  ED={ id:cb?cb.id:null, n:cb?cb.n:'', cat:cb?cb.cat:'deco', vox:cb?cb.vox:'0'.repeat(VX*VX*VY), y:0, col:'1', r:null, g:null, draw:false };
+  ED={ id:cb?cb.id:null, n:cb?cb.n:'', cat:cb?cb.cat:'deco', vox:cb?cb.vox:'0'.repeat(VX*VX*VY), y:0, col:'1', r:null, g:null, draw:false, mir:false };
   const html=`<h2>${I.build}じぶんの建物</h2>
     <div class="edtop"><input id="edName" maxlength="10" placeholder="名前（10文字まで）" value="${ED.n.replace(/"/g,'&quot;')}"><canvas id="edCv" width="120" height="120"></canvas></div>
     <div class="seg" id="edCat">${[['home','住まい'],['deco','飾り'],['prod','仕事']].map(([k,n])=>`<button class="tab ${ED.cat===k?'on':''}" data-cat="${k}">${n}</button>`).join('')}</div>
     <div class="edrow"><span class="sub" style="margin:0">層</span><div class="seg edl" id="edLayer">${Array.from({length:VY},(_,i)=>`<button class="tab ${i===0?'on':''}" data-y="${i}">${i+1}</button>`).join('')}</div></div>
     <div id="edGrid"></div>
-    <div class="edpal" id="edPal">${VPAL.map((c,i)=>`<button class="sw3 ${i===0?'on':''}" data-col="${VCH[i+1]}" style="background:#${c.toString(16).padStart(6,'0')}"></button>`).join('')}<button class="sw3 er" data-col="0">${I.trash}</button></div>
+    <div class="edpal" id="edPal">${VPAL.map((c,i)=>`<button class="sw3 ${i===0?'on':''} ${VKIND[i]?'k-'+VKIND[i]:''}" data-col="${VCH[i+1]}" title="${VKN[VKIND[i]]||''}" style="background-color:#${c.toString(16).padStart(6,'0')}"></button>`).join('')}<button class="sw3 er" data-col="0">${I.trash}</button></div>
+    <p class="edk">おわりの6つは素材: ガラス2色・窓（夜に灯る）・光るブロック2色・水</p>
     <div class="row"><button class="btn" id="edCopy">下をうつす</button><button class="btn" id="edClear">層を消す</button><button class="btn" id="edAll">全部消す</button></div>
+    <div class="row"><button class="btn" id="edMir">左右対称 OFF</button><button class="btn" id="edFill">層をぬりつぶす</button></div>
     <p id="edInfo" style="margin:6px 0"></p>
     <div class="row stk"><button class="btn p" id="edSave">${cb?'保存する':'作る'}</button><button class="btn" id="bOk">やめる</button></div>
     ${(S.custom.length)?`<div class="sub">作った建物（タップで編集。置いたものも新しい形になる）</div><div class="edlist">${S.custom.map(c=>`<div class="edi"><img src="${THUMB['c'+c.id]||''}" data-edit="${c.id}"><span>${c.n}</span><button class="btn" data-code="${c.id}">コード</button></div>`).join('')}</div>`:''}
@@ -1340,8 +1446,12 @@ function showEditor(id){ if (visiting) return toast('見学中は作れません
   $('edCopy').onclick=()=>{ if (ED.y===0) return toast('いちばん下の層です'); const v=[...ED.vox]; for (let z=0;z<VX;z++) for (let x=0;x<VX;x++) v[vIdx(x,ED.y,z)]=v[vIdx(x,ED.y-1,z)]; ED.vox=v.join(''); edGrid(); edPreview(); };
   $('edClear').onclick=()=>{ const v=[...ED.vox]; for (let z=0;z<VX;z++) for (let x=0;x<VX;x++) v[vIdx(x,ED.y,z)]='0'; ED.vox=v.join(''); edGrid(); edPreview(); };
   $('edAll').onclick=()=>{ ED.vox='0'.repeat(VX*VX*VY); edGrid(); edPreview(); };
+  $('edMir').onclick=()=>{ ED.mir=!ED.mir; $('edMir').textContent='左右対称 '+(ED.mir?'ON':'OFF'); $('edMir').classList.toggle('p', ED.mir); };
+  $('edFill').onclick=()=>{ if (ED.col==='0') return toast('色をえらんでね'); const v=[...ED.vox]; for (let z=0;z<VX;z++) for (let x=0;x<VX;x++) v[vIdx(x,ED.y,z)]=ED.col; ED.vox=v.join(''); edGrid(); edPreview(); };
   $('edSave').onclick=edSaveBuilding;
-  const grid=$('edGrid'); const paintAt=(cx,cy)=>{ const el=document.elementFromPoint(cx,cy); if (!el || el.dataset.c==null) return; const x=+el.dataset.c, z=+el.dataset.r; const i=vIdx(x,ED.y,z); const v=[...ED.vox]; if (ED.draw==='erase') v[i]='0'; else v[i]=ED.col; if (v[i]!==ED.vox[i]){ ED.vox=v.join(''); el.style.background=cellBg(ED.vox[i]); edPreview(); } };
+  const grid=$('edGrid'); const paintAt=(cx,cy)=>{ const el=document.elementFromPoint(cx,cy); if (!el || el.dataset.c==null) return; const x=+el.dataset.c, z=+el.dataset.r; const i=vIdx(x,ED.y,z); const v=[...ED.vox]; if (ED.draw==='erase') v[i]='0'; else v[i]=ED.col; let ch = v[i]!==ED.vox[i];
+    if (ED.mir){ const mx=VX-1-x, j=vIdx(mx,ED.y,z); if (v[j]!==v[i]){ v[j]=v[i]; ch=true; const e2=grid.querySelector('[data-c="'+mx+'"][data-r="'+z+'"]'); if (e2) e2.style.background=cellBg(v[j]); } }
+    if (ch){ ED.vox=v.join(''); el.style.background=cellBg(ED.vox[i]); edPreview(); } };
   grid.addEventListener('pointerdown', e=>{ e.preventDefault(); const el=document.elementFromPoint(e.clientX,e.clientY); if (!el || el.dataset.c==null) return; const i=vIdx(+el.dataset.c,ED.y,+el.dataset.r); ED.draw = (ED.col!=='0' && ED.vox[i]===ED.col) ? 'erase' : 'draw'; paintAt(e.clientX,e.clientY); });
   grid.addEventListener('pointermove', e=>{ if (!ED.draw) return; e.preventDefault(); paintAt(e.clientX,e.clientY); });
   window.addEventListener('pointerup', ()=>{ if (ED) ED.draw=false; });
@@ -1357,7 +1467,7 @@ function edStart(){ try{ ED.r=new THREE.WebGLRenderer({canvas:$('edCv'), antiali
 function edPreview(){ if (!ED || !ED.vg) return; ED.vg.clear(); voxMesh(ED.vg, ED.vox); edInfo(); }
 function edClose(){ if (ED && ED.r){ ED.r.dispose(); ED.r.forceContextLoss(); } ED=null; }
 function buildingCode(cb){ return 'HIRAKUB1.'+btoa(unescape(encodeURIComponent(JSON.stringify({n:cb.n, cat:cb.cat, vox:cb.vox})))); }
-function parseBuildingCode(v){ v=(v||'').trim(); if (!v.startsWith('HIRAKUB1.')) return null; try{ const d=JSON.parse(decodeURIComponent(escape(atob(v.slice(9))))); if (!d.n || !['home','deco','prod'].includes(d.cat) || typeof d.vox!=='string' || d.vox.length!==VX*VX*VY || /[^0-9a-c]/.test(d.vox)) return null; return {n:String(d.n).slice(0,10), cat:d.cat, vox:d.vox}; }catch(e){ return null; } }
+function parseBuildingCode(v){ v=(v||'').trim(); if (!v.startsWith('HIRAKUB1.')) return null; try{ const d=JSON.parse(decodeURIComponent(escape(atob(v.slice(9))))); if (!d.n || !['home','deco','prod'].includes(d.cat) || typeof d.vox!=='string' || d.vox.length!==VX*VX*VY || /[^0-9a-o]/.test(d.vox)) return null; return {n:String(d.n).slice(0,10), cat:d.cat, vox:d.vox}; }catch(e){ return null; } }
 function showBuildingCode(cb){ const code=buildingCode(cb);
   overlay(`<h2>${I.build}建物コード</h2><p>「${cb.n}」のコード。人に渡すと、相手の島でも同じ建物が作れます。</p><textarea id="taB" readonly>${code}</textarea><div class="row"><button class="btn p" id="bCopyB">コピー</button><button class="btn" id="bShareB">共有</button><button class="btn" id="bOk">もどる</button></div>`);
   $('taB').onclick=()=>$('taB').select(); $('bOk').onclick=()=>showEditor(null);
@@ -1365,10 +1475,10 @@ function showBuildingCode(cb){ const code=buildingCode(cb);
   $('bShareB').onclick=async()=>{ try{ if (navigator.share) await navigator.share({title:'ひらく島の建物「'+cb.n+'」', text:code}); else toast('この端末では共有できません'); }catch(e){} }; }
 function showBuildingImport(){ overlay(`<h2>${I.build}建物コードから作る</h2><p>もらった建物コード（HIRAKUB1.…）を貼り付けると、じぶんの建物として追加されます。</p><textarea id="taBi" placeholder="HIRAKUB1.…"></textarea><div class="row"><button class="btn p" id="bGoB">追加する</button><button class="btn" id="bOk">もどる</button></div>`);
   $('bOk').onclick=()=>showEditor(null);
-  $('bGoB').onclick=()=>{ const d=parseBuildingCode($('taBi').value); if (!d) return toast('読み込めませんでした。文字列を確認してね'); S.custom=S.custom||[]; if (S.custom.length>=12) return toast('作れるのは12個まで');
+  $('bGoB').onclick=()=>{ const d=parseBuildingCode($('taBi').value); if (!d) return toast('読み込めませんでした。文字列を確認してね'); S.custom=S.custom||[]; if (S.custom.length>=24) return toast('作れるのは24個まで');
     const cb={id:Math.random().toString(36).slice(2,8), n:d.n, cat:d.cat, vox:d.vox}; S.custom.push(cb); registerCustom(cb); thumbOne('c'+cb.id); count('custom'); renderItems(); save(); sfx('fanfare'); toast(`「${cb.n}」を追加しました`); showEditor(null); }; }
 function edSaveBuilding(){ const n=$('edName').value.trim().slice(0,10); const cnt=[...ED.vox].filter(c=>c!=='0').length; if (!cnt) return toast('ブロックを置いてね'); if (!n) return toast('名前をつけてね');
-  if (!ED.id && S.custom.length>=12) return toast('作れるのは12個まで。既存のものを編集してね');
+  if (!ED.id && S.custom.length>=24) return toast('作れるのは24個まで。既存のものを編集してね');
   let cb; if (ED.id){ cb=S.custom.find(c=>c.id===ED.id); cb.n=n; cb.cat=ED.cat; cb.vox=ED.vox; } else { cb={id:Math.random().toString(36).slice(2,8), n, cat:ED.cat, vox:ED.vox}; S.custom.push(cb); count('custom'); }
   registerCustom(cb); const k='c'+cb.id; thumbOne(k);
   for (let i=0;i<N*N;i++) if (tiles[i].b===k && buildMeshes[i]){ world.remove(buildMeshes[i]); removeAnim(buildMeshes[i]); buildMeshes[i]=null; refreshTile(i); }
@@ -1798,7 +1908,7 @@ function makeBird(){ const g=new THREE.Group(); const b=sph(g,0.12,0xf8f8f8,0,0,
 function setRoamers(kind){ roamers.forEach(r=>world.remove(r.g)); roamers.length=0; if (!kind) return; const n = kind==='fish'?8:kind==='bird'?6:kind==='ship'?4:5;
   for (let i=0;i<n;i++){ const g = kind==='fish'?makeFish():kind==='bird'?makeBird():kind==='ship'?makeShip():makeCar(); const r={g, kind, cx:(N-1)/2+(Math.random()-0.5)*12, cz:(N-1)/2+(Math.random()-0.5)*12, r:4+Math.random()*9, h: kind==='fish'?(2.2+Math.random()*3):kind==='bird'?(4.5+Math.random()*2.5):kind==='ship'?(5+Math.random()*2.5):(3.2+Math.random()*2.5), sp:(0.12+Math.random()*0.18)*(Math.random()<0.5?1:-1), ph:Math.random()*6.28}; world.add(g); roamers.push(r); } }
 function roamUpdate(dt, t){ for (const r of roamers){ const a=r.ph+t*r.sp; const x=r.cx+Math.cos(a)*r.r, z=r.cz+Math.sin(a)*r.r; const y=r.h+Math.sin(t*1.3+r.ph)*0.25; const dx=-Math.sin(a)*r.sp, dz=Math.cos(a)*r.sp; r.g.position.set(x,y,z); r.g.rotation.y=Math.atan2(-dz,dx); if (r.g.userData.tail) r.g.userData.tail.rotation.y=Math.sin(t*8+r.ph)*0.5; if (r.g.userData.wings){ const f=Math.sin(t*6+r.ph)*0.5; r.g.userData.wings[0].rotation.x=f; r.g.userData.wings[1].rotation.x=-f; } } }
-function ambTypeFor(){ if (T.amb) return T.amb; if (!T.seasons) return null; const sp=SEASONS[seasonIdx()]; if (dayEvent().k==='rain' && sp.part!=='snow') return 'rain'; // 雨の日（冬は雪のまま）
+function ambTypeFor(){ if (T.amb==='none') return null; if (T.amb) return T.amb; if (!T.seasons) return null; const sp=SEASONS[seasonIdx()]; if (dayEvent().k==='rain' && sp.part!=='snow') return 'rain'; // 雨の日（冬は雪のまま）
   if (T.k==='magic' && sp.part==='firefly') return 'sparkle'; return sp.part; }
 function applyTheme(){
   T = WORLDS[S.world] || WORLDS.island;
@@ -1813,14 +1923,46 @@ function showWorlds(){
   let html = `<h2>${I.globe}世界と季節</h2><div class="sub">いまの季節: ${sp.n}（${S.seasonLock==null?'日付で自動':'固定中'}）</div><p style="margin:0">${sp.msg} 限定の建物: <b>${B[ev].n}</b></p>`;
   html += `<div class="seg">${['自動','春','夏','秋','冬'].map((n,i)=>`<button class="tab ${(S.seasonLock==null?0:S.seasonLock+1)===i?'on':''}" data-season="${i-1}">${n}</button>`).join('')}</div>`;
   html += `<div class="sub">世界（星でひらく。ひらいた世界はいつでも行き来できる。建てたものは残る）</div>`;
-  for (const k in WORLDS){ const w=WORLDS[k]; const un=S.worlds.includes(k); const cur=S.world===k; const can = w.unlock && S.era>=w.unlock.era && S.stars>=w.unlock.st;
+  html += myWorldCard();
+  for (const k in WORLDS){ const w=WORLDS[k]; if (w.my) continue; const un=S.worlds.includes(k); const cur=S.world===k; const can = w.unlock && S.era>=w.unlock.era && S.stars>=w.unlock.st;
     html += `<div class="wc"><div class="sky" style="background:linear-gradient(#${w.day.toString(16).padStart(6,'0')},#${w.eve.toString(16).padStart(6,'0')})"></div><div class="qt"><div class="qn">${w.n}${cur?'<span class="tag g">いまここ</span>':''}</div><div class="qd">${w.d}${!un?`<br>${ERAS[w.unlock.era].n}から・星${w.unlock.st}（いま${S.stars}）`:''}</div></div>${cur?'':(un?`<button class="btn" data-world="${k}">行く</button>`:`<button class="btn ${can?'p':''}" data-world="${k}" ${can?'':'disabled'}>ひらく</button>`)}</div>`; }
   overlay(html + `<div class="row"><button class="btn p" id="bOk">閉じる</button></div>`);
   $('bOk').onclick=closeOv;
+  if ($('bMyEdit')) $('bMyEdit').onclick=()=>{ sfx('tick'); showMyWorld(); };
   $('ovCard').querySelectorAll('[data-season]').forEach(b=>b.onclick=()=>{ const v=+b.dataset.season; S.seasonLock = v<0 ? null : v; applyTheme(); renderItems(); sfx('tick'); showWorlds(); });
   $('ovCard').querySelectorAll('[data-world]').forEach(b=>b.onclick=()=>{ const k=b.dataset.world; const w=WORLDS[k];
-    if (!S.worlds.includes(k)){ if (S.era<w.unlock.era || S.stars<w.unlock.st) return; S.stars-=w.unlock.st; S.worlds.push(k); diaryNote(`${w.n}をひらいた`); sfx('fanfare'); haptic([20,40,20]); toast(`${w.n}をひらいた！`); } else sfx('land');
+    if (k!=='my' && !S.worlds.includes(k)){ if (S.era<w.unlock.era || S.stars<w.unlock.st) return; S.stars-=w.unlock.st; S.worlds.push(k); diaryNote(`${w.n}をひらいた`); sfx('fanfare'); haptic([20,40,20]); toast(`${w.n}をひらいた！`); } else sfx('land');
     S.world=k; applyTheme(); renderItems(); setHint(); renderRes(); showWorlds(); });
+}
+// ---------------------------------------------------------------- じぶんの世界（作る・直す）
+function myWorldCard(){ const w=WORLDS.my, has=!!S.myw, cur=S.world==='my', ok=S.era>=1;
+  return `<div class="wc"><div class="sky" style="background:${has?`linear-gradient(${hexS(w.day)} 55%,${hexS(w.land)} 55%)`:'repeating-linear-gradient(45deg,var(--paper2) 0 6px,var(--paper3) 6px 12px)'}"></div><div class="qt"><div class="qn">${has?esc(w.n):'じぶんの世界'}${cur?'<span class="tag g">いまここ</span>':''}</div><div class="qd">空・水・地面・木の色、舞うもの、空を行くものを自分で決める。ひらいた世界の建物と塗りをまとめて使える${ok?'':'<br>集落から'}</div></div><button class="btn ${has?'':'p'}" id="bMyEdit" ${ok?'':'disabled style="opacity:.5"'}>${has?'直す':'作る'}</button>${(has&&!cur)?'<button class="btn" data-world="my">行く</button>':''}</div>`; }
+function showMyWorld(){ if (visiting) return toast('見学中は作れません'); if (S.era<1) return toast('集落になると作れます');
+  if (!S.myw){ S.myw=Object.assign({}, MYW_DEF, {sky:hexS(T.day), water:hexS(new THREE.Color(T.water).multiply(new THREE.Color(0x3fa8e0)).getHex()), amb:T.amb||'auto', roam:T.roam||'', seasons:!!T.seasons, look:['magic','future','sky','wa','sea'].includes(T.k)?T.k:'island', bgm:BGM_REC[T.k]?T.k:'island'}); if (T.tree) S.myw.tree=hexS(T.tree[0]); diaryNote('じぶんの世界を作った'); count('myworld'); }
+  const m=S.myw; S.world='my'; registerMyWorld(); applyTheme(); renderItems(); setHint();
+  const colRow=(key,label)=>`<label class="cprow"><span>${label}</span><input type="color" class="cin" data-mc="${key}" value="${m[key]}"></label>`;
+  const chips=(idp,list,cur)=>`<div class="chips" id="${idp}">${list.map(([k,n])=>`<button class="chip ${k===cur?'on':''}" data-v="${k}">${n}</button>`).join('')}</div>`;
+  const opened=Object.keys(WORLDS).filter(k=>!WORLDS[k].my && S.worlds.includes(k)).map(k=>[k,WORLDS[k].n]);
+  overlay(`<h2>${I.globe}じぶんの世界</h2><p style="margin:0">色や舞うものを自分で決める世界。変えると、すぐ島に反映される。</p>
+    <div class="mwpv" id="mwPv"><i class="s"></i><i class="w"></i><i class="l"></i><i class="t"></i><i class="t t2"></i></div>
+    <input id="mwName" maxlength="10" placeholder="世界の名前（10文字まで）" value="${esc(m.n==='じぶんの世界'?'':(m.n||''))}">
+    <div class="sub">色の組み合わせ（タップで4色が入る）</div>${chips('mwSet', MYW_SETS.map((x,i)=>[String(i),x[0]]), '')}
+    <div class="cpgrid">${colRow('sky','空')}${colRow('water','水')}${colRow('land','地面')}${colRow('tree','木')}</div>
+    <div class="sub">季節の色合い（冬の雪景色など）</div>${chips('mwSeason',[['1','重ねる'],['0','重ねない']], m.seasons?'1':'0')}
+    <div class="sub">舞うもの</div>${chips('mwAmb', MYW_AMB, m.amb||'auto')}
+    <div class="sub">空を行くもの</div>${chips('mwRoam', MYW_ROAM, m.roam||'')}
+    <div class="sub">住民のすがた</div>${chips('mwLook', opened, m.look)}
+    <div class="sub">音楽</div>${chips('mwBgm', opened, m.bgm)}
+    <div class="row stk"><button class="btn p" id="bOk">できた</button></div>`);
+  const pv=()=>{ const p=$('mwPv'); if (!p) return; p.querySelector('.s').style.background=`linear-gradient(${m.sky},${hexS(mixHex(hexN(m.sky),0xffffff,0.5))})`; p.querySelector('.w').style.background=m.water; p.querySelector('.l').style.background=m.land; p.querySelectorAll('.t').forEach(e=>e.style.borderBottomColor=m.tree); };
+  let pend=false; const upd=()=>{ pv(); if (pend) return; pend=true; requestAnimationFrame(()=>{ pend=false; registerMyWorld(); applyTheme(); }); };
+  $('ovCard').querySelectorAll('[data-mc]').forEach(inp=>inp.oninput=()=>{ m[inp.dataset.mc]=inp.value; upd(); });
+  const pick=(idp,fn)=>{ const box=$(idp); box.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ box.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x===b)); fn(b.dataset.v); sfx('tick'); }); };
+  pick('mwSet', v=>{ const x=MYW_SETS[+v]; m.sky=x[1]; m.water=x[2]; m.land=x[3]; m.tree=x[4]; $('ovCard').querySelectorAll('[data-mc]').forEach(inp=>inp.value=m[inp.dataset.mc]); upd(); });
+  pick('mwSeason', v=>{ m.seasons = v==='1'; upd(); }); pick('mwAmb', v=>{ m.amb=v; upd(); }); pick('mwRoam', v=>{ m.roam=v; upd(); }); pick('mwLook', v=>{ m.look=v; upd(); }); pick('mwBgm', v=>{ m.bgm=v; upd(); });
+  $('mwName').oninput=()=>{ m.n=$('mwName').value.trim().slice(0,10)||'じぶんの世界'; upd(); };
+  $('bOk').onclick=()=>{ registerMyWorld(); applyTheme(); renderItems(); renderRes(); save(); closeOv(); sfx('fanfare'); toast(`${WORLDS.my.n}ができた`); };
+  pv();
 }
 // ---------------------------------------------------------------- 島の写真
 function takePhoto(){
@@ -1897,7 +2039,12 @@ const ptrs = new Map(); let downInfo=null, pinch0=null, lastPaintTile=-1;
 const plane = new THREE.Plane(new THREE.Vector3(0,1,0), -0.5);
 const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2(); const hit = new THREE.Vector3();
 function groundPoint(cx, cy){ ndc.set(cx/innerWidth*2-1, -(cy/innerHeight)*2+1); ray.setFromCamera(ndc, camera); return ray.ray.intersectPlane(plane, hit) ? hit.clone() : null; }
-function tileAt(cx, cy){ const p=groundPoint(cx,cy); if(!p) return -1; const x=Math.round(p.x + (N-1)/2), z=Math.round(p.z + (N-1)/2); if (x<0||z<0||x>=N||z>=N) return -1; return z*N+x; }
+const pickPlane = new THREE.Plane(new THREE.Vector3(0,1,0), -0.5);
+function tileAt(cx, cy){ // 高い土地から順に当たりを見る（盛った土地の上面をタップできるように）
+  ndc.set(cx/innerWidth*2-1, -(cy/innerHeight)*2+1); ray.setFromCamera(ndc, camera);
+  for (let L=HMAX; L>=0; L--){ pickPlane.constant = -(0.5+L*HS); if (!ray.ray.intersectPlane(pickPlane, hit)) continue;
+    const x=Math.round(hit.x + (N-1)/2), z=Math.round(hit.z + (N-1)/2); if (x<0||z<0||x>=N||z>=N) continue; const i=z*N+x; if (Math.round(hOf(i)/HS) >= L) return i; }
+  return -1; }
 function updateCamera(){
   const lim = N/2+4; cam.tx = Math.max(-lim, Math.min(lim, cam.tx)); cam.tz = Math.max(-lim, Math.min(lim, cam.tz)); cam.dist = Math.max(6, Math.min(44, cam.dist));
   const cp=Math.cos(cam.pitch), sp=Math.sin(cam.pitch);
@@ -1908,17 +2055,17 @@ function updateCamera(){
 canvas.addEventListener('pointerdown', e => {
   initAudio(); try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
   ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
-  if (ptrs.size===1){ downInfo = {x:e.clientX, y:e.clientY, t:performance.now(), moved:false, anchor:groundPoint(e.clientX,e.clientY), paint: dragPaint && tool.tab==='paint' && tool.k};
+  if (ptrs.size===1){ downInfo = {x:e.clientX, y:e.clientY, t:performance.now(), moved:false, anchor:groundPoint(e.clientX,e.clientY), paint: ((dragPaint && tool.tab==='paint') || (dragLand && tool.tab==='land' && DRAG_LAND.includes(tool.k))) && tool.k};
     if (downInfo.paint){ const ti=tileAt(e.clientX,e.clientY); if (ti>=0){ act(ti, tool.k, e.clientX, e.clientY); lastPaintTile=ti; } } }
   else if (ptrs.size===2){ const a=[...ptrs.values()]; pinch0={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y), dist:cam.dist, mx:(a[0].x+a[1].x)/2, my:(a[0].y+a[1].y)/2, anchor:null}; pinch0.anchor=groundPoint(pinch0.mx,pinch0.my); downInfo && (downInfo.moved=true); }
 });
 canvas.addEventListener('pointermove', e => {
-  if (!ptrs.has(e.pointerId)){ if (e.pointerType==='mouse'){ const ti=tileAt(e.clientX,e.clientY); if (ti>=0){ hoverMesh.visible=true; hoverMesh.position.set(ti%N,0.52,(ti/N)|0); } else hoverMesh.visible=false; } return; }
+  if (!ptrs.has(e.pointerId)){ if (e.pointerType==='mouse'){ const ti=tileAt(e.clientX,e.clientY); if (ti>=0){ hoverMesh.visible=true; hoverMesh.position.set(ti%N,0.52+hOf(ti),(ti/N)|0); } else hoverMesh.visible=false; } return; }
   ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
   if (ptrs.size===1 && downInfo){
     const dx=e.clientX-downInfo.x, dy=e.clientY-downInfo.y;
     if (Math.hypot(dx,dy)>8) downInfo.moved=true;
-    if (downInfo.paint){ if (downInfo.moved){ const ti=tileAt(e.clientX,e.clientY); if (ti>=0 && ti!==lastPaintTile){ act(ti, tool.k, e.clientX, e.clientY); lastPaintTile=ti; } } return; }
+    if (downInfo.paint){ if (downInfo.moved){ const ti=tileAt(e.clientX,e.clientY); if (ti>=0 && ti!==lastPaintTile){ dragQuiet=true; try{ act(ti, tool.k, e.clientX, e.clientY); } finally { dragQuiet=false; } lastPaintTile=ti; } } return; }
     if (downInfo.moved && downInfo.anchor){ const p=groundPoint(e.clientX,e.clientY); if (p){ cam.tx += downInfo.anchor.x - p.x; cam.tz += downInfo.anchor.z - p.z; updateCamera(); } }
   } else if (ptrs.size===2 && pinch0){
     const a=[...ptrs.values()]; const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y); cam.dist = pinch0.dist * (pinch0.d/Math.max(10,d));
@@ -1930,7 +2077,7 @@ const endPtr = e => {
   if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId);
   if (ptrs.size===0 && downInfo){
     if (!downInfo.moved && !downInfo.paint && performance.now()-downInfo.t<500){ const ti=tileAt(e.clientX,e.clientY); if (ti>=0) onTap(ti, e.clientX, e.clientY); }
-    else if (downInfo.paint){ calcEco(); renderRes(); }
+    else if (downInfo.paint){ calcEco(); renderRes(); if (tool.tab==='land') renderItems(); }
     downInfo=null; lastPaintTile=-1;
   }
   if (ptrs.size<2) pinch0=null;
@@ -1943,7 +2090,7 @@ window.addEventListener('contextmenu', e=>e.preventDefault());
 function onTap(i, sx, sy){
   const k = tool.k || 'hand';
   if (k==='hand'){ const w=walkerAt(sx,sy); if (w){ hideInfo(); talk(w); return; } }
-  if (k==='hand'){ act(i,'hand',sx,sy); if (selected===i){ selMesh.visible=true; selMesh.position.set(i%N,0.54,(i/N)|0); } return; }
+  if (k==='hand'){ act(i,'hand',sx,sy); if (selected===i){ selMesh.visible=true; selMesh.position.set(i%N,0.54+hOf(i),(i/N)|0); } return; }
   hideInfo(); selMesh.visible=false;
   const ok = act(i, k, sx, sy); if (ok){ calcEco(); renderRes(); }
 }
@@ -2021,6 +2168,15 @@ const GUIDE = [
     '木材や石が足りないときは、<b>市場</b>をタップすると、もう片方と交換できる（30を渡して10）',
     '<b>塗る</b>タブで地面に色を塗って、自分だけの模様の世界を描こう',
     '1本指でドラッグ: 移動 / 2本指: ズーム / 右の回転ボタン: 視点回転',
+  ]],
+  ['地形・素材・世界をつくる', [
+    '<b>盛る・削る</b>で土地に高さをつけられる（3段まで）。丘の上の家や、段々の街が作れる',
+    '<b>掘る</b>で自分の土地を海にできる。入り江・水路・お堀を作ろう。掘った水は<b>埋め立て</b>（石5）でいつでも戻せる',
+    '<b>岩を置く・木を植える</b>で、森や岩場も自分で作れる。<b>なぞって使う</b>をONにすると、指でなぞって続けて使える',
+    '<b>塗る</b>タブの<b>色を作る</b>で、好きな色の地面・道・花畑を12個まで作れる',
+    '<b>じぶんの建物</b>は24種のブロックで作る。ガラス・窓（夜に灯る）・光るブロック・水もある。<b>左右対称</b>で形を整えやすい',
+    '<b>世界と季節</b>の<b>じぶんの世界</b>で、空・水・地面・木の色、舞うもの、空を行くものを自分で決められる（集落から）',
+    '新しい島を探すときは、土地とかたちを選べる。「草原の島」は木も岩も少ない、まっさらな島',
   ]],
   ['毎日コツコツ', [
     '<b>毎日コツコツ</b>: 毎日開くと連続ボーナス。住民からの「今日のおねがい」3つと「目標」を達成すると<b>星</b>がもらえる',
@@ -2246,7 +2402,7 @@ function bgmBar(d, song, bi, t0, loop){
 }
 function bgmTick(){
   if (!sfxCtx || !bgmBus) return; const now=sfxCtx.currentTime, on = audioOn && bgmOn;
-  const k = bgm.force || (BGM_DEF[T.k] ? T.k : 'island'), d=BGM_DEF[k];
+  const tk = T.bgm||T.k; const k = bgm.force || (BGM_DEF[tk] ? tk : 'island'), d=BGM_DEF[k];
   const rec = !!S && bgmRec(k, on && !document.hidden); bgm.mode = rec ? 'rec' : 'synth'; if (rec) bgm.world=k;
   if (!on || rec){ if (!bgm.off){ bgm.off=true; bgmBus.gain.cancelScheduledValues(now); bgmBus.gain.setTargetAtTime(0, now, 0.05); } return; }
   if (!S || document.hidden || sfxCtx.state!=='running') return;
@@ -2263,7 +2419,7 @@ function bgmTick(){
 // ---------------------------------------------------------------- save / load
 let noSave=false; // 「最初から」「読み込み」のあとの再読み込みで、閉じるときの保存が上書きしないように
 let visiting=false; // 島コードで他の人の島を見学中（変更も保存もしない）
-function unpackTiles(arr){ tiles.length=0; arr.forEach(a=>tiles.push({t:a[0], own:!!a[1], b:a[2]||null, p:a[3]||null, v:a[4]/1000, l:a[5]||1, r:a[6]||0, ref:(a[7]!=null&&a[7]>=0)?a[7]:undefined, ct:a[8]||0})); tipDirty=true; }
+function unpackTiles(arr){ tiles.length=0; arr.forEach(a=>tiles.push({t:a[0], own:!!a[1], b:a[2]||null, p:a[3]||null, v:a[4]/1000, l:a[5]||1, r:a[6]||0, ref:(a[7]!=null&&a[7]>=0)?a[7]:undefined, ct:a[8]||0, h:a[9]||0})); tipDirty=true; }
 function parseCode(v){ v=(v||'').trim(); if (!v.startsWith('HIRAKU1.')) return null; try{ const d=JSON.parse(decodeURIComponent(escape(atob(v.slice(8))))); if (!d.s||!d.tl||d.tl.length!==N*N) return null; return d; }catch(e){ return null; } }
 function makeCode(){ save(); const raw=LS.get(SAVE_KEY)||''; return 'HIRAKU1.'+btoa(unescape(encodeURIComponent(raw))); }
 function visitLink(code){ return location.origin + location.pathname + '#visit=' + encodeURIComponent(code); }
@@ -2271,7 +2427,7 @@ function enterVisit(d){ noSave=true; visiting=true; S=Object.assign(newState(), 
   cam.tx=0; cam.tz=0; cam.dist=18; calcEco(); applyTheme(); renderTabs(); renderItems(); renderRes(); hideInfo(); closeOv();
   $('visit').style.display='flex'; $('visitT').textContent=`${S.name||'なまえのない'}島を見学中`; $('hint').innerHTML='見学中。タップで建物の説明が見られる。自分の島には「もどる」で帰れる'; }
 $('visitBack').onclick=()=>{ noSave=true; location.hash=''; location.reload(); };
-function packTiles(){ return tiles.map(t => [t.t, t.own?1:0, t.b||'', t.p||'', Math.round(t.v*1000), t.l||1, t.r||0, t.ref==null?-1:t.ref, t.ct?Math.round(t.ct):0]); }
+function packTiles(){ return tiles.map(t => [t.t, t.own?1:0, t.b||'', t.p||'', Math.round(t.v*1000), t.l||1, t.r||0, t.ref==null?-1:t.ref, t.ct?Math.round(t.ct):0, t.h||0]); }
 function save(){ if (!S || noSave) return; S.time=Date.now(); S.cam={tx:cam.tx,tz:cam.tz,dist:cam.dist,ang:cam.ang};
   diaryUpdate(); if (Date.now()-diaryT>30000 || document.hidden){ diaryT=Date.now(); diarySave(); }
   try{ LS.set(SAVE_KEY, JSON.stringify({s:S, tl:packTiles()})); }catch(e){} }
@@ -2283,23 +2439,30 @@ function totalPop(){ return S.pop + otherPop(); }
 function otherIncome(){ return otherIslands().reduce((n,o)=>n+(o.pop||0)*0.15*(0.5+((o.eco&&o.eco.happy!=null?o.eco.happy:50))/100)+((o.eco&&o.eco.coins)||0),0); }
 function otherRes(k){ return otherIslands().reduce((n,o)=>n+((o.eco&&o.eco[k])||0),0); }
 function goIsland(idx){ if (idx===S.isle || !S.islands[idx]) return; const cur=S.islands[S.isle]; cur.tl=packTiles(); cur.pop=S.pop; cur.eco={housing:eco.housing,food:eco.food,happy:eco.happy,coins:eco.coins,wood:eco.wood,stone:eco.stone};
-  const nx=S.islands[idx]; if (nx.tl){ unpackTiles(nx.tl); nx.tl=null; } else genMap(nx.seed, nx.shape, nx.kind); S.isle=idx; S.pop=nx.pop||0; S.seed=nx.seed; S.shape=nx.shape;
+  const nx=S.islands[idx]; if (nx.tl){ unpackTiles(nx.tl); nx.tl=null; cleanPaint(); } else genMap(nx.seed, nx.shape, nx.kind); S.isle=idx; S.pop=nx.pop||0; S.seed=nx.seed; S.shape=nx.shape;
   chatEnd(); hideInfo(); selMesh.visible=false; cam.tx=0; cam.tz=0; cam.dist=18; calcEco(); applyTheme(); renderItems(); setHint(); renderRes(); save(); }
 function isleCost(){ const n=S.islands.length; return {c:500*n, st:1+n}; }
 function hasPort(){ return tiles.some(t=>t.own && t.b==='port'); }
-function findIsland(){ const cost=isleCost(); if (S.era<2) return fail2('村になると航海できます'); if (!hasPort()) return fail2('この島に「港」を建てると船が出せる（仕事タブ）'); if (!canPay(cost)) return fail2('材料が足りない（'+costText(cost)+'）');
+function findIsland(kind, shape){ const cost=isleCost(); if (S.era<2) return fail2('村になると航海できます'); if (!hasPort()) return fail2('この島に「港」を建てると船が出せる（仕事タブ）'); if (!canPay(cost)) return fail2('材料が足りない（'+costText(cost)+'）');
   pay(cost); const rnd=rngFrom((Math.random()*1e9)|0); const kinds=Object.keys(KINDS); const shapes=Object.keys(SHAPES);
-  const isl={n:isleName(rnd), seed:(rnd()*1e9)|0, shape:shapes[(rnd()*shapes.length)|0], kind:kinds[(rnd()*kinds.length)|0], pop:0, eco:{}, tl:null};
+  const isl={n:isleName(rnd), seed:(rnd()*1e9)|0, shape:SHAPES[shape] ? shape : shapes[(rnd()*shapes.length)|0], kind:KINDS[kind] ? kind : kinds[(rnd()*kinds.length)|0], pop:0, eco:{}, tl:null};
   S.islands.push(isl); count('isle'); diaryNote(`${isl.n}を見つけた`); sfx('fanfare'); haptic([20,40,20]); goIsland(S.islands.length-1); closeOv();
-  overlay(`<h2>${I.ship}新しい島を見つけた！</h2><div class="disc"><div class="zq" style="width:64px;height:64px;font-size:30px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--paper3)">${I.land}</div><div><div class="qn">${isl.n}</div><div class="qd">${KINDS[isl.kind].n}・${SHAPES[isl.shape].n}。${KINDS[isl.kind].d}</div></div></div><p>まんなかの土地から開拓できる。コインや材料は島のあいだで共通。島は右の船ボタンで行き来できる。</p><p style="color:var(--accent)">この島だけの名物（合体）が${kindSpecials(isl.kind).length}つある。図鑑のヒントを見てみよう。</p><div class="row"><button class="btn p" id="bOk">上陸する</button></div>`); $('bOk').onclick=closeOv; return true; }
+  overlay(`<h2>${I.ship}新しい島を見つけた！</h2><div class="disc"><div class="zq" style="width:64px;height:64px;font-size:30px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--paper3)">${I.land}</div><div><div class="qn">${isl.n}</div><div class="qd">${KINDS[isl.kind].n}・${SHAPES[isl.shape].n}。${KINDS[isl.kind].d}</div></div></div><p>まんなかの土地から開拓できる。コインや材料は島のあいだで共通。島は右の船ボタンで行き来できる。</p><p style="color:var(--accent)">${kindSpecials(isl.kind).length ? `この島だけの名物（合体）が${kindSpecials(isl.kind).length}つある。図鑑のヒントを見てみよう。` : 'まっさらな島。盛る・掘る・植えるで、地形から好きに作ろう。'}</p><div class="row"><button class="btn p" id="bOk">上陸する</button></div>`); $('bOk').onclick=closeOv; return true; }
 function fail2(m){ toast(m); sfx('no'); return false; }
+function showFind(){ const cost=isleCost(); const F={kind:'', shape:''}; // 探す島の土地とかたちを選ぶ（おまかせも選べる）
+  const chips=(idp,obj)=>`<div class="chips" id="${idp}"><button class="chip on" data-v="">おまかせ</button>${Object.keys(obj).map(k=>`<button class="chip" data-v="${k}">${obj[k].n}</button>`).join('')}</div>`;
+  overlay(`<h2>${I.ship}どんな島を探す？</h2><div class="sub">土地</div>${chips('fKind',KINDS)}<p class="qd" id="fKd" style="margin:0">どんな土地かは、着いてのお楽しみ</p><div class="sub">かたち</div>${chips('fShape',SHAPES)}<p class="qd" id="fSd" style="margin:0">どんなかたちかは、着いてのお楽しみ</p><div class="row stk"><button class="btn p" id="bSail">出航（${costText(cost)}）</button><button class="btn" id="bOk">もどる</button></div>`);
+  $('bOk').onclick=showIslands;
+  const pick=(idp,key,obj,did,def)=>{ const box=$(idp); box.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ F[key]=b.dataset.v; box.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x===b)); $(did).textContent = obj[F[key]] ? obj[F[key]].d : def; sfx('tick'); }); };
+  pick('fKind','kind',KINDS,'fKd','どんな土地かは、着いてのお楽しみ'); pick('fShape','shape',SHAPES,'fSd','どんなかたちかは、着いてのお楽しみ');
+  $('bSail').onclick=()=>findIsland(F.kind, F.shape); }
 function showIslands(){ ensureIslands(); const cost=isleCost();
   let html=`<h2>${I.ship}島をわたる</h2><p style="margin:0 0 6px">見つけた島はいつでも行き来できる。コイン・材料・星は共通で、離れている島の人口や収入もちゃんと入る。</p>`;
   S.islands.forEach((o,i)=>{ const cur=i===S.isle; const pop=cur?S.pop:(o.pop||0);
-    html += `<div class="wc"><div class="sky" style="background:${{green:'linear-gradient(#8fd07a,#4f9a4a)',forest:'linear-gradient(#4f9a4a,#2f6a3a)',rock:'linear-gradient(#b4bcc6,#6b7580)',snow:'linear-gradient(#ffffff,#cfe4ee)',sand:'linear-gradient(#f2e2b0,#d9b676)'}[o.kind||'green']}"></div><div class="qt"><div class="qn">${o.n}${cur?'<span class="tag g">いまここ</span>':''}</div><div class="qd">${KINDS[o.kind||'green'].n}・${SHAPES[o.shape||'round'].n}・人口${pop}</div><div class="qd" style="color:var(--accent)">名物: ${kindSpecials(o.kind||'green').map(r=>S.found.includes(r.id)?B[r.res].n:'？？？').join('・')}</div></div>${cur?`<button class="btn" data-rename="${i}">名前</button>`:`<button class="btn p" data-go="${i}">わたる</button>`}</div>`; });
+    html += `<div class="wc"><div class="sky" style="background:${{green:'linear-gradient(#8fd07a,#4f9a4a)',forest:'linear-gradient(#4f9a4a,#2f6a3a)',rock:'linear-gradient(#b4bcc6,#6b7580)',snow:'linear-gradient(#ffffff,#cfe4ee)',sand:'linear-gradient(#f2e2b0,#d9b676)',plain:'linear-gradient(#c4e89a,#8fd07a)'}[o.kind||'green']}"></div><div class="qt"><div class="qn">${o.n}${cur?'<span class="tag g">いまここ</span>':''}</div><div class="qd">${KINDS[o.kind||'green'].n}・${SHAPES[o.shape||'round'].n}・人口${pop}</div><div class="qd" style="color:var(--accent)">名物: ${kindSpecials(o.kind||'green').map(r=>S.found.includes(r.id)?B[r.res].n:'？？？').join('・')||'なし（地形から自分で作る島）'}</div></div>${cur?`<button class="btn" data-rename="${i}">名前</button>`:`<button class="btn p" data-go="${i}">わたる</button>`}</div>`; });
   html += `<div class="wc"><div class="sky" style="background:linear-gradient(#3fa8e0,#1f6f99)"></div><div class="qt"><div class="qn">新しい島を探す</div><div class="qd">港から船を出す。${costText(cost)}${hasPort()?'':'（この島に港がない）'}</div></div><button class="btn p" id="bFind" ${(S.era>=2&&hasPort()&&canPay(cost))?'':'disabled style="opacity:.5"'}>出航</button></div>`;
   overlay(html + `<div class="row"><button class="btn p" id="bOk">閉じる</button></div>`); $('bOk').onclick=closeOv;
-  $('bFind').onclick=()=>{ if (visiting) return toast('見学中は航海できません'); findIsland(); };
+  $('bFind').onclick=()=>{ if (visiting) return toast('見学中は航海できません'); sfx('tick'); showFind(); };
   $('ovCard').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ goIsland(+b.dataset.go); sfx('land'); haptic(15); closeOv(); toast(`${S.islands[S.isle].n}に着いた`); });
   $('ovCard').querySelectorAll('[data-rename]').forEach(b=>b.onclick=()=>{ if (visiting) return; const o=S.islands[+b.dataset.rename]; overlay(`<h2>${I.land}島の名前</h2><input id="inIsle" maxlength="12" value="${(o.n||'').replace(/"/g,'&quot;')}"><div class="row"><button class="btn p" id="bOk">決める</button></div>`); $('bOk').onclick=()=>{ const v=$('inIsle').value.trim().slice(0,12); if (v) o.n=v; showIslands(); }; });
 }
@@ -2383,7 +2546,7 @@ function boot(){
   requestAnimationFrame(frame);
   setTimeout(()=>$('loading').classList.add('hide'), 200);
 }
-window.__hiraku = { get S(){ return S; }, tiles, eco:()=>eco, act, calcEco, renderRes, tileAt, cam, updateCamera, applyTheme, walkers, bgm, sfx, initAudio, audioState:()=>({mode:bgm.mode, world:bgm.world, se:Object.keys(seBuf).length, t:bgmEl?+bgmEl.currentTime.toFixed(2):0, paused:bgmEl?bgmEl.paused:true, bad:Object.keys(bgmBad), needTap:bgmNeedTap}), showQuests, talk, walkerAt, tipOf, collectTips, dayEvent, fusionNear, showInfo, landCost, fillCost, diary:()=>diaryLoad(), showEditor, goIsland, chat, chatStart, chatEnd, curKind, B, THUMB, makeBuilding, makeWalker, get ED(){ return ED; } };
+window.__hiraku = { get S(){ return S; }, tiles, eco:()=>eco, act, calcEco, renderRes, tileAt, cam, updateCamera, applyTheme, walkers, bgm, sfx, initAudio, audioState:()=>({mode:bgm.mode, world:bgm.world, se:Object.keys(seBuf).length, t:bgmEl?+bgmEl.currentTime.toFixed(2):0, paused:bgmEl?bgmEl.paused:true, bad:Object.keys(bgmBad), needTap:bgmNeedTap}), showQuests, talk, walkerAt, tipOf, collectTips, dayEvent, fusionNear, showInfo, landCost, fillCost, diary:()=>diaryLoad(), showEditor, goIsland, chat, chatStart, chatEnd, curKind, B, THUMB, makeBuilding, makeWalker, get ED(){ return ED; }, camera, P, WORLDS, hOf, save, showWorlds, showMyWorld, showPaintMaker, showFind, showIslands, renderItems, get tool(){ return tool; } };
 try { boot(); } catch(e){ document.getElementById('loading').innerHTML = '<h1>エラー</h1><small>'+e.message+'</small>'; console.error(e); }
 })();
 </script>

@@ -1,8 +1,18 @@
 {
-  "next_no": 24,
-  "total": 23,
-  "generated_at": "2026-12-08T16:28:48.643623",
+  "next_no": 25,
+  "total": 24,
+  "generated_at": "2026-12-08T19:26:44.172128",
   "documents": [
+    {
+      "no": 24,
+      "date": "2026-12-08",
+      "type": "ENH",
+      "category": "APP",
+      "title": "地形と素材と世界を自分で作る",
+      "filename": "20261208_ENH_0024_APP_地形と素材と世界を自分で作る.md",
+      "extension": "md",
+      "summary": "清武から次の依頼があった。"
+    },
     {
       "no": 23,
       "date": "2026-12-08",
