@@ -8,7 +8,7 @@
     "add-ios": "npm run sync-web && npx cap add ios && npx cap sync ios",
     "sync": "npm run sync-web && npx cap sync ios",
     "open": "npx cap open ios",
-    "icons": "npx @capacitor/assets generate --ios --iconBackgroundColor '#3fa8e0' --iconBackgroundColorDark '#3fa8e0' --splashBackgroundColor '#1b2a3a' --splashBackgroundColorDark '#1b2a3a'"
+    "icons": "npx @capacitor/assets generate --ios --iconBackgroundColor '#3fa8e0' --iconBackgroundColorDark '#3fa8e0' --splashBackgroundColor '#1b2a3a' --splashBackgroundColorDark '#1b2a3a' && sips -Z 2048 ios/App/App/Assets.xcassets/Splash.imageset/*.png > /dev/null && echo '起動画面の画像を 2048px に縮めました（iOS の起動画面の上限 約25MB に収めるため。docs #0025）'"
   },
   "dependencies": {
     "@capacitor/core": "^8.6.3",

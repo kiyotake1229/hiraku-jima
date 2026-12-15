@@ -14,7 +14,7 @@ Webアプリ本体（`../index.html`）をネイティブiOSアプリとして�
 | Capacitorプロジェクト | 構築済み（`work.ltv.hiraku` / ひらく島）。Capacitor 8・iOS 15 以降・UIScene 対応済み（docs #0019） |
 | Xcodeプロジェクト生成 | 済み（`ios/App/App.xcworkspace`） |
 | Webアプリ同梱 | 済み（`ios/App/App/public/`。three.js r128 をローカル同梱し、CDN 参照なし） |
-| アプリアイコン・スプラッシュ | 生成済み（1024px・透過なし） |
+| アプリアイコン・スプラッシュ | 生成済み（1024px・透過なし）。起動画面の画像は 2048×2048（大きすぎると起動のときに真っ黒になる。docs #0025） |
 | ネイティブ触覚・通知 | 組み込み済み（`../index.html` の `NATIVE` 分岐） |
 | `pod install` | 完了済み（4 pods 統合済み） |
 | Xcode でのビルド | 確認済み。Xcode 27.2 でシミュレータ向け・実機向け（署名なし）とも成功、iPhone 17 のシミュレータで起動（2026-12-07）。Xcode 26.6 は GitHub Actions で確認 |
@@ -40,7 +40,7 @@ ios-app/
 ```bash
 npm install        # 依存取得（初回・node_modules 削除後）
 npm run sync       # ../index.html の変更をiOSプロジェクトへ反映（three.js 同梱・pod install 込み）
-npm run icons      # アイコン・スプラッシュ再生成（assets/ から）
+npm run icons      # アイコン・スプラッシュ再生成（assets/ から）。最後に起動画面の画像を 2048px に縮める（docs #0025）
 npm run open       # Xcodeで開く（要Xcode）
 ```
 
