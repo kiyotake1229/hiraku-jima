@@ -1,8 +1,18 @@
 {
-  "next_no": 26,
-  "total": 25,
-  "generated_at": "2026-12-15T11:21:33.304253",
+  "next_no": 27,
+  "total": 26,
+  "generated_at": "2026-12-21T20:23:00.892685",
   "documents": [
+    {
+      "no": 26,
+      "date": "2026-12-21",
+      "type": "ENH",
+      "category": "APP",
+      "title": "遊んで気になった所の手直し",
+      "filename": "20261221_ENH_0026_APP_遊んで気になった所の手直し.md",
+      "extension": "md",
+      "summary": "清武から次の依頼があった。"
+    },
     {
       "no": 25,
       "date": "2026-12-15",

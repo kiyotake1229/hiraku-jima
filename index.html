@@ -249,7 +249,7 @@ button,input,textarea{font-family:inherit}
 .edrow{display:flex;align-items:center;gap:8px;margin:6px 0}.edl{flex:1}.edl .tab{padding:6px 0}
 #edGrid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;background:var(--ink);padding:3px;border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none}
 .edc{aspect-ratio:1;border-radius:3px;position:relative}.edc.u::after{content:"";position:absolute;inset:36%;border-radius:50%;background:rgba(74,56,42,.28)}
-.edpal{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.sw3{width:30px;height:30px;border-radius:9px;border:2px solid var(--ink);cursor:pointer;padding:0;transition:transform .1s}.sw3.on{transform:scale(1.15) rotate(-4deg);box-shadow:0 3px 0 var(--ink)}.sw3.er{background:var(--paper2);color:var(--ink);display:flex;align-items:center;justify-content:center}.sw3.er svg{width:16px;height:16px}
+.edpal{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.sw3{width:30px;height:30px;border-radius:9px;border:2px solid var(--ink);cursor:pointer;padding:0;transition:transform .1s}.sw3.on{transform:scale(1.15) rotate(-4deg);box-shadow:0 3px 0 var(--ink)}.sw3.er{background:var(--paper2);color:var(--ink);display:flex;align-items:center;justify-content:center}.sw3.er svg{width:16px;height:16px}
 .edlist{display:flex;gap:8px;overflow-x:auto;padding:4px 0}.edi{flex:0 0 auto;background:var(--paper2);border:2px solid var(--paper3);border-radius:12px;padding:6px;color:var(--ink);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px}.edi img{width:52px;height:52px;border-radius:8px;cursor:pointer;background:var(--paper3)}.edi .btn{padding:2px 8px;font-size:10px;box-shadow:0 2px 0 var(--ink)}
 .ppl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pp{background:var(--paper2);border:2px solid var(--paper3);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;color:var(--ink2)}.pp b{color:var(--ink);margin-right:4px}
 .review .stats{margin:6px 0 2px}
@@ -270,6 +270,7 @@ button,input,textarea{font-family:inherit}
 .seg{display:flex;gap:4px;background:var(--paper3);border-radius:999px;padding:3px;margin:6px 0 4px}
 .seg .tab{padding:6px 2px;font-size:12px}
 .wc{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:2px dashed var(--paper3)}
+.smap{width:80px;height:80px;border-radius:12px;border:2.5px solid var(--ink);flex:0 0 auto;image-rendering:pixelated;transform:rotate(45deg) scale(.72);margin:-6px -4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
 .chip{padding:7px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--paper2);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:transform .1s,background .15s}
 .chip.on{background:var(--yel);transform:rotate(-2deg);box-shadow:0 2px 0 var(--ink)}.chip:active{transform:scale(.95)}
@@ -409,6 +410,7 @@ const ERAS = [
 ];
 const TABS = [
   {k:'land', n:'開拓', ic:I.land},
+  {k:'terr', n:'地形', ic:I.hill},
   {k:'home', n:'住まい', ic:I.build},
   {k:'prod', n:'仕事', ic:I.coin},
   {k:'deco', n:'飾り', ic:I.deco},
@@ -617,7 +619,7 @@ const LAND_ACTS = {
   mine:  {n:'採掘',  ic:I.pick, d:'岩を砕いて石を得る'},
   plant: {n:'木を植える', ic:I.deco, d:'草地を森に戻す（5コイン）'},
   rock:  {n:'岩を置く', ic:I.boulder, d:'草地に岩を置く（石6）'},
-  raise: {n:'盛る', ic:I.hill, d:'土を盛って1段高くする（石2。3段まで）'},
+  raise: {n:'盛る', ic:I.hill, d:'土を盛って1段高くする（石1。3段まで）'},
   lower: {n:'削る', ic:I.lower, d:'高い土地を1段けずる（石が1もどる）'},
   dig:   {n:'掘る', ic:I.dig, d:'自分の土地を掘って海にする。入り江・水路・お堀が作れる'},
   fill:  {n:'埋め立て', ic:I.wave, d:'水を土地にする。自分で掘った水と池は石5。海は石40から（村から）'},
@@ -626,7 +628,7 @@ const LAND_ACTS = {
   hand:  {n:'えらぶ', ic:I.hand, d:'タップで説明を見る・コインのしるしを受け取る'},
 };
 
-const DRAG_LAND = ['clear','mine','plant','rock','raise','lower','dig','fill']; // 「なぞって使う」が効く道具
+const DRAG_LAND = ['clear','mine','plant','rock','raise','lower','dig','fill']; // 「なぞって使う」が効く道具（開拓タブ・地形タブ）
 // ---------------------------------------------------------------- state
 const LS = { get:(k)=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set:(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} }, del:(k)=>{ try{ localStorage.removeItem(k); }catch(e){} } };
 let S = null;                  // ゲーム状態
@@ -667,7 +669,7 @@ function genMap(seed, shape, kind){
     if (shape==='moon'){ const bx=dx-0.5, bz=dz+0.4; const d2=Math.sqrt(bx*bx+bz*bz); h -= Math.max(0, 0.8-d2*1.5); }
     if (shape==='archi'){ const cs=[[0,0],[0.62,0.2],[-0.55,0.45],[0.15,-0.62],[-0.5,-0.42],[0.55,-0.5]]; let best=-1; for (const [ax,az] of cs){ const d=Math.sqrt((dx-ax)*(dx-ax)+(dz-az)*(dz-az)); best=Math.max(best, 0.4-d*1.5); } h = best + noise(x,z)*0.35 - 0.05; }
     if (shape==='wide'){ h = noise(x,z)*0.5 + 0.62 - dist*dist*0.62; }
-    if (shape==='lake'){ const bx=dx+0.42, bz=dz-0.38; const d2=Math.sqrt(bx*bx+bz*bz); h += 0.12; h -= Math.max(0, 0.75-d2*2.3); }
+    if (shape==='lake'){ const bx=dx+0.36, bz=dz-0.34; const d2=Math.sqrt(bx*bx+bz*bz); const lr=0.19 + noise2(x,z)*0.05; h = noise(x,z)*0.9 + 0.5 - dist*dist*1.0; if (d2 < lr) h = 0; else if (d2 < lr+0.09 && h < 0.3) h = 0.3; } // 湖は陸に囲まれるように、島を少し広くして内側に置く
     let t;
     if (Math.abs(x-c)<=3.5 && Math.abs(z-c)<=3.5) t='g';
     else if (h < 0.18) t='w';
@@ -1153,6 +1155,7 @@ function renderRes(){
   else { $('eraFill').style.width='100%'; $('eraTxt').textContent=`年輪 ${ringN()}本`; }
 }
 function costHtml(cost){ const parts=[]; if (cost.c) parts.push(`<span class="${S.coins<cost.c?'ng':''}">${I.coin}${cost.c}</span>`); if (cost.w) parts.push(`<span class="${S.wood<cost.w?'ng':''}">${I.wood}${cost.w}</span>`); if (cost.s) parts.push(`<span class="${S.stone<cost.s?'ng':''}">${I.stone}${cost.s}</span>`); if (cost.st) parts.push(`<span class="${S.stars<cost.st?'ng':''}">${I.star}${cost.st}</span>`); return parts.join('') || '<span>無料</span>'; }
+function lackText(c){ const a=[]; if ((c.c||0)>S.coins) a.push('コイン'+fmt(Math.ceil(c.c-S.coins))); if ((c.w||0)>S.wood) a.push('木材'+fmt(Math.ceil(c.w-S.wood))); if ((c.s||0)>S.stone) a.push('石'+fmt(Math.ceil(c.s-S.stone))); if ((c.st||0)>S.stars) a.push('星'+(c.st-S.stars)); return 'あと '+a.join('・')+' が足りない'; }
 function canPay(cost){ return S.coins>=(cost.c||0) && S.wood>=(cost.w||0) && S.stone>=(cost.s||0) && S.stars>=(cost.st||0); }
 function pay(cost, sign){ const s=sign||-1; S.coins+=s*(cost.c||0); S.wood+=s*(cost.w||0); S.stone+=s*(cost.s||0); S.stars+=s*(cost.st||0); }
 function landCost(){ const f = n => 10*Math.pow(1.07, n) + n*2; const n=S.bought; return Math.floor(n<=80 ? f(n) : f(80) + (n-80)*150); } // 80マスまでは少しずつ、そこから先は1マスごとに+150（前は倍々で増えて、広げられなくなっていた）
@@ -1173,9 +1176,9 @@ function renderTabs(){
 }
 function renderItems(){
   const el = $('items'); let html='';
-  if (tool.tab==='land'){
-    const landCs = {buy:()=>`<span>${I.coin}${landCost()}</span>`, plant:()=>`<span>${I.coin}5</span>`, rock:()=>`<span>${I.stone}6</span>`, raise:()=>`<span>${I.stone}2</span>`, lower:()=>`<span>${I.stone}+1</span>`, fill:()=>`<span>${I.stone}5〜</span>`, bridge:()=>`<span>${I.wood}15</span><span>${I.stone}5</span>`};
-    ['hand','buy','clear','mine','up','rot','__drag','plant','rock','raise','lower','dig','fill','bridge','remove'].forEach(k=>{
+  if (tool.tab==='land' || tool.tab==='terr'){ // 開拓: 土地を買う・材料を集める・建物の世話。地形: 土地の形を作る
+    const landCs = {buy:()=>`<span>${I.coin}${landCost()}</span>`, plant:()=>`<span>${I.coin}5</span>`, rock:()=>`<span>${I.stone}6</span>`, raise:()=>`<span>${I.stone}1</span>`, lower:()=>`<span>${I.stone}+1</span>`, fill:()=>`<span>${I.stone}5〜</span>`, bridge:()=>`<span>${I.wood}15</span><span>${I.stone}5</span>`};
+    (tool.tab==='land' ? ['hand','buy','clear','mine','__drag','up','rot','bridge','remove'] : ['raise','lower','dig','fill','plant','rock','__drag']).forEach(k=>{
       if (k==='__drag'){ html += `<div class="it ${dragLand?'on':''}" data-k="__drag"><div class="sw">${I.drag}</div><div class="nm">なぞって使う</div><div class="cs"><span>${dragLand?'ON':'OFF'}</span></div></div>`; return; }
       const a=LAND_ACTS[k]; const lock = (k==='bridge' && S.era<1);
       const img = k==='plant' ? `<img src="${THUMB.plant}">` : k==='bridge' ? `<img src="${THUMB.bridge}">` : `<div class="sw">${a.ic}</div>`;
@@ -1195,7 +1198,7 @@ function renderItems(){
   el.innerHTML = html;
   el.querySelectorAll('.it').forEach(d=>d.onclick=()=>{
     const k=d.dataset.k;
-    if (k==='__drag'){ let on; if (tool.tab==='land') on = dragLand = !dragLand; else on = dragPaint = !dragPaint; renderItems(); toast(on ? (tool.tab==='land' ? '伐採・採掘・植える・岩・盛る・削る・掘る・埋め立てを、指でなぞって使えます（移動は2本指）' : '指でなぞって塗れます（移動は2本指）') : 'なぞりOFF'); return; }
+    if (k==='__drag'){ let on; if (tool.tab!=='paint') on = dragLand = !dragLand; else on = dragPaint = !dragPaint; renderItems(); toast(on ? (tool.tab==='terr' ? '盛る・削る・掘るなどを、指でなぞって続けて使えます（移動は2本指）' : tool.tab==='land' ? '伐採・採掘を、指でなぞって続けて使えます（移動は2本指）' : '指でなぞって塗れます（移動は2本指）') : 'なぞりOFF'); return; }
     if (k==='__mkpaint'){ hideInfo(); showPaintMaker(null); return; }
     if (k==='__edit'){ hideInfo(); showEditor(null); return; }
     if (d.classList.contains('lock')){ const b=B[k]; toast(!b ? 'まだ使えません' : (b.season!=null && b.season!==seasonIdx()) ? `${SEASONS[b.season].n}になると建てられます（世界と季節の画面で季節を固定もできる）` : `${ERAS[b.era].n}になると建てられます`); return; }
@@ -1237,6 +1240,7 @@ function nextHint(){ // いまの状況から「次にやること」を1つ選�
 let lastHint='';
 function setHint(){
   const h=$('hint');
+  if (!tool.k && tool.tab==='terr'){ lastHint=''; h.innerHTML='土地の形を作る道具。<b>高くする・海にする・森や岩を置く</b>'; return; }
   if (!tool.k || tool.k==='hand'){ const t=nextHint(); if (t!==lastHint){ lastHint=t; h.innerHTML=t; } return; }
   lastHint='';
   if (tool.k==='buy') h.innerHTML=`暗い土地をタップして開拓 <b>${landCost()}コイン</b>`;
@@ -1244,9 +1248,9 @@ function setHint(){
   else if (tool.k==='mine') h.innerHTML='岩をタップして採掘（石が手に入る）';
   else if (tool.k==='plant') h.innerHTML='草地をタップして森にする';
   else if (tool.k==='fill') h.innerHTML=`水をタップして土地にする。自分で掘った水と池は<b>石5</b>、海は<b>石${fillCost()}</b>（村から）`;
-  else if (tool.k==='raise') h.innerHTML='自分の土地をタップして<b>1段高く</b>する（石2、3段まで）。建物ごと持ち上がる';
+  else if (tool.k==='raise') h.innerHTML='自分の土地をタップして<b>1段高く</b>する（石1、3段まで）。建物ごと持ち上がる';
   else if (tool.k==='lower') h.innerHTML='高くした土地をタップして<b>1段けずる</b>（石が1もどる）';
-  else if (tool.k==='dig') h.innerHTML='自分の土地をタップして<b>海にする</b>。入り江・水路・お堀が作れる。「埋め立て」（石5）で戻せる';
+  else if (tool.k==='dig') h.innerHTML='自分の土地をタップして<b>海にする</b>。森や岩もそのまま掘れる。「埋め立て」（石5）で戻せる';
   else if (tool.k==='rock') h.innerHTML='草地をタップして<b>岩を置く</b>（石6）';
   else if (tool.k==='bridge') h.innerHTML='自分の土地か橋に接した<b>海</b>をタップして橋をかける。つなげていくと隣の島を開拓できる';
   else if (tool.k==='remove') h.innerHTML='建物をタップして撤去';
@@ -1284,11 +1288,13 @@ function act(i, k, sx, sy){
     const fc = mine ? 5 : fillCost(); if (S.stone<fc) return fail(`石が足りない（${fc}必要）`); S.stone-=fc; if (tl.t==='w') tl.t = mine ? 'g' : 's'; tl.p=null; tl.own=true; float(sx,sy,'-'+fc+' 石','n'); sfx('land'); haptic(15); puff(i,0x9fd6ff); refreshTile(i); flushInstances(); count(mine ? 'refill' : 'fill'); if (!dragQuiet) renderItems(); return true; }
   if (!tl.own) return fail('まず「開拓」で土地を買おう');
   if (k==='raise' || k==='lower'){ const h=tl.h||0; if (tl.b==='__big' || (tl.b && B[tl.b].big)) return fail('大きな建物の下は変えられません'); if (tl.b==='bridge') return fail('橋は変えられません');
-    if (k==='raise'){ if (isWater) return fail('水は盛れません。先に「埋め立て」で土地にしてね'); if (h>=HMAX) return fail('これ以上は高くできません（3段まで）'); if (S.stone<2) return fail('石が足りない（2必要）'); S.stone-=2; tl.h=h+1; float(sx,sy,'-2 石','n'); sfx('land'); }
+    if (k==='raise'){ if (isWater) return fail('水は盛れません。先に「埋め立て」で土地にしてね'); if (h>=HMAX) return fail('これ以上は高くできません（3段まで）'); if (S.stone<1) return fail('石が足りない（1必要）'); S.stone-=1; tl.h=h+1; float(sx,sy,'-1 石','n'); sfx('land'); }
     else { if (isWater || h<=0) return fail('ここはいちばん低い土地です。水にするなら「掘る」'); tl.h=h-1; S.stone+=1; float(sx,sy,'+1 石','s'); bump('rStone'); sfx('rock'); }
     haptic(10); puff(i,0xb08a5a); refreshTile(i); flushInstances(); tipDirty=true; count(k); return true; }
-  if (k==='dig'){ if (isWater) return fail('もう水です'); if (tl.b) return fail('建物があります'); if (tl.t==='f'||tl.t==='r') return fail('先に伐採・採掘してね');
+  if (k==='dig'){ if (isWater) return fail('もう水です'); if (tl.b) return fail('建物があります');
     let land=0; for (const t of tiles) if (t.own && t.t!=='w') land++; if (land<=9) return fail('これ以上掘ると、土地がなくなってしまいます');
+    if (tl.t==='f'){ const w=(4+Math.round(tl.v*3))*(dayEvent().k==='forest'?2:1); S.wood+=w; float(sx,sy,'+'+w+' 木材','w'); bump('rWood'); count('clear'); }
+    else if (tl.t==='r'){ const st=(3+Math.round(tl.v*3))*(dayEvent().k==='stone'?2:1); S.stone+=st; float(sx,sy,'+'+st+' 石','s'); bump('rStone'); count('mine'); }
     tl.t='w'; tl.p=null; tl.h=0; sfx('land'); haptic(12); puff(i,0x9fd6ff); refreshTile(i); flushInstances(); count('dig'); return true; }
   if (k==='rock'){ if (tl.b) return fail('建物があります'); if (isWater) return fail('水には置けません'); if (tl.t==='r') return fail('もう岩です'); if (tl.t==='f') return fail('先に伐採してね'); if (S.stone<6) return fail('石が足りない（6必要）');
     S.stone-=6; tl.t='r'; if (tl.p && P[tl.p].fl) tl.p=null; float(sx,sy,'-6 石','n'); sfx('place'); haptic(); refreshTile(i); flushInstances(); count('rockput'); return true; }
@@ -1304,7 +1310,7 @@ function act(i, k, sx, sy){
     if (pd.water){ if (S.era<1) return fail('集落になると池を作れます'); if (tl.b) return fail('建物があります'); if (tl.t==='f'||tl.t==='r') return fail('先に伐採・採掘してね'); if (S.stone<10) return fail('石が足りない（10必要）'); S.stone-=10; }
     if (tl.p===pk) return true;
     tl.p = pk; if (pd.fl && tl.t==='f') tl.t='g'; sfx('tick'); refreshTile(i); flushInstances(); calcEco(); count('paint'); if (pd.fl) count('flowerpaint'); if (pd.water) count('pond'); if (pk==='snow') count('snowpaint'); checkFusions(i); return true; }
-  if (k==='up'){ if (!tl.b) return fail('建物を選んでね'); if (tl.b==='bridge') return fail('橋は強化できません'); const lv=tl.l||1; if (lv>=3) return fail('もう最高レベル（Lv3）です'); const c=upCost(tl.b,lv); if (!canPay(c)) return fail('材料が足りない（'+costText(c)+'）');
+  if (k==='up'){ if (!tl.b) return fail('建物を選んでね'); if (tl.b==='bridge') return fail('橋は強化できません'); const lv=tl.l||1; if (lv>=3) return fail('もう最高レベル（Lv3）です'); const c=upCost(tl.b,lv); if (!canPay(c)) return fail(lackText(c));
     pay(c); tl.l=lv+1; sfx('land'); haptic(15); float(sx,sy,'Lv'+(lv+1)+'！'); refreshTile(i); flushInstances(); pop(i); calcEco(); renderRes(); count('up'); return true; }
   // 建物
   const b = B[k]; if (!b) return false;
@@ -1318,7 +1324,7 @@ function act(i, k, sx, sy){
   if (k==='port' && !neighbors4(i).some(j=>tiles[j].t==='w')) return fail('港は海に面した土地に建ててね');
   if (tl.t==='f') return fail('先に「伐採」で森を切ろう');
   if (tl.t==='r') return fail('先に「採掘」で岩を砕こう');
-  if (!canPay(b.cost)) return fail('材料が足りない');
+  if (!canPay(b.cost)) return fail(lackText(b.cost));
   pay(b.cost); tl.b=k; tl.l=1; tl.r=0; tl.ct=nowS(); tipDirty=true; if (b.big){ bigCells(i).forEach(j=>{ if (j!==i){ tiles[j].b='__big'; tiles[j].ref=i; refreshTile(j); } }); } sfx('place'); haptic(12); pop(i); refreshTile(i); flushInstances(); calcEco(); renderRes(); renderItems();
   if (k==='hut') tutorial(3); if (k==='farm') tutorial(4);
   count('build'); if (b.cat==='deco') count('deco'); if (b.food) count('farmbuild');
@@ -1428,7 +1434,7 @@ function showEditor(id){ if (visiting) return toast('見学中は作れません
     <div class="seg" id="edCat">${[['home','住まい'],['deco','飾り'],['prod','仕事']].map(([k,n])=>`<button class="tab ${ED.cat===k?'on':''}" data-cat="${k}">${n}</button>`).join('')}</div>
     <div class="edrow"><span class="sub" style="margin:0">層</span><div class="seg edl" id="edLayer">${Array.from({length:VY},(_,i)=>`<button class="tab ${i===0?'on':''}" data-y="${i}">${i+1}</button>`).join('')}</div></div>
     <div id="edGrid"></div>
-    <div class="edpal" id="edPal">${VPAL.map((c,i)=>`<button class="sw3 ${i===0?'on':''} ${VKIND[i]?'k-'+VKIND[i]:''}" data-col="${VCH[i+1]}" title="${VKN[VKIND[i]]||''}" style="background-color:#${c.toString(16).padStart(6,'0')}"></button>`).join('')}<button class="sw3 er" data-col="0">${I.trash}</button></div>
+    <div class="edpal" id="edPal"><button class="sw3 er" data-col="0">${I.trash}</button>${VPAL.map((c,i)=>`<button class="sw3 ${i===0?'on':''} ${VKIND[i]?'k-'+VKIND[i]:''}" data-col="${VCH[i+1]}" title="${VKN[VKIND[i]]||''}" style="background-color:#${c.toString(16).padStart(6,'0')}"></button>`).join('')}</div>
     <p class="edk">おわりの6つは素材: ガラス2色・窓（夜に灯る）・光るブロック2色・水</p>
     <div class="row"><button class="btn" id="edCopy">下をうつす</button><button class="btn" id="edClear">層を消す</button><button class="btn" id="edAll">全部消す</button></div>
     <div class="row"><button class="btn" id="edMir">左右対称 OFF</button><button class="btn" id="edFill">層をぬりつぶす</button></div>
@@ -1580,7 +1586,7 @@ const todayStr = (d) => { d=d||new Date(); return d.getFullYear()+'-'+String(d.g
 const QUEST_DEFS = {
   clear:{n:'森を伐採する', base:3, ic:I.axe}, mine:{n:'岩を採掘する', base:2, ic:I.pick}, buy:{n:'土地を開拓する', base:2, ic:I.flag},
   build:{n:'建物を建てる', base:2, ic:I.build}, deco:{n:'飾りを建てる', base:1, ic:I.deco}, paint:{n:'地面を塗る', base:6, ic:I.paint},
-  tap:{n:'建物をタップしてコインを集める', base:8, ic:I.tap}, up:{n:'建物を強化する', base:1, ic:I.up}, plant:{n:'木を植える', base:2, ic:I.deco},
+  tap:{n:'建物をタップしてコインを集める', base:8, ic:I.tap}, up:{n:'建物を強化する', base:1, ic:I.up}, plant:{n:'木を植える（地形タブ）', base:2, ic:I.deco},
   // 季節のおねがい（その季節だけ出る。星2）
   flowerpaint:{n:'花を塗る', base:5, ic:I.paint, season:0}, pond:{n:'池を作る', base:2, ic:I.wave, season:1},
   farmbuild:{n:'食料の建物を建てる', base:2, ic:I.food, season:2}, snowpaint:{n:'雪を塗る', base:6, ic:I.paint, season:3},
@@ -2055,7 +2061,7 @@ function updateCamera(){
 canvas.addEventListener('pointerdown', e => {
   initAudio(); try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
   ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
-  if (ptrs.size===1){ downInfo = {x:e.clientX, y:e.clientY, t:performance.now(), moved:false, anchor:groundPoint(e.clientX,e.clientY), paint: ((dragPaint && tool.tab==='paint') || (dragLand && tool.tab==='land' && DRAG_LAND.includes(tool.k))) && tool.k};
+  if (ptrs.size===1){ downInfo = {x:e.clientX, y:e.clientY, t:performance.now(), moved:false, anchor:groundPoint(e.clientX,e.clientY), paint: ((dragPaint && tool.tab==='paint') || (dragLand && (tool.tab==='land' || tool.tab==='terr') && DRAG_LAND.includes(tool.k))) && tool.k};
     if (downInfo.paint){ const ti=tileAt(e.clientX,e.clientY); if (ti>=0){ act(ti, tool.k, e.clientX, e.clientY); lastPaintTile=ti; } } }
   else if (ptrs.size===2){ const a=[...ptrs.values()]; pinch0={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y), dist:cam.dist, mx:(a[0].x+a[1].x)/2, my:(a[0].y+a[1].y)/2, anchor:null}; pinch0.anchor=groundPoint(pinch0.mx,pinch0.my); downInfo && (downInfo.moved=true); }
 });
@@ -2077,7 +2083,7 @@ const endPtr = e => {
   if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId);
   if (ptrs.size===0 && downInfo){
     if (!downInfo.moved && !downInfo.paint && performance.now()-downInfo.t<500){ const ti=tileAt(e.clientX,e.clientY); if (ti>=0) onTap(ti, e.clientX, e.clientY); }
-    else if (downInfo.paint){ calcEco(); renderRes(); if (tool.tab==='land') renderItems(); }
+    else if (downInfo.paint){ calcEco(); renderRes(); }
     downInfo=null; lastPaintTile=-1;
   }
   if (ptrs.size<2) pinch0=null;
@@ -2152,9 +2158,14 @@ function showSettings(){
   $('bReset').onclick=()=>{ overlay(`<h2>最初から？</h2><p>いまの島と島の日記は消えます。この操作は戻せません。</p><div class="row"><button class="btn" id="bNo">やめる</button><button class="btn d" id="bYes">消して始める</button></div>`);
     $('bNo').onclick=showSettings; $('bYes').onclick=()=>{ noSave=true; LS.del(SAVE_KEY); LS.del(DIARY_KEY); location.reload(); }; };
 }
+function shapeMaps(seed){ // かたちごとの島の地図（上から見た絵）。実際にその種で作って描くので、選ぶとこのとおりの島になる
+  const out={}, cv=document.createElement('canvas'), px=3; cv.width=cv.height=N*px; const x=cv.getContext('2d'); const col={w:'#6fb4dc', s:'#e9d8a6', g:'#9ad487', f:'#4f9a4a', r:'#9aa3ad'};
+  for (const k in SHAPES){ genMap(seed, k); for (let i=0;i<N*N;i++){ x.fillStyle=col[tiles[i].t]||col.g; x.fillRect((i%N)*px, ((i/N)|0)*px, px, px); } out[k]=cv.toDataURL(); }
+  return out; }
 function showShapeSelect(){
-  let html = `<h2>${I.land}島の形をえらぶ</h2><p style="margin:0 0 4px">あとから変えられません。どれでも同じように遊べます。</p>`;
-  for (const k in SHAPES) html += `<div class="wc"><div class="qt"><div class="qn">${SHAPES[k].n}</div><div class="qd">${SHAPES[k].d}</div></div><button class="btn p" data-shape="${k}">これにする</button></div>`;
+  const maps=shapeMaps(S.seed); genMap(S.seed, S.shape||'round');
+  let html = `<h2>${I.land}島の形をえらぶ</h2><p style="margin:0 0 4px">あとから変えられません。どれでも同じように遊べます。地図は、上から見たこの島です。</p>`;
+  for (const k in SHAPES) html += `<div class="wc"><img class="smap" src="${maps[k]}" alt=""><div class="qt"><div class="qn">${SHAPES[k].n}</div><div class="qd">${SHAPES[k].d}</div></div><button class="btn p" data-shape="${k}">これにする</button></div>`;
   overlay(html);
   $('ovCard').querySelectorAll('[data-shape]').forEach(b=>b.onclick=()=>{ S.shape=b.dataset.shape; ensureIslands(); S.islands[0].shape=S.shape; genMap(S.seed, S.shape); calcEco(); applyTheme(); sfx('land'); save(); showHelp(); });
 }
@@ -2170,8 +2181,8 @@ const GUIDE = [
     '1本指でドラッグ: 移動 / 2本指: ズーム / 右の回転ボタン: 視点回転',
   ]],
   ['地形・素材・世界をつくる', [
-    '<b>盛る・削る</b>で土地に高さをつけられる（3段まで）。丘の上の家や、段々の街が作れる',
-    '<b>掘る</b>で自分の土地を海にできる。入り江・水路・お堀を作ろう。掘った水は<b>埋め立て</b>（石5）でいつでも戻せる',
+    '<b>地形</b>タブの<b>盛る・削る</b>で土地に高さをつけられる（石1、3段まで。削ると石がもどる）。丘の上の家や、段々の街が作れる',
+    '<b>掘る</b>で自分の土地を海にできる。森や岩は、木材・石を取りながら掘れる。入り江・水路・お堀を作ろう。掘った水は<b>埋め立て</b>（石5）でいつでも戻せる',
     '<b>岩を置く・木を植える</b>で、森や岩場も自分で作れる。<b>なぞって使う</b>をONにすると、指でなぞって続けて使える',
     '<b>塗る</b>タブの<b>色を作る</b>で、好きな色の地面・道・花畑を12個まで作れる',
     '<b>じぶんの建物</b>は24種のブロックで作る。ガラス・窓（夜に灯る）・光るブロック・水もある。<b>左右対称</b>で形を整えやすい',
@@ -2546,7 +2557,7 @@ function boot(){
   requestAnimationFrame(frame);
   setTimeout(()=>$('loading').classList.add('hide'), 200);
 }
-window.__hiraku = { get S(){ return S; }, tiles, eco:()=>eco, act, calcEco, renderRes, tileAt, cam, updateCamera, applyTheme, walkers, bgm, sfx, initAudio, audioState:()=>({mode:bgm.mode, world:bgm.world, se:Object.keys(seBuf).length, t:bgmEl?+bgmEl.currentTime.toFixed(2):0, paused:bgmEl?bgmEl.paused:true, bad:Object.keys(bgmBad), needTap:bgmNeedTap}), showQuests, talk, walkerAt, tipOf, collectTips, dayEvent, fusionNear, showInfo, landCost, fillCost, diary:()=>diaryLoad(), showEditor, goIsland, chat, chatStart, chatEnd, curKind, B, THUMB, makeBuilding, makeWalker, get ED(){ return ED; }, camera, P, WORLDS, hOf, save, showWorlds, showMyWorld, showPaintMaker, showFind, showIslands, renderItems, get tool(){ return tool; } };
+window.__hiraku = { get S(){ return S; }, tiles, genMap, eco:()=>eco, act, calcEco, renderRes, tileAt, cam, updateCamera, applyTheme, walkers, bgm, sfx, initAudio, audioState:()=>({mode:bgm.mode, world:bgm.world, se:Object.keys(seBuf).length, t:bgmEl?+bgmEl.currentTime.toFixed(2):0, paused:bgmEl?bgmEl.paused:true, bad:Object.keys(bgmBad), needTap:bgmNeedTap}), showQuests, talk, walkerAt, tipOf, collectTips, dayEvent, fusionNear, showInfo, landCost, fillCost, diary:()=>diaryLoad(), showEditor, goIsland, chat, chatStart, chatEnd, curKind, B, THUMB, makeBuilding, makeWalker, get ED(){ return ED; }, camera, P, WORLDS, hOf, save, showWorlds, showMyWorld, showPaintMaker, showFind, showIslands, renderItems, get tool(){ return tool; } };
 try { boot(); } catch(e){ document.getElementById('loading').innerHTML = '<h1>エラー</h1><small>'+e.message+'</small>'; console.error(e); }
 })();
 </script>
