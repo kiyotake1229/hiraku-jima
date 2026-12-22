@@ -1,8 +1,18 @@
 {
-  "next_no": 28,
-  "total": 27,
-  "generated_at": "2026-12-22T19:52:30.408005",
+  "next_no": 29,
+  "total": 28,
+  "generated_at": "2026-12-23T00:50:18.908746",
   "documents": [
+    {
+      "no": 28,
+      "date": "2026-12-23",
+      "type": "BUG",
+      "category": "PWA",
+      "title": "ほかのアプリの控えを消していた不具合",
+      "filename": "20261223_BUG_0028_PWA_ほかのアプリの控えを消していた不具合.md",
+      "extension": "md",
+      "summary": "「ひらく島」の Service Worker（`sw.js`）は、有効になる時に「今の名前以外の控え（キャッシュ）を全部消す」作りだった。ブラウザの控え（Cache Storage）は、公開先（`https://kiyotake1229.github.io`）ごとに1つで、フォルダ（`/hiraku-jima/`）ごとには分かれない。そのため、ひらく島を初めて開いた時と、ひらく島の版が上がった時に"
+    },
     {
       "no": 27,
       "date": "2026-12-22",

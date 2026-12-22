@@ -6,7 +6,8 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(ASSETS.map(a => c.add(a)))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  // 消すのは、このアプリの古い控え（hiraku-〜）だけ。同じ公開先（kiyotake1229.github.io）にあるほかのアプリの控えには触らない
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hiraku-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
