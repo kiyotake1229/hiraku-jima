@@ -12,7 +12,9 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   // 曲（audio/bgm/）は手を出さない。プレーヤーは曲を少しずつ取りにくるので、丸ごとのキャッシュを返すと Safari で鳴らないことがある。
   // 圏外のときは読めず、アプリは WebAudio で作る BGM にもどる（効果音の wav は下の処理でキャッシュされる）
-  if (new URL(e.request.url).pathname.includes('/audio/bgm/')) return;
+  // 紹介動画（mv/）も同じ理由で手を出さない
+  const pathname = new URL(e.request.url).pathname;
+  if (pathname.includes('/audio/bgm/') || pathname.includes('/mv/')) return;
   const isPage = e.request.mode === 'navigate' || e.request.url.endsWith('index.html');
   if (isPage) {
     // 本体はネット優先（更新を拾う）。つながらなければキャッシュ

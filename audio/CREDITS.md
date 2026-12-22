@@ -22,6 +22,8 @@ PeriTune の「ご利用について」（https://peritune.com/about/ ）に、2
 
 表示: アプリの設定画面に「音楽: PeriTune（CC BY 4.0・音量を調整）」と出している。App Store の説明文にも同じ1行を入れる。
 
+紹介MV（`mv/*.mp4`、docs #0027）: `island.m4a`（Sea_Breeze）の 27.4秒めから 49秒ぶんを使っている。変更した点は、一部を切り出したこと、音量を上げもどしたこと（4.16倍）、頭と終わりのフェード、効果音（下の Kenney の素材）を重ねたこと。動画の最後と、紹介ページの動画の横に「音楽: PeriTune「Sea Breeze」CC BY 4.0（一部を使用・音量を調整）」と出している。
+
 ## 効果音（`se/*.wav`）
 
 制作: **Kenney**（https://kenney.nl/ ）

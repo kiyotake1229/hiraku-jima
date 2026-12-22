@@ -6,3 +6,5 @@ ios-app/ios/App/App/public/
 ios-app/ios/App/App.xcworkspace/xcuserdata/
 ios-app/ios/App/App.xcodeproj/xcuserdata/
 .claude/settings.local.json
+# 紹介MVの大きいほう（1080×1920・約48MB）は Dropbox にだけ置く。GitHub には Web 用（720×1280）を置く
+mv/hiraku-jima-mv.mp4

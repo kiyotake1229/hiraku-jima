@@ -58,6 +58,13 @@ section{padding:54px 0}
 .photo figcaption{font-family:var(--pen);font-size:15px;line-height:1.5;text-align:center;padding:7px 2px 9px}
 .photo::before{content:"";position:absolute;top:-13px;left:50%;width:86px;height:25px;translate:-50% 0;rotate:-3deg;background:rgba(246,196,67,.82);box-shadow:0 1px 0 rgba(74,56,42,.18)}
 .pin{position:relative;height:640px}
+
+/* 動画（写真と同じく、テープで貼る） */
+.film{padding-top:30px}
+.filmrow{display:grid;grid-template-columns:292px 1fr;gap:48px;align-items:center}
+.reel{order:-1;rotate:-1.6deg}
+.reel video{display:block;width:100%;height:auto;aspect-ratio:9/16;border:2px solid var(--ink);background:var(--paper3)}
+.film .fine{margin-top:10px}
 .pin .photo{position:absolute;width:250px}
 .pin .a{left:6%;top:0;rotate:-3deg}
 .pin .b{right:2%;top:120px;rotate:4deg;width:222px}
@@ -132,6 +139,9 @@ footer .btn{margin-bottom:22px}
   .pin{height:540px;max-width:380px;margin:18px auto 0;width:100%}
   .pin .photo{width:200px}.pin .a{left:0}.pin .b{right:0;top:96px;width:178px}
   .notes{columns:1}
+  .film{padding-top:18px}
+  .filmrow{grid-template-columns:1fr;gap:26px}
+  .reel{order:0;width:100%;max-width:270px;margin:0 auto}
   .memo{grid-template-columns:5.5em 1fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.like{transition:none}}
@@ -157,6 +167,20 @@ footer .btn{margin-bottom:22px}
     <figure class="photo b"><img src="screenshots/web/5_quests.jpg" width="645" height="1398" alt="今日のおねがいと、住民からの手紙が並んだ画面"><figcaption>住民から手紙が届く</figcaption></figure>
   </div>
 </header>
+
+<section class="film" id="douga">
+  <div class="wrap filmrow">
+    <div>
+      <h2><i>動画で見る</i></h2>
+      <p class="sub">なにもない島に家をひとつ建てる所から、100日めの町まで。49秒です。</p>
+      <p class="fine">ゲームの画面を撮ったものです。街が育つ所は、早回しにしてあります。<br>再生すると音楽が流れます。音楽: PeriTune「Sea Breeze」（CC BY 4.0。一部を使い、音量を調整）</p>
+    </div>
+    <figure class="photo reel">
+      <video controls playsinline preload="none" poster="mv/poster.jpg" width="720" height="1280" aria-label="ひらく島の紹介動画。49秒"><source src="mv/hiraku-jima-mv-web.mp4" type="video/mp4"></video>
+      <figcaption>1日めから、100日めまで</figcaption>
+    </figure>
+  </div>
+</section>
 
 <section id="dekiru">
   <div class="wrap">

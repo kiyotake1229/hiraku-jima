@@ -1,8 +1,18 @@
 {
-  "next_no": 27,
-  "total": 26,
-  "generated_at": "2026-12-21T20:23:00.892685",
+  "next_no": 28,
+  "total": 27,
+  "generated_at": "2026-12-22T19:50:40.158325",
   "documents": [
+    {
+      "no": 27,
+      "date": "2026-12-22",
+      "type": "NEW",
+      "category": "ALL",
+      "title": "ゲーム紹介MVの作成",
+      "filename": "20261222_NEW_0027_ALL_ゲーム紹介MVの作成.md",
+      "extension": "md",
+      "summary": "清武から次の依頼があった。"
+    },
     {
       "no": 26,
       "date": "2026-12-21",
