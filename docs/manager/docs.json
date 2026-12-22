@@ -1,8 +1,18 @@
 {
-  "next_no": 29,
-  "total": 28,
-  "generated_at": "2026-12-23T00:57:31.002225",
+  "next_no": 30,
+  "total": 29,
+  "generated_at": "2026-12-23T01:09:17.775153",
   "documents": [
+    {
+      "no": 29,
+      "date": "2026-12-23",
+      "type": "ENH",
+      "category": "APP",
+      "title": "住民の作り直しと絵をくっきりさせる変更",
+      "filename": "20261223_ENH_0029_APP_住民の作り直しと絵をくっきりさせる変更.md",
+      "extension": "md",
+      "summary": "紹介MV（#0027）を見た清武から、次の指摘があった。"
+    },
     {
       "no": 28,
       "date": "2026-12-23",

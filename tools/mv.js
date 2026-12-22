@@ -32,12 +32,13 @@ const MUSIC_START = 27.418;                              // 曲のこの秒か�
 
 // ---------------------------------------------------------------- 撮るときだけ index.html に入れる変更
 const PATCHES = [
-  ['renderer.setPixelRatio(Math.min(devicePixelRatio, 2));', 'renderer.setPixelRatio(devicePixelRatio);'],
+  ['renderer.setPixelRatio(Math.min(devicePixelRatio, PR_MAX));', 'renderer.setPixelRatio(devicePixelRatio);'],
+  ['const perf={on:true,', 'const perf={on:false,'],                     // 速さを見て細かさや影を下げる処理は、撮るときは止める
   ['dayT = ((now/1000+75)/240)%1;', 'dayT = (window.__mvDay!=null ? window.__mvDay : ((now/1000+75)/240))%1;'],
   ['function sfx(k){', 'function sfx(k){ (window.__sfx=window.__sfx||[]).push([performance.now(), k]);'],
   ['function tipOf(i){', 'function tipOf(i){ if (window.__mvNoTip) return 0;'],
   ['function dayEvent(dstr){', 'function dayEvent(dstr){ if (window.__mvEv) return DAY_EVENTS.find(e=>e.k===window.__mvEv)||DAY_EVENTS[0];'],
-  ['window.__hiraku = {', 'window.__hiraku = { renderer, scene, world, buildMeshes, particles, refreshTile, flushInstances, pop, puff, burst, float, toast, overlay, closeOv, FUSIONS, showDiscovery, renderTabs, setHint, get chatS(){ return chat; }, '],
+  ['window.__hiraku = {', 'window.__hiraku = { scene, world, buildMeshes, particles, refreshTile, flushInstances, pop, puff, burst, float, toast, overlay, closeOv, FUSIONS, showDiscovery, renderTabs, setHint, get chatS(){ return chat; }, '],
 ];
 function patchedHtml() {
   let html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -268,9 +269,9 @@ SHOTS.talk = { at: 552, len: 108, seed: 12345, text: '島の人は、よく立�
   setup: () => {
     const M = __mv, H = __hiraku, N = 32; window.__mvEv = 'calm'; window.__mvNoTip = 1; window.__ev = []; document.body.classList.add('mv-noui');
     M.city('island', { seed: 11, season: 0 }); window.__mvDay = 0.44;
-    M.add('tape', '島の人は、よく立ち話をしている。', { at: 5, end: 104, y: 0.2, rot: 1.2 });
+    M.add('tape', '島の人は、よく立ち話をしている。', { at: 5, end: 104, y: 0.13, rot: 1.2 });
     const st = document.createElement('style'); st.textContent = '.cb{font-size:15px !important;max-width:230px !important;padding:7px 12px !important}.cb b{font-size:15px !important}'; document.head.appendChild(st);   // 吹き出しの字を、動画で読める大きさにする
-    const cam = f => M.camFree(17.6, 14.75, M.lerp(5.0, 4.5, f / 108), 45 + f * 0.05, 0.74); cam(0);
+    const cam = f => M.camFree(17.7, 14.8, M.lerp(5.0, 4.6, f / 108), 30 + f * 0.06, 0.6); cam(0);   // 2人を横から。顔が両方見える向き
     window.__shot = {
       pre() { const w = H.walkers, a = w[0], b = w[1]; H.chatEnd(); a.position.set(17.6, 0.5, 15); b.position.set(18.5, 0.5, 15.25); for (const g of [a, b]) { g.userData.i = 15 * N + 18; g.userData.from = g.userData.i; } H.chatStart(a, b); },
       frame(f) { cam(f); M.draw(f); } };

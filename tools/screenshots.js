@@ -22,6 +22,7 @@ const launch = () => puppeteer.launch({ executablePath: CHROME, headless: 'new',
 // ページの中で街を組み立てる（world: 世界、opt: 種・季節・カメラなど）
 const BUILD = (world, opt) => {
   const H = window.__hiraku, S = H.S, N = 32, T = H.tiles, c = 15;
+  if (H.perf) H.perf.on = false;   // 速さを見て細かさや影を下げる処理は、撮るときは止める
   let r = opt.seed || 11; const rnd = () => { r = (Math.imul(r, 1664525) + 1013904223) >>> 0; return r / 4294967296; }; const pick = a => a[(rnd() * a.length) | 0];
   const at = (x, z) => T[z * N + x];
   const put = (x, z, b, l) => { const t = at(x, z); if (!t || t.t === 'w') return; t.own = true; t.t = 'g'; t.b = b; t.l = l || 1; t.p = null; };
@@ -63,7 +64,7 @@ const SCENES = {
   '4_magic': ['magic', 0, { season: 0, seed: 31, dist: 16 }, null],
   '5_quests': ['island', 0, { season: 0, seed: 11 }, async () => { const H = window.__hiraku, S = H.S; S.streak = 4; S.bonusClaimed = false; S.quests.forEach((q, i) => { q.done = false; q.claimed = false; S.cnt[q.k] = i === 0 ? q.need : i === 1 ? Math.max(1, q.need - 1) : 0; }); S.quests[0].done = true; H.showQuests('today'); document.getElementById('ovCard').style.animation = 'none'; }],
   '6_zukan': ['island', 0, { season: 0, seed: 11, found: ['nagaya', 'danchi', 'wetfarm', 'garden', 'illumi', 'shoutengai', 'hanamisha', 'sakurapark', 'plaza', 'harbor', 'orchard', 'onsen', 'windfarm', 'ranch'] }, async () => { const H = window.__hiraku, S = H.S; S.goals = ['b20', 'kinds10', 'land120', 'pop100', 'paint50', 'lv3', 'fusion3', 'fusion10', 'talk5', 'chat3', 'special1']; H.showQuests('badges'); const c = document.getElementById('ovCard'); c.style.animation = 'none'; c.scrollTop = 150; }],
-  '7_talk': ['island', 0, { season: 0, seed: 11, dist: 8.5, tx: 2.5, tz: 0.5 }, async () => { const H = window.__hiraku, N = 32; const w = H.walkers; if (w.length < 2) return; const a = w[0], b = w[1]; H.chatEnd(); a.position.set(17.6, 0.5, 15); b.position.set(18.5, 0.5, 15.25); a.userData.i = 15 * N + 18; a.userData.from = a.userData.i; b.userData.i = 15 * N + 18; b.userData.from = b.userData.i; H.chatStart(a, b); await new Promise(r => setTimeout(r, 600)); }],
+  '7_talk': ['island', 0, { season: 0, seed: 11, dist: 6.6, tx: 2.85, tz: -0.3 }, async () => { const H = window.__hiraku, N = 32; const w = H.walkers; if (w.length < 2) return; const a = w[0], b = w[1]; H.chatEnd(); a.position.set(17.6, 0.5, 15); b.position.set(18.5, 0.5, 15.25); a.userData.i = 15 * N + 18; a.userData.from = a.userData.i; b.userData.i = 15 * N + 18; b.userData.from = b.userData.i; H.chatStart(a, b); await new Promise(r => setTimeout(r, 600)); }],
 };
 const SIZES = { 67: [430, 932, 3], 65: [428, 926, 3], 55: [414, 736, 3], web: [430, 932, 1.5] };
 
